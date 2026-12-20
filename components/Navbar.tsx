@@ -40,8 +40,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#090C0E]/88 backdrop-blur-xl border-b border-white/[0.08] py-3 sm:py-3.5 shadow-[0_10px_40px_rgba(0,0,0,0.55)]'
-            : 'bg-gradient-to-b from-[#090C0E]/90 via-[#090C0E]/55 to-transparent py-4 sm:py-6 border-b border-transparent'
+            ? 'bg-[#090C0E]/88 backdrop-blur-xl border-b border-white/[0.08] py-2 sm:py-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.55)]'
+            : 'bg-gradient-to-b from-[#090C0E]/90 via-[#090C0E]/55 to-transparent py-3 sm:py-4 border-b border-transparent'
         }`}
       >
         {/* Subtle signature cyan top hairline */}
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
             <img
               src="/dna-logo.png"
               alt="DNA Weddings"
-              className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
@@ -118,12 +118,12 @@ export const Navbar: React.FC = () => {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#090C0E]/98 backdrop-blur-2xl text-white animate-in fade-in duration-200">
-          <div className="px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] flex items-center justify-between border-b border-white/10">
+          <div className="px-5 py-3.5 pt-[max(1rem,env(safe-area-inset-top))] flex items-center justify-between border-b border-white/10">
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="leading-none group flex items-center">
               <img
                 src="/dna-logo.png"
                 alt="DNA Weddings"
-                className="h-9 w-auto object-contain"
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <button

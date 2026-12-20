@@ -107,7 +107,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
               <img
                 src="/dna-logo.png"
                 alt="DNA Weddings"
-                className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </button>
 
@@ -189,7 +189,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
         className="min-h-screen flex flex-col min-w-0 md:pl-64 bg-[#090C0E]"
       >
         {/* Mobile Minimal Top Bar */}
-        <header className="md:hidden flex items-center justify-between px-5 py-3.5 bg-[#111619]/90 backdrop-blur-md border-b border-[#F4F7F8]/10 sticky top-0 z-30">
+        <header className="md:hidden flex items-center justify-between px-5 py-3 bg-[#111619]/90 backdrop-blur-md border-b border-[#F4F7F8]/10 sticky top-0 z-30">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
@@ -198,7 +198,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             <img
               src="/dna-logo.png"
               alt="DNA Weddings"
-              className="h-8 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
             <span className="text-[11px] text-[#F4F7F8]/60 block font-sans border-l border-[#F4F7F8]/15 pl-3">
               {coupleNamesDisplay}

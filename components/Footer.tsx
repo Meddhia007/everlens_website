@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
               <img
                 src="/dna-logo.png"
                 alt="DNA Weddings"
-                className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-14 sm:h-16 md:h-[72px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
             <p className="text-xs text-white/45 font-sans max-w-xs text-center md:text-left leading-relaxed">

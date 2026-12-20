@@ -19,10 +19,10 @@ export const Logo: React.FC<LogoProps> = ({
   className,
 }) => {
   const sizeMap = {
-    sm: 'h-8 sm:h-9',
-    md: 'h-10 sm:h-11',
-    lg: 'h-14 sm:h-16',
-    display: 'h-20 sm:h-24',
+    sm: 'h-11 sm:h-12',
+    md: 'h-14 sm:h-16',
+    lg: 'h-16 sm:h-20',
+    display: 'h-24 sm:h-28',
   };
 
   const selectedHeight = sizeMap[size];
