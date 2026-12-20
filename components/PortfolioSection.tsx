@@ -165,10 +165,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
       <div className="max-w-7xl mx-auto">
       {/* Section Head with Filter Tabs */}
       <div className="p-head reveal-on-scroll">
-        <div className="space-y-2.5 text-left">
+        <div className="space-y-2.5 text-start">
           <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.24em] text-[#01A8B5]">
             <span className="w-5 h-[1.5px] bg-[#01A8B5]" />
-            <span>{language === 'fr' ? 'Sélection Cinéma & Photo' : 'Selected Works'}</span>
+            <span>
+              {language === 'fr'
+                ? 'Sélection Cinéma & Photo'
+                : language === 'ar'
+                ? 'مختارات سينما وفوتوغرافيا'
+                : 'Selected Works'}
+            </span>
           </div>
           <h2>{t.work.title}</h2>
         </div>
@@ -372,6 +378,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
                 <span>
                   {language === 'fr'
                     ? `Voir plus (+${filteredPosts.length - INITIAL_SHARP_COUNT})`
+                    : language === 'ar'
+                    ? `عرض المزيد (+${filteredPosts.length - INITIAL_SHARP_COUNT})`
                     : `See more (+${filteredPosts.length - INITIAL_SHARP_COUNT})`}
                 </span>
                 <ChevronDown className="w-4 h-4 text-[#01A8B5] group-hover:text-current transition-transform duration-300 group-hover:translate-y-0.5" />

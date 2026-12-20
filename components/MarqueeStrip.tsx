@@ -18,6 +18,17 @@ export const MarqueeStrip: React.FC = () => {
           'ALBUMS HAUTE COUTURE',
           'TUNISIE & DESTINATION',
         ]
+      : language === 'ar'
+      ? [
+          'DNA WEDDINGS',
+          'سينما 4K احترافية',
+          'تصوير فوتوغرافي فني',
+          'الزفاف والوطية',
+          'الحنّة والتقاليد التونسية',
+          'تصوير جوي درون 5.1K',
+          'ألبومات فاخرة',
+          'تونس والعالم',
+        ]
       : [
           'DNA WEDDINGS',
           '4K CINEMATOGRAPHY',
@@ -34,6 +45,7 @@ export const MarqueeStrip: React.FC = () => {
   return (
     <div
       aria-hidden="true"
+      dir="ltr"
       className="w-full bg-[#0D1317] border-y border-[#01A8B5]/25 py-3.5 sm:py-4 relative z-10 overflow-hidden select-none pointer-events-none"
     >
       <div

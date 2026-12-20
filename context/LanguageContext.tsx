@@ -9,53 +9,58 @@ interface LanguageContextType {
   toggleLanguage: () => void;
   t: Translations;
   isHydrated: boolean;
+  isRTL: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'everlens_lang';
-const COOKIE_KEY = 'everlens_lang';
+const STORAGE_KEY = 'dna_lang';
+const COOKIE_KEY = 'dna_lang';
+
+const VALID_LANGUAGES: Language[] = ['fr', 'en', 'ar'];
 
 /**
- * Robust language detection from browser / phone settings.
- * Checks localStorage -> cookie -> navigator.languages -> navigator.language.
+ * Default language is French ('fr').
+ * Only switches if the visitor has explicitly selected a language before.
  */
-function detectInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
+function getStoredLanguage(): Language {
+  if (typeof window === 'undefined') return 'fr';
 
-  // Detect automatically from phone or browser language settings
   try {
-    const languages = navigator.languages || [
-      navigator.language || (navigator as any).userLanguage || '',
-    ];
-    for (const lang of languages) {
-      if (!lang) continue;
-      const lower = lang.toLowerCase().trim();
-      if (lower.startsWith('fr') || lower.startsWith('ar')) return 'fr';
-      if (lower.startsWith('en')) return 'en';
+    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
+    if (saved && VALID_LANGUAGES.includes(saved)) {
+      return saved;
     }
-  } catch (_) {
-    // Fallback if navigator is restricted
+
+    const cookieMatch = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_KEY}=([^;]*)`));
+    const cookieLang = cookieMatch ? (decodeURIComponent(cookieMatch[1]) as Language) : null;
+    if (cookieLang && VALID_LANGUAGES.includes(cookieLang)) {
+      return cookieLang;
+    }
+  } catch {
+    // Fallback to French default
   }
 
-  return 'en';
+  return 'fr';
 }
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>('fr');
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
 
   useEffect(() => {
-    const detected = detectInitialLanguage();
-    setLanguageState(detected);
+    const initial = getStoredLanguage();
+    setLanguageState(initial);
     setIsHydrated(true);
 
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = detected;
+      document.documentElement.lang = initial;
+      document.documentElement.dir = initial === 'ar' ? 'rtl' : 'ltr';
     }
   }, []);
 
   const setLanguage = useCallback((newLang: Language) => {
+    if (!VALID_LANGUAGES.includes(newLang)) return;
     setLanguageState(newLang);
 
     try {
@@ -63,17 +68,19 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       document.cookie = `${COOKIE_KEY}=${newLang};path=/;max-age=31536000;SameSite=Lax`;
       if (typeof document !== 'undefined') {
         document.documentElement.lang = newLang;
+        document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
       }
-    } catch (_) {
+    } catch {
       // Ignore storage errors
     }
   }, []);
 
   const toggleLanguage = useCallback(() => {
-    setLanguage(language === 'fr' ? 'en' : 'fr');
+    const nextIdx = (VALID_LANGUAGES.indexOf(language) + 1) % VALID_LANGUAGES.length;
+    setLanguage(VALID_LANGUAGES[nextIdx]);
   }, [language, setLanguage]);
 
-  const activeTranslations = translations[language] || translations.en;
+  const activeTranslations = translations[language] || translations.fr;
 
   return (
     <LanguageContext.Provider
@@ -83,6 +90,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toggleLanguage,
         t: activeTranslations,
         isHydrated,
+        isRTL: language === 'ar',
       }}
     >
       {children}

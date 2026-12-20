@@ -144,11 +144,15 @@ export const ServicesSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch reveal-stagger">
           {packs.map((pack, idx) => {
             const presetPack = t.packs.preset_packs[idx];
-            const displayTitle = language === 'en' && presetPack ? presetPack.title : pack.title;
-            const displaySubtitle = language === 'en' && presetPack ? presetPack.subtitle : pack.subtitle;
-            const displayPrice = language === 'en' ? t.packs.price_on_request : pack.price || t.packs.price_on_request;
-            const displayFeatures = language === 'en' && presetPack ? presetPack.features : pack.features || [];
-            const displayOptions = language === 'en' && presetPack ? presetPack.options : pack.options || [];
+            const usePresetLang = (language === 'en' || language === 'ar') && presetPack;
+            const displayTitle = usePresetLang ? presetPack.title : pack.title;
+            const displaySubtitle = usePresetLang ? presetPack.subtitle : pack.subtitle;
+            const displayPrice =
+              language === 'en' || language === 'ar'
+                ? t.packs.price_on_request
+                : pack.price || t.packs.price_on_request;
+            const displayFeatures = usePresetLang ? presetPack.features : pack.features || [];
+            const displayOptions = usePresetLang ? presetPack.options : pack.options || [];
 
             const IconComponent =
               typeof pack.icon === 'string'
@@ -287,7 +291,11 @@ export const ServicesSection: React.FC = () => {
                   ) : isSignature ? (
                     <div className="mt-5 pt-4 border-t border-dashed border-white/10 text-center py-1">
                       <span className="text-[10px] uppercase font-mono tracking-widest text-[#01A8B5] font-semibold block">
-                        {language === 'fr' ? '★ Formule intégrale tout inclus' : '★ Comprehensive all-inclusive collection'}
+                        {language === 'fr'
+                          ? '★ Formule intégrale tout inclus'
+                          : language === 'ar'
+                          ? '★ باقة شاملة ومتكاملة'
+                          : '★ Comprehensive all-inclusive collection'}
                       </span>
                     </div>
                   ) : null}
@@ -304,7 +312,13 @@ export const ServicesSection: React.FC = () => {
                         : 'bg-white/[0.04] border border-white/15 text-white hover:bg-[#01A8B5] hover:border-[#01A8B5] hover:text-[#06090B]'
                     }`}
                   >
-                    <span>{language === 'fr' ? 'Choisir ce pack' : 'Select this collection'}</span>
+                    <span>
+                      {language === 'fr'
+                        ? 'Choisir ce pack'
+                        : language === 'ar'
+                        ? 'اختر هذه الباقة'
+                        : 'Select this collection'}
+                    </span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -321,11 +335,17 @@ export const ServicesSection: React.FC = () => {
           />
           <div className="space-y-1.5">
             <h4 className="font-serif text-xl sm:text-3xl text-white font-medium tracking-tight">
-              {language === 'fr' ? 'Réservez Votre Date 2026 Dès Maintenant' : 'Reserve Your 2026 Celebration Date'}
+              {language === 'fr'
+                ? 'Réservez Votre Date 2026 Dès Maintenant'
+                : language === 'ar'
+                ? 'احجزوا تاريخ حفلكم لسنة 2026 الآن'
+                : 'Reserve Your 2026 Celebration Date'}
             </h4>
             <p className="font-script text-xl sm:text-2xl text-[#01A8B5]">
               {language === 'fr'
                 ? 'Tarifs sur demande · Calendrier exclusif & places limitées'
+                : language === 'ar'
+                ? 'الأسعار عند الطلب · مواعيد حصرية وأماكن محدودة'
                 : 'Pricing upon request · Limited calendar & exclusive dates'}
             </p>
           </div>
@@ -333,6 +353,7 @@ export const ServicesSection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <a
               href="tel:+21626555785"
+              dir="ltr"
               className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-white text-xs font-mono hover:border-[#01A8B5]/60 hover:bg-white/[0.1] transition-all active:scale-95"
             >
               <Phone className="w-3.5 h-3.5 text-[#01A8B5]" />
@@ -345,13 +366,25 @@ export const ServicesSection: React.FC = () => {
               className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/35 text-[#D2F9E1] text-xs font-sans font-medium hover:bg-[#25D366]/25 transition-all active:scale-95"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-              <span>{language === 'fr' ? 'WhatsApp Direct' : 'Direct WhatsApp'}</span>
+              <span>
+                {language === 'fr'
+                  ? 'WhatsApp Direct'
+                  : language === 'ar'
+                  ? 'واتساب مباشر'
+                  : 'Direct WhatsApp'}
+              </span>
             </a>
             <a
               href="#contact"
               className="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#01A8B5] hover:bg-[#1CC0CD] text-[#06090B] font-bold text-xs font-sans uppercase tracking-wider transition-all shadow-[0_8px_24px_-4px_rgba(1,168,181,0.6)] active:scale-95"
             >
-              <span>{language === 'fr' ? 'Demander un devis' : 'Request a Quote'}</span>
+              <span>
+                {language === 'fr'
+                  ? 'Demander un devis'
+                  : language === 'ar'
+                  ? 'اطلب عرض سعر'
+                  : 'Request a Quote'}
+              </span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </a>
           </div>

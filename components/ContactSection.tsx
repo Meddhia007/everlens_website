@@ -58,7 +58,14 @@ export const ContactSection: React.FC = () => {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || (language === 'fr' ? 'Échec de l’envoi de la demande.' : 'Failed to submit inquiry.'));
+        throw new Error(
+          data.error ||
+            (language === 'fr'
+              ? 'Échec de l’envoi de la demande.'
+              : language === 'ar'
+              ? 'تعذّر إرسال الطلب. يرجى المحاولة مجدداً.'
+              : 'Failed to submit inquiry.')
+        );
       }
 
       setSubmitted(true);
@@ -68,6 +75,8 @@ export const ContactSection: React.FC = () => {
         err?.message ||
           (language === 'fr'
             ? 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement sur WhatsApp.'
+            : language === 'ar'
+            ? 'حدث خطأ ما. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة عبر واتساب.'
             : 'Something went wrong. Please try again or contact us directly.')
       );
     } finally {
@@ -86,7 +95,13 @@ export const ContactSection: React.FC = () => {
         <div className="text-center space-y-4 max-w-2xl mx-auto reveal-on-scroll">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5] animate-pulse" />
-            <span>{language === 'fr' ? 'Réservation & Contact' : 'Bookings & Inquiries'}</span>
+            <span>
+              {language === 'fr'
+                ? 'Réservation & Contact'
+                : language === 'ar'
+                ? 'الحجز والتواصل'
+                : 'Bookings & Inquiries'}
+            </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-white font-medium tracking-tight">
             {t.contact.title}
@@ -97,7 +112,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Two-Column Grid: Get In Touch (Left) & Send Us A Message Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start text-left reveal-stagger">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start text-start reveal-stagger">
           {/* Left Column: Direct channels and info (5 cols) */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
@@ -118,11 +133,12 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono text-cream/45 uppercase tracking-wider">
-                    Email
+                    {language === 'ar' ? 'البريد الإلكتروني' : 'Email'}
                   </div>
                   <a
                     href="mailto:everlensweddings@gmail.com"
-                    className="text-sm text-cream font-mono hover:text-teal transition-colors break-all"
+                    dir="ltr"
+                    className="text-sm text-cream font-mono hover:text-teal transition-colors break-all inline-block"
                   >
                     everlensweddings@gmail.com
                   </a>
@@ -136,11 +152,12 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-[11px] font-mono text-cream/45 uppercase tracking-wider">
-                    {language === 'fr' ? 'Téléphone' : 'Phone'}
+                    {language === 'fr' ? 'Téléphone' : language === 'ar' ? 'الهاتف' : 'Phone'}
                   </div>
                   <a
                     href="tel:+21626555785"
-                    className="text-sm text-cream font-mono hover:text-teal transition-colors"
+                    dir="ltr"
+                    className="text-sm text-cream font-mono hover:text-teal transition-colors inline-block"
                   >
                     +216 26 555 785
                   </a>
@@ -314,6 +331,24 @@ export const ContactSection: React.FC = () => {
                             </option>
                             <option value="Formule Sur Mesure" className="bg-[#111619] text-cream">
                               Formule Sur Mesure / Événement Personnalisé
+                            </option>
+                          </>
+                        ) : language === 'ar' ? (
+                          <>
+                            <option value="PACK STANDARD (Meilleure Offre)" className="bg-[#111619] text-cream">
+                              باقة STANDARD (الأفضل قيمة · درون + ألبوم)
+                            </option>
+                            <option value="PACK ESSENTIEL" className="bg-[#111619] text-cream">
+                              الباقة الأساسية ESSENTIEL (تغطية ساعتين · صور غير محدودة + تيزر)
+                            </option>
+                            <option value="PACK BASIC" className="bg-[#111619] text-cream">
+                              باقة BASIC (فيديو 4K + فيلم ختامي + 50 صورة مطبوعة)
+                            </option>
+                            <option value="PACK PREMIUM SIGNATURE" className="bg-[#111619] text-cream">
+                              باقة PREMIUM SIGNATURE (رافعة 7 أمتار + ألبوم فاخر 15 صفحة)
+                            </option>
+                            <option value="Formule Sur Mesure" className="bg-[#111619] text-cream">
+                              باقة مخصّصة حسب الطلب
                             </option>
                           </>
                         ) : (

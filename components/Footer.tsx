@@ -1,8 +1,13 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
 import { Instagram, Facebook, Mail, Phone, Lock } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const Footer: React.FC = () => {
+  const { t, language } = useLanguage();
+
   return (
     <footer className="bg-[#06090B] border-t border-white/[0.08] py-14 px-5 sm:px-10 lg:px-14">
       <div className="max-w-7xl mx-auto w-full flex flex-col gap-10">
@@ -16,30 +21,34 @@ export const Footer: React.FC = () => {
                 className="h-14 sm:h-16 md:h-[72px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
-            <p className="text-xs text-white/45 font-sans max-w-xs text-center md:text-left leading-relaxed">
-              Editorial wedding photography &amp; 4K cinema crafted in Tunisia and destinations worldwide.
+            <p className="text-xs text-white/45 font-sans max-w-xs text-center md:text-start leading-relaxed">
+              {language === 'fr'
+                ? 'Photographie éditoriale de mariage & cinéma 4K réalisés en Tunisie et à l’international.'
+                : language === 'ar'
+                ? 'تصوير فوتوغرافي فني وأفلام أعراس سينمائية 4K في تونس والعالم.'
+                : 'Editorial wedding photography & 4K cinema crafted in Tunisia and destinations worldwide.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-sans uppercase tracking-[0.14em] text-white/60">
             <Link href="#work" className="hover:text-[#01A8B5] transition-colors">
-              Portfolio
+              {t.nav.work}
             </Link>
             <Link href="#packs" className="hover:text-[#01A8B5] transition-colors">
-              Packs
+              {t.nav.packs}
             </Link>
             <Link href="#equipment" className="hover:text-[#01A8B5] transition-colors">
-              Equipment
+              {t.nav.equipment}
             </Link>
             <Link href="#about" className="hover:text-[#01A8B5] transition-colors">
-              About
+              {t.nav.about}
             </Link>
             <Link
               href="/portal"
               className="inline-flex items-center gap-1.5 text-[#01A8B5] hover:text-[#1CC0CD] transition-colors font-semibold"
             >
               <Lock className="w-3 h-3" />
-              <span>Client Portal</span>
+              <span>{t.nav.portal}</span>
             </Link>
           </div>
 
@@ -68,10 +77,10 @@ export const Footer: React.FC = () => {
         {/* Bottom Hairline Bar */}
         <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/45 font-sans">
           <div>
-            © {new Date().getFullYear()} <span className="text-white/80 font-semibold">DNA Weddings</span>. All rights reserved.
+            © {new Date().getFullYear()} <span className="text-white/80 font-semibold">DNA Weddings</span>. {t.footer.rights}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-[11px]" dir="ltr">
             <a
               href="mailto:everlensweddings@gmail.com"
               className="inline-flex items-center gap-1.5 hover:text-[#01A8B5] transition-colors break-all"

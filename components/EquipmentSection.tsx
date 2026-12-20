@@ -138,6 +138,21 @@ const SPEC_LABEL_MAP_FR: Record<string, string> = {
   Transmission: 'Portée & Flux',
 };
 
+const SPEC_LABEL_MAP_AR: Record<string, string> = {
+  Sensor: 'المستشعر',
+  Recording: 'التسجيل',
+  Resolution: 'الدقة',
+  'ISO Range': 'نطاق ISO',
+  Stabilization: 'التثبيت',
+  'Aperture Range': 'فتحة العدسة',
+  'Optics System': 'النظام البصري',
+  'Filter Diameter': 'قطر الفلتر',
+  Coating: 'الطلاء البصري',
+  'Max Video': 'أقصى دقة فيديو',
+  'Internal Storage': 'التخزين الداخلي',
+  Transmission: 'البث والمدى',
+};
+
 export const EquipmentSection: React.FC = () => {
   const { language, t } = useLanguage();
   const [items, setItems] = useState<EquipmentItem[]>(equipmentData);
@@ -188,7 +203,13 @@ export const EquipmentSection: React.FC = () => {
         <div className="text-center space-y-4 max-w-3xl mx-auto reveal-on-scroll">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
-            <span>{language === 'fr' ? 'Arsenal Cinéma' : 'Cinema Arsenal'}</span>
+            <span>
+              {language === 'fr'
+                ? 'Arsenal Cinéma'
+                : language === 'ar'
+                ? 'معدات السينما'
+                : 'Cinema Arsenal'}
+            </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-white font-medium tracking-tight">
             {t.equipment.title}
@@ -278,7 +299,11 @@ export const EquipmentSection: React.FC = () => {
                         className="flex items-center justify-between py-1 border-b border-cream/5"
                       >
                         <span className="text-cream/50">
-                          {language === 'fr' ? SPEC_LABEL_MAP_FR[spec.label] || spec.label : spec.label}
+                          {language === 'fr'
+                            ? SPEC_LABEL_MAP_FR[spec.label] || spec.label
+                            : language === 'ar'
+                            ? SPEC_LABEL_MAP_AR[spec.label] || spec.label
+                            : spec.label}
                         </span>
                         <span className="text-cream/90 font-mono text-right">{spec.value}</span>
                       </div>

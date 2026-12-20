@@ -18,12 +18,16 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
   const formattedDate = hasDate ? eventDate!.trim() : '';
 
   const message = hasDate
-    ? (language === 'fr'
-        ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités pour mon mariage le ${formattedDate}.`
-        : `Hello DNA Weddings, I'd like to check availability for my wedding on ${formattedDate}.`)
-    : (language === 'fr'
-        ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités et discuter de vos formules de mariage.`
-        : `Hello DNA Weddings, I'd like to check availability and discuss your wedding collections.`);
+    ? language === 'fr'
+      ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités pour mon mariage le ${formattedDate}.`
+      : language === 'ar'
+      ? `مرحباً DNA Weddings، أود التحقق من توفّركم لحفل زفافي بتاريخ ${formattedDate}.`
+      : `Hello DNA Weddings, I'd like to check availability for my wedding on ${formattedDate}.`
+    : language === 'fr'
+    ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités et discuter de vos formules de mariage.`
+    : language === 'ar'
+    ? `مرحباً DNA Weddings، أود التحقق من توفّركم ومناقشة باقات الأعراس.`
+    : `Hello DNA Weddings, I'd like to check availability and discuss your wedding collections.`;
 
   const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
   const whatsappHref = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
@@ -39,12 +43,16 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
         rel="noopener noreferrer"
         aria-label={
           hasDate
-            ? (language === 'fr'
-                ? `Discuter avec DNA Weddings sur WhatsApp : disponibilité pour le ${formattedDate}`
-                : `Chat with DNA Weddings on WhatsApp: availability for ${formattedDate}`)
-            : (language === 'fr'
-                ? 'Discuter avec DNA Weddings sur WhatsApp'
-                : 'Chat with DNA Weddings on WhatsApp')
+            ? language === 'fr'
+              ? `Discuter avec DNA Weddings sur WhatsApp : disponibilité pour le ${formattedDate}`
+              : language === 'ar'
+              ? `تواصل مع DNA Weddings عبر واتساب ليوم ${formattedDate}`
+              : `Chat with DNA Weddings on WhatsApp: availability for ${formattedDate}`
+            : language === 'fr'
+            ? 'Discuter avec DNA Weddings sur WhatsApp'
+            : language === 'ar'
+            ? 'تواصل مع DNA Weddings عبر واتساب'
+            : 'Chat with DNA Weddings on WhatsApp'
         }
         className="relative flex items-center justify-center w-[50px] h-[50px] sm:w-[58px] sm:h-[58px] rounded-full bg-[#25D366] text-white shadow-xl transition-transform hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
       >

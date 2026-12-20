@@ -25,17 +25,23 @@ export const AboutSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left: Editorial Manifesto & Pull Quote */}
-        <div className="lg:col-span-6 space-y-7 reveal-on-scroll text-left">
+        <div className="lg:col-span-6 space-y-7 reveal-on-scroll text-start">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
-            <span>{language === 'fr' ? 'Notre Philosophie' : 'Our Philosophy'}</span>
+            <span>
+              {language === 'fr'
+                ? 'Notre Philosophie'
+                : language === 'ar'
+                ? 'فلسفتنا'
+                : 'Our Philosophy'}
+            </span>
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-medium leading-[1.16] tracking-tight">
             {t.about.title}
           </h2>
 
-          <blockquote className="font-serif italic text-xl sm:text-2xl text-white/90 leading-relaxed border-l-2 border-[#01A8B5] pl-5 sm:pl-6 py-1">
+          <blockquote className="font-serif italic text-xl sm:text-2xl text-white/90 leading-relaxed border-s-2 border-[#01A8B5] ps-5 sm:ps-6 py-1">
             {t.about.quote}
           </blockquote>
         </div>
