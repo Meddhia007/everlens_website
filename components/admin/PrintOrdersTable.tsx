@@ -171,7 +171,7 @@ export const PrintOrdersTable: React.FC<PrintOrdersTableProps> = ({ orders }) =>
                       <button
                         type="button"
                         onClick={() => setSelectedOrderId(order._id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] rounded-[8px] text-xs font-semibold shadow-sm hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] rounded-[8px] text-xs font-semibold shadow-sm hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
                       >
                         <span>View Order</span>
                         <ArrowRight className="w-3 h-3" />

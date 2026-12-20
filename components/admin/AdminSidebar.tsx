@@ -161,7 +161,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
                     className={clsx(
                       'flex items-center gap-3 px-3 py-2 rounded-[8px] text-xs transition-all duration-200 ease-out font-sans',
                       item.isActive
-                        ? 'bg-teal/15 text-teal font-medium shadow-[0_0_15px_rgba(67,177,159,0.12)] border border-teal/20'
+                        ? 'bg-teal/15 text-teal font-medium shadow-[0_0_15px_rgba(1, 168, 181,0.12)] border border-teal/20'
                         : 'text-[#9EABA2] hover:text-[#F4F3ED] hover:bg-white/[0.04]'
                     )}
                   >
@@ -181,7 +181,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
         <button
           type="button"
           onClick={openNewGallery}
-          className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
+          className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
           <span>New Gallery</span>
@@ -201,7 +201,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
             }
             window.location.href = '/';
           }}
-          className="flex items-center justify-between w-full px-3 py-2 text-xs text-[#9EABA2] hover:text-[#43B19F] hover:bg-white/[0.04] rounded-[8px] transition-colors cursor-pointer text-left"
+          className="flex items-center justify-between w-full px-3 py-2 text-xs text-[#9EABA2] hover:text-[#01A8B5] hover:bg-white/[0.04] rounded-[8px] transition-colors cursor-pointer text-left"
         >
           <span>Return to Website</span>
           <ExternalLink className="w-3 h-3 text-[#9EABA2]" />

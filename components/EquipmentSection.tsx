@@ -221,7 +221,7 @@ export const EquipmentSection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="group relative p-5 sm:p-8 rounded-2xl bg-ink-2 border border-cream/10 hover:border-teal/50 hover:bg-[#1D2422] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_35px_rgba(67,177,159,0.15)] flex flex-col justify-between space-y-7 select-none"
+                className="group relative p-5 sm:p-8 rounded-2xl bg-ink-2 border border-cream/10 hover:border-teal/50 hover:bg-[#1D2422] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_35px_rgba(1, 168, 181,0.15)] flex flex-col justify-between space-y-7 select-none"
               >
                 {/* Header Row: Icon + Name + Role + Badge */}
                 <div className="flex items-start justify-between gap-3">

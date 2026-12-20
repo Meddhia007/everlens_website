@@ -93,7 +93,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
       <div className="bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-[2px]">
         {/* Logo Lockup */}
         <div className="flex flex-col items-center mb-8">
-          <Logo size="md" />
+          <Logo size="md" theme="default" />
           <h1 className="font-display text-2xl sm:text-3xl text-ink font-normal mt-6 tracking-tight">
             {coupleNames}
           </h1>
@@ -167,7 +167,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
       </div>
 
       <div className="mt-6 text-xs text-ink/40 font-mono tracking-wide">
-        EverLens Archival Gallery Service
+        DNA Weddings Archival Gallery Service
       </div>
     </div>
   );

@@ -85,7 +85,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
               } card-lift transition-all duration-300 group-hover:brightness-105 ${
                 item.type === 'video' ? 'aspect-[16/9]' : ''
               } ${
-                isSelected ? 'ring-2 ring-[#43B19F] ring-offset-2 ring-offset-[#0F1413]' : ''
+                isSelected ? 'ring-2 ring-[#01A8B5] ring-offset-2 ring-offset-[#0F1413]' : ''
               }`}
             >
               {/* Top-left action buttons (download, comment/flag issue) */}
@@ -94,7 +94,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                   href={`/api/portal/media/${item._id}/download`}
                   download={item.originalFilename}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#43B19F] flex items-center justify-center transition-colors shadow-md cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
                   title={item.type === 'video' ? 'Download Video (MP4)' : 'Download Photo (JPG)'}
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                       e.stopPropagation();
                       onCommentPhoto(item);
                     }}
-                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#43B19F] flex items-center justify-center transition-colors shadow-md cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
                     title="Flag an issue / comment on this photo"
                   >
                     <Flag className="w-3.5 h-3.5" />
@@ -149,13 +149,13 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
                   {/* Quiet Film Play Affordance */}
-                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#43B19F] text-[#0F1413] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105 active:scale-[0.97]">
+                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#01A8B5] text-[#0F1413] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105 active:scale-[0.97]">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </div>
 
                   {/* Bottom Film Badge */}
                   <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 text-[#EAE8DA]/90 text-[11px] font-sans">
-                    <Film className="w-3.5 h-3.5 text-[#43B19F]" />
+                    <Film className="w-3.5 h-3.5 text-[#01A8B5]" />
                     <span className="font-medium">
                       Wedding Video
                     </span>

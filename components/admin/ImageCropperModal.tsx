@@ -415,7 +415,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           <button
             type="button"
             onClick={handleCrop}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
           >
             <Check className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Apply Crop ({targetDims.width} × {targetDims.height})</span>

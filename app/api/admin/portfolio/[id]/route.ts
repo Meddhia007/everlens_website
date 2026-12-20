@@ -79,7 +79,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             post: {
               _id: media._id.toString(),
               title: media.title || (gallery?.coupleNames ? `${gallery.coupleNames} · ${media.originalFilename}` : media.originalFilename.replace(/\.[^/.]+$/, '')),
-              location: media.location || (gallery?.coupleNames ? 'Tunisia' : 'Everlens Portfolio'),
+              location: media.location || (gallery?.coupleNames ? 'Tunisia' : 'DNA Weddings Portfolio'),
               year: media.year || (gallery?.weddingDate ? new Date(gallery.weddingDate).getFullYear().toString() : new Date(media.createdAt).getFullYear().toString()),
               category: media.category || (isVid ? 'films' : 'photography'),
               coverImage: mediaUrl,

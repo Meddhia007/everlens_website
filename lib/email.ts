@@ -32,7 +32,7 @@ export async function sendDownloadReadyEmail({
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Your EverLens Wedding Collection Download</title>
+  <title>Your DNA Weddings Collection Download</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #FAF7F2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #16211D;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #FAF7F2; padding: 40px 20px;">
@@ -43,7 +43,7 @@ export async function sendDownloadReadyEmail({
           <tr>
             <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid rgba(22, 33, 29, 0.1);">
               <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #16211D;">
-                EverLens <span style="color: #168B8D;">Weddings</span>
+                DNA <span style="color: #01A8B5;">Weddings</span>
               </div>
               <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22, 33, 29, 0.5); margin-top: 4px;">
                 Archival Delivery Service
@@ -67,7 +67,7 @@ export async function sendDownloadReadyEmail({
               <!-- Action Button -->
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 32px 0;">
                 <tr>
-                  <td align="center" style="border-radius: 2px; background-color: #168B8D;">
+                  <td align="center" style="border-radius: 2px; background-color: #01A8B5;">
                     <a href="${downloadUrl}" target="_blank" style="display: inline-block; padding: 14px 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
                       Download Full Album (ZIP)
                     </a>
@@ -85,7 +85,7 @@ export async function sendDownloadReadyEmail({
           <!-- Footer -->
           <tr>
             <td style="padding-top: 24px; border-top: 1px solid rgba(22, 33, 29, 0.1); font-size: 11px; color: rgba(22, 33, 29, 0.5); text-align: center; line-height: 1.5;">
-              EverLens Wedding Photography & Cinematography<br>
+              DNA Weddings Photography & Cinematography<br>
               This is an automated delivery notification. If you require assistance, reply to this email or contact our studio.
             </td>
           </tr>
@@ -101,7 +101,7 @@ export async function sendDownloadReadyEmail({
     console.log(`\n======================================================`);
     console.log(`[EMAIL SIMULATION] (RESEND_API_KEY not configured)`);
     console.log(`To: ${to}`);
-    console.log(`Subject: Your EverLens Wedding Collection Download is Ready`);
+    console.log(`Subject: Your DNA Weddings Collection Download is Ready`);
     console.log(`Couple: ${coupleNames}`);
     console.log(`Items: ${itemCount} files`);
     console.log(`Download Link: ${downloadUrl}`);
@@ -115,7 +115,7 @@ export async function sendDownloadReadyEmail({
     const { data, error } = await resend.emails.send({
       from: FROM_EMAIL,
       to,
-      subject: `Your EverLens Wedding Archive Download is Ready (${coupleNames})`,
+      subject: `Your DNA Weddings Archive Download is Ready (${coupleNames})`,
       html: htmlContent,
     });
 
@@ -158,7 +158,7 @@ export async function sendGalleryExpirationWarningEmail({
 
   const urgencySubject =
     daysRemaining === 1
-      ? `Final Notice: Your EverLens Wedding Gallery Archives Tomorrow (${coupleNames})`
+      ? `Final Notice: Your DNA Weddings Gallery Archives Tomorrow (${coupleNames})`
       : `Important: 7 Days Remaining to Access Your Wedding Gallery (${coupleNames})`;
 
   const messageLead =
@@ -182,7 +182,7 @@ export async function sendGalleryExpirationWarningEmail({
           <tr>
             <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid rgba(22, 33, 29, 0.1);">
               <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #16211D;">
-                EverLens <span style="color: #168B8D;">Weddings</span>
+                DNA <span style="color: #01A8B5;">Weddings</span>
               </div>
               <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22, 33, 29, 0.5); margin-top: 4px;">
                 Client Delivery Sanctuary
@@ -209,7 +209,7 @@ export async function sendGalleryExpirationWarningEmail({
               <!-- Action Button -->
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 32px 0;">
                 <tr>
-                  <td align="center" style="border-radius: 2px; background-color: #168B8D;">
+                  <td align="center" style="border-radius: 2px; background-color: #01A8B5;">
                     <a href="${portalUrl}" target="_blank" style="display: inline-block; padding: 14px 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
                       Open Client Sanctuary
                     </a>
@@ -218,7 +218,7 @@ export async function sendGalleryExpirationWarningEmail({
               </table>
 
               <!-- Preservation Reassurance Box -->
-              <div style="background-color: #F4ECE1; border-left: 3px solid ${daysRemaining === 1 ? '#B8654A' : '#168B8D'}; padding: 14px 18px; margin-top: 24px; font-size: 12px; line-height: 1.5; color: rgba(22, 33, 29, 0.85);">
+              <div style="background-color: #F4ECE1; border-left: 3px solid ${daysRemaining === 1 ? '#B8654A' : '#01A8B5'}; padding: 14px 18px; margin-top: 24px; font-size: 12px; line-height: 1.5; color: rgba(22, 33, 29, 0.85);">
                 <strong>Preservation Policy:</strong> We never delete your wedding photographs or films. If you need to extend your online access or require archival retrieval at any point in the future, simply contact our studio.
               </div>
             </td>
@@ -227,7 +227,7 @@ export async function sendGalleryExpirationWarningEmail({
           <!-- Footer -->
           <tr>
             <td style="padding-top: 24px; border-top: 1px solid rgba(22, 33, 29, 0.1); font-size: 11px; color: rgba(22, 33, 29, 0.5); text-align: center; line-height: 1.5;">
-              EverLens Wedding Photography & Cinematography<br>
+              DNA Weddings Photography & Cinematography<br>
               Questions or need assistance? Reply directly to this email.
             </td>
           </tr>
@@ -327,7 +327,7 @@ export async function sendStudioInquiryNotificationEmail({
           <tr>
             <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid rgba(22, 33, 29, 0.1);">
               <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #16211D;">
-                EverLens <span style="color: #168B8D;">Weddings</span>
+                DNA <span style="color: #01A8B5;">Weddings</span>
               </div>
               <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22, 33, 29, 0.5); margin-top: 4px;">
                 Studio Lead Dispatch
@@ -353,7 +353,7 @@ export async function sendStudioInquiryNotificationEmail({
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(22, 33, 29, 0.08); background-color: #F8F5EE;">
                   <td style="font-weight: 600; color: rgba(22, 33, 29, 0.6); padding: 10px 14px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Email</td>
-                  <td style="color: #168B8D; padding: 10px 14px;"><a href="mailto:${email}" style="color: #168B8D; text-decoration: none;">${email}</a></td>
+                  <td style="color: #01A8B5; padding: 10px 14px;"><a href="mailto:${email}" style="color: #01A8B5; text-decoration: none;">${email}</a></td>
                 </tr>
                 <tr style="border-bottom: 1px solid rgba(22, 33, 29, 0.08);">
                   <td style="font-weight: 600; color: rgba(22, 33, 29, 0.6); padding: 10px 14px; text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Phone</td>
@@ -385,8 +385,8 @@ export async function sendStudioInquiryNotificationEmail({
               ${
                 notes
                   ? `
-              <div style="background-color: #F4ECE1; border-left: 3px solid #168B8D; padding: 16px 18px; margin-top: 16px; font-size: 13px; line-height: 1.6; color: rgba(22, 33, 29, 0.9);">
-                <strong style="display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #168B8D;">Couple's Notes & Vision:</strong>
+              <div style="background-color: #F4ECE1; border-left: 3px solid #01A8B5; padding: 16px 18px; margin-top: 16px; font-size: 13px; line-height: 1.6; color: rgba(22, 33, 29, 0.9);">
+                <strong style="display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #01A8B5;">Couple's Notes & Vision:</strong>
                 ${notes.replace(/\n/g, '<br>')}
               </div>
               `
@@ -396,8 +396,8 @@ export async function sendStudioInquiryNotificationEmail({
               <!-- Direct Reply Action Button -->
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 28px 0 0 0;">
                 <tr>
-                  <td align="center" style="border-radius: 2px; background-color: #168B8D;">
-                    <a href="mailto:${email}?subject=EverLens%20Weddings%20Availability%20for%20${encodeURIComponent(coupleNames)}" style="display: inline-block; padding: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
+                  <td align="center" style="border-radius: 2px; background-color: #01A8B5;">
+                    <a href="mailto:${email}?subject=DNA%20Weddings%20Availability%20for%20${encodeURIComponent(coupleNames)}" style="display: inline-block; padding: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
                       Reply to ${coupleNames}
                     </a>
                   </td>
@@ -409,7 +409,7 @@ export async function sendStudioInquiryNotificationEmail({
           <!-- Footer -->
           <tr>
             <td style="padding-top: 24px; border-top: 1px solid rgba(22, 33, 29, 0.1); font-size: 11px; color: rgba(22, 33, 29, 0.5); text-align: center; line-height: 1.5;">
-              EverLens Wedding Photography & Cinematography Lead Management<br>
+              DNA Weddings Photography & Cinematography Lead Management<br>
               This lead was persisted in the studio database.
             </td>
           </tr>
@@ -523,7 +523,7 @@ export async function sendProductionStageEmail({
           <tr>
             <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid rgba(22, 33, 29, 0.1);">
               <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #16211D;">
-                EverLens <span style="color: #168B8D;">Weddings</span>
+                DNA <span style="color: #01A8B5;">Weddings</span>
               </div>
               <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22, 33, 29, 0.5); margin-top: 4px;">
                 Client Delivery Sanctuary
@@ -547,7 +547,7 @@ export async function sendProductionStageEmail({
               <!-- Action Button -->
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 32px 0;">
                 <tr>
-                  <td align="center" style="border-radius: 2px; background-color: #168B8D;">
+                  <td align="center" style="border-radius: 2px; background-color: #01A8B5;">
                     <a href="${portalUrl}" target="_blank" style="display: inline-block; padding: 14px 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
                       ${config.buttonText}
                     </a>
@@ -556,7 +556,7 @@ export async function sendProductionStageEmail({
               </table>
 
               <!-- Notice Box -->
-              <div style="background-color: #F4ECE1; border-left: 3px solid #168B8D; padding: 14px 18px; margin-top: 24px; font-size: 12px; line-height: 1.5; color: rgba(22, 33, 29, 0.85);">
+              <div style="background-color: #F4ECE1; border-left: 3px solid #01A8B5; padding: 14px 18px; margin-top: 24px; font-size: 12px; line-height: 1.5; color: rgba(22, 33, 29, 0.85);">
                 <strong>Preservation Quality:</strong> All files have been mastered to our highest archival standards. You can access your gallery from any device using your client credentials.
               </div>
             </td>
@@ -565,7 +565,7 @@ export async function sendProductionStageEmail({
           <!-- Footer -->
           <tr>
             <td style="padding-top: 24px; border-top: 1px solid rgba(22, 33, 29, 0.1); font-size: 11px; color: rgba(22, 33, 29, 0.5); text-align: center; line-height: 1.5;">
-              EverLens Wedding Photography & Cinematography<br>
+              DNA Weddings Photography & Cinematography<br>
               Questions or requests? Reply directly to this email.
             </td>
           </tr>
@@ -653,7 +653,7 @@ export async function sendPhotoCommentNotificationEmail({
           <tr>
             <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid rgba(22, 33, 29, 0.1);">
               <div style="font-size: 18px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #16211D;">
-                EverLens <span style="color: #168B8D;">Weddings</span>
+                DNA <span style="color: #01A8B5;">Weddings</span>
               </div>
               <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(22, 33, 29, 0.5); margin-top: 4px;">
                 Client Feedback Dispatch
@@ -672,8 +672,8 @@ export async function sendPhotoCommentNotificationEmail({
               </p>
 
               <!-- Feedback Box -->
-              <div style="background-color: #F4ECE1; border-left: 3px solid #168B8D; padding: 16px 18px; margin-bottom: 20px; font-size: 13px; line-height: 1.6; color: #16211D;">
-                <strong style="display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #168B8D;">Client Note:</strong>
+              <div style="background-color: #F4ECE1; border-left: 3px solid #01A8B5; padding: 16px 18px; margin-bottom: 20px; font-size: 13px; line-height: 1.6; color: #16211D;">
+                <strong style="display: block; margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #01A8B5;">Client Note:</strong>
                 ${commentText.replace(/\n/g, '<br>')}
               </div>
 
@@ -690,7 +690,7 @@ export async function sendPhotoCommentNotificationEmail({
               <!-- Action Button -->
               <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 28px 0 0 0;">
                 <tr>
-                  <td align="center" style="border-radius: 2px; background-color: #168B8D;">
+                  <td align="center" style="border-radius: 2px; background-color: #01A8B5;">
                     <a href="https://everlensweddings.com/admin/feedback" target="_blank" style="display: inline-block; padding: 12px 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #FAF7F2; text-decoration: none; border-radius: 2px;">
                       Open Feedback Dashboard
                     </a>
@@ -703,7 +703,7 @@ export async function sendPhotoCommentNotificationEmail({
           <!-- Footer -->
           <tr>
             <td style="padding-top: 24px; border-top: 1px solid rgba(22, 33, 29, 0.1); font-size: 11px; color: rgba(22, 33, 29, 0.5); text-align: center; line-height: 1.5;">
-              EverLens Wedding Photography & Cinematography Backstage System
+              DNA Weddings Photography & Cinematography Backstage System
             </td>
           </tr>
         </table>

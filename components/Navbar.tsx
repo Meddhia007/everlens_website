@@ -31,7 +31,7 @@ export const Navbar: React.FC = () => {
         <Link href="/" className="select-none leading-none group flex items-center">
           <img
             src="/logo.png"
-            alt="EverLens Weddings"
+            alt="DNA Weddings"
             className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>
@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="leading-none group flex items-center">
               <img
                 src="/logo.png"
-                alt="EverLens Weddings"
+                alt="DNA Weddings"
                 className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>

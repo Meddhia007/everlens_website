@@ -10,7 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // EverLens Cinematic Palette
+        // DNA Weddings Cinematic Palette
         ink: {
           DEFAULT: '#0F1413',
           2: '#171D1C',
@@ -27,18 +27,18 @@ const config: Config = {
           deep: '#DFDCCB',
         },
         teal: {
-          DEFAULT: '#43B19F',
-          glow: 'rgba(67, 177, 159, 0.45)',
-          50: '#F0F9FA',
-          100: '#D6F0F2',
-          200: '#AFE1E5',
-          300: '#7ECCD3',
-          400: '#52C2B1',
-          500: '#43B19F',
-          600: '#349B8A',
-          700: '#267D6F',
-          800: '#1B5B51',
-          900: '#123D37',
+          DEFAULT: '#01A8B5',
+          glow: 'rgba(1, 168, 181, 0.45)',
+          50: '#ECFAFB',
+          100: '#CEF3F6',
+          200: '#9EE7ED',
+          300: '#5FD5DF',
+          400: '#1CC0CD',
+          500: '#01A8B5',
+          600: '#018F9A',
+          700: '#01747D',
+          800: '#025961',
+          900: '#034248',
         },
         gray: {
           DEFAULT: '#7A7D7E',

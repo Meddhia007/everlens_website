@@ -161,7 +161,7 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
     <div className="min-h-screen bg-cream text-ink font-sans pb-24">
       {/* Top Quiet Guest Navigation */}
       <nav className="border-b border-ink/10 py-4 px-6 sm:px-10 flex items-center justify-between">
-        <Logo size="sm" />
+        <Logo size="sm" theme="default" />
         <div className="text-xs font-mono text-ink/50 uppercase tracking-widest">
           Guest Access
         </div>

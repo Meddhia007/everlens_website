@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
         <Link href="/" className="inline-flex items-center select-none leading-none group">
           <img
             src="/logo.png"
-            alt="EverLens Weddings"
+            alt="DNA Weddings"
             className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </Link>

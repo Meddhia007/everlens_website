@@ -56,7 +56,7 @@ export default function CreateGalleryPage() {
     const randomWord = words[Math.floor(Math.random() * words.length)];
     const randomNum = Math.floor(100 + Math.random() * 900);
     const hash = Math.random().toString(36).substring(2, 6);
-    const generated = `EverLens-${randomWord}-${randomNum}-${hash}`;
+    const generated = `DNA-${randomWord}-${randomNum}-${hash}`;
     setPassword(generated);
   };
 
@@ -161,7 +161,7 @@ export default function CreateGalleryPage() {
   const handleCopyAllCredentials = () => {
     if (!createdResult) return;
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const text = `EverLens Weddings - Client Gallery Access
+    const text = `DNA Weddings - Client Gallery Access
 
 Couple: ${createdResult.coupleNames}
 Portal URL: ${origin}/portal/login
@@ -440,7 +440,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#389a8a] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? 'Creating Gallery...' : 'Create Gallery'}
               </button>
@@ -522,7 +522,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                   <Link
                     href={`/admin/galleries/${createdResult.galleryId}`}
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-xs bg-teal hover:bg-[#389a8a] text-[#0B0F0E] font-sans text-xs font-semibold transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold transition-colors"
                   >
                     Go to Gallery
                   </Link>

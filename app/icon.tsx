@@ -11,21 +11,21 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 16,
-          background: '#0D5C5A',
+          fontSize: 12,
+          background: '#0F1413',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#FAF7F2',
-          fontFamily: 'serif',
-          fontWeight: 600,
-          borderRadius: 4,
-          letterSpacing: '-0.02em',
+          color: '#01A8B5',
+          fontFamily: 'sans-serif',
+          fontWeight: 800,
+          borderRadius: 6,
+          letterSpacing: '0.02em',
         }}
       >
-        EL
+        DNA
       </div>
     ),
     {

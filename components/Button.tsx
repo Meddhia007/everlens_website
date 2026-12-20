@@ -31,7 +31,7 @@ export const Button: React.FC<ButtonProps> = ({
   const variantStyles = {
     // Primary: subtle vertical teal gradient with ink text
     primary:
-      'bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] shadow-sm hover:brightness-105 active:brightness-95',
+      'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] shadow-sm hover:brightness-105 active:brightness-95',
     // Secondary: 1px border outline, transparent fill
     secondary:
       'border border-white/20 bg-transparent text-[#EAE8DA] hover:bg-white/[0.06] hover:border-teal/50 hover:text-white',

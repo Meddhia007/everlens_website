@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="12" fill="#0E363D"/>
-  <!-- Interlocking rings & aperture element -->
-  <circle cx="21" cy="24" r="10" stroke="#3AA7B4" stroke-width="2.5" opacity="0.85"/>
-  <circle cx="27" cy="24" r="10" stroke="#E7BEB1" stroke-width="2.5" opacity="0.85"/>
-  <!-- Center focal spark -->
-  <circle cx="24" cy="24" r="3" fill="#FAF7F2"/>
+  <rect width="48" height="48" rx="12" fill="#0F1413"/>
+  <path d="M16 10C16 18 32 18 32 24C32 30 16 30 16 38" stroke="#EAE8DA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 10C32 18 16 18 16 24C16 30 32 30 32 38" stroke="#01A8B5" stroke-width="3" stroke-linecap="round"/>
+  <line x1="18" y1="13" x2="30" y2="13" stroke="#EAE8DA" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <line x1="18" y1="35" x2="30" y2="35" stroke="#01A8B5" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
 </svg>

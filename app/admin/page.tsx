@@ -192,7 +192,7 @@ export default async function AdminDashboardPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-widest text-teal">EverLens Backstage</span>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-teal">DNA Weddings Backstage</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
             Studio Dashboard
@@ -431,7 +431,7 @@ export default async function AdminDashboardPage() {
             </p>
             <Link
               href="/admin/galleries/new"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Create First Gallery</span>

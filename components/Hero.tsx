@@ -45,16 +45,16 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 z-1 pointer-events-none overflow-hidden" aria-hidden="true">
         {[
           { left: '9%', top: '22%', size: '3px', delay: '0s', dur: '5.4s', color: '#EAE8DA' },
-          { left: '17%', top: '68%', size: '2px', delay: '1.2s', dur: '6.6s', color: '#43B19F' },
+          { left: '17%', top: '68%', size: '2px', delay: '1.2s', dur: '6.6s', color: '#01A8B5' },
           { left: '26%', top: '38%', size: '4px', delay: '0.5s', dur: '7.2s', color: '#C9A24B' },
           { left: '36%', top: '80%', size: '2px', delay: '2.5s', dur: '5.9s', color: '#EAE8DA' },
-          { left: '47%', top: '16%', size: '3px', delay: '1.9s', dur: '6.4s', color: '#43B19F' },
+          { left: '47%', top: '16%', size: '3px', delay: '1.9s', dur: '6.4s', color: '#01A8B5' },
           { left: '56%', top: '74%', size: '2px', delay: '0.4s', dur: '5.6s', color: '#C9A24B' },
           { left: '65%', top: '30%', size: '4px', delay: '2.2s', dur: '7.6s', color: '#EAE8DA' },
-          { left: '74%', top: '64%', size: '3px', delay: '1.4s', dur: '6.9s', color: '#43B19F' },
+          { left: '74%', top: '64%', size: '3px', delay: '1.4s', dur: '6.9s', color: '#01A8B5' },
           { left: '82%', top: '20%', size: '3px', delay: '0.8s', dur: '6.0s', color: '#C9A24B' },
           { left: '89%', top: '76%', size: '2px', delay: '2.8s', dur: '6.4s', color: '#EAE8DA' },
-          { left: '94%', top: '44%', size: '3px', delay: '1.3s', dur: '7.1s', color: '#43B19F' },
+          { left: '94%', top: '44%', size: '3px', delay: '1.3s', dur: '7.1s', color: '#01A8B5' },
         ].map((dust, idx) => (
           <span
             key={idx}

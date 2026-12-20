@@ -19,11 +19,11 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
 
   const message = hasDate
     ? (language === 'fr'
-        ? `Bonjour EverLens Weddings, j'aimerais vérifier vos disponibilités pour mon mariage le ${formattedDate}.`
-        : `Hello EverLens Weddings, I'd like to check availability for my wedding on ${formattedDate}.`)
+        ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités pour mon mariage le ${formattedDate}.`
+        : `Hello DNA Weddings, I'd like to check availability for my wedding on ${formattedDate}.`)
     : (language === 'fr'
-        ? `Bonjour EverLens Weddings, j'aimerais vérifier vos disponibilités et discuter de vos formules de mariage.`
-        : `Hello EverLens Weddings, I'd like to check availability and discuss your wedding collections.`);
+        ? `Bonjour DNA Weddings, j'aimerais vérifier vos disponibilités et discuter de vos formules de mariage.`
+        : `Hello DNA Weddings, I'd like to check availability and discuss your wedding collections.`);
 
   const cleanNumber = phoneNumber.replace(/[^0-9]/g, '');
   const whatsappHref = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
@@ -40,11 +40,11 @@ export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
         aria-label={
           hasDate
             ? (language === 'fr'
-                ? `Discuter avec EverLens Weddings sur WhatsApp : disponibilité pour le ${formattedDate}`
-                : `Chat with EverLens Weddings on WhatsApp: availability for ${formattedDate}`)
+                ? `Discuter avec DNA Weddings sur WhatsApp : disponibilité pour le ${formattedDate}`
+                : `Chat with DNA Weddings on WhatsApp: availability for ${formattedDate}`)
             : (language === 'fr'
-                ? 'Discuter avec EverLens Weddings sur WhatsApp'
-                : 'Chat with EverLens Weddings on WhatsApp')
+                ? 'Discuter avec DNA Weddings sur WhatsApp'
+                : 'Chat with DNA Weddings on WhatsApp')
         }
         className="relative flex items-center justify-center w-[50px] h-[50px] sm:w-[58px] sm:h-[58px] rounded-full bg-[#25D366] text-white shadow-xl transition-transform hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
       >

@@ -407,15 +407,15 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
               <button
                 type="button"
                 onClick={() => navigateToSection('album')}
-                className="bg-[#171D1C]/95 hover:bg-[#1D2422] text-[#EAE8DA] border border-[#43B19F]/50 px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs font-medium cursor-pointer transition-all hover:scale-102 select-none"
+                className="bg-[#171D1C]/95 hover:bg-[#1D2422] text-[#EAE8DA] border border-[#01A8B5]/50 px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs font-medium cursor-pointer transition-all hover:scale-102 select-none"
               >
-                <div className="w-6 h-6 rounded-full bg-[#43B19F] text-[#0F1413] flex items-center justify-center font-bold text-[10px]">
+                <div className="w-6 h-6 rounded-full bg-[#01A8B5] text-[#0F1413] flex items-center justify-center font-bold text-[10px]">
                   {selectedIds.size}
                 </div>
                 <span>
                   {selectedIds.size} / {maxAlbumCap} selected for album
                 </span>
-                <span className="text-[#43B19F] flex items-center gap-1">
+                <span className="text-[#01A8B5] flex items-center gap-1">
                   <span>View Album</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

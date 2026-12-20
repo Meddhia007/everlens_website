@@ -63,7 +63,7 @@ function AdminLoginForm() {
         <div className="flex flex-col items-center text-center mb-8">
           <Logo size="md" theme="on-dark" />
           <div className="inline-flex items-center gap-2 mt-6 px-2.5 py-1 rounded-full bg-teal/10 border border-teal/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-teal shadow-[0_0_6px_rgba(67,177,159,0.8)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-teal shadow-[0_0_6px_rgba(1, 168, 181,0.8)]" />
             <span className="text-[11px] font-mono uppercase tracking-wider text-teal font-medium">
               Studio Portal
             </span>
@@ -147,7 +147,7 @@ function AdminLoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xs bg-teal hover:bg-[#389a8a] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+              className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? 'Signing In...' : 'Sign In to Studio'}
             </button>
@@ -161,7 +161,7 @@ function AdminLoginForm() {
           href="/"
           className="text-xs text-[#9EABA2] hover:text-white transition-colors underline underline-offset-4"
         >
-          ← Return to EverLens Home
+          ← Return to DNA Weddings Home
         </Link>
       </div>
     </div>

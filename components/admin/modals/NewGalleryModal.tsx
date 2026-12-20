@@ -68,7 +68,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
     const randomWord = words[Math.floor(Math.random() * words.length)];
     const randomNum = Math.floor(100 + Math.random() * 900);
     const hash = Math.random().toString(36).substring(2, 6);
-    const generated = `EverLens-${randomWord}-${randomNum}-${hash}`;
+    const generated = `DNA-${randomWord}-${randomNum}-${hash}`;
     setPassword(generated);
   };
 
@@ -198,7 +198,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
   const handleCopyAllCredentials = () => {
     if (!createdResult) return;
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const text = `EverLens Weddings - Client Gallery Access
+    const text = `DNA Weddings - Client Gallery Access
 
 Couple: ${createdResult.coupleNames}
 Portal URL: ${origin}/portal/login
@@ -231,7 +231,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-              <span className="text-[10px] font-mono uppercase tracking-widest text-teal">EverLens Backstage</span>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-teal">DNA Weddings Backstage</span>
             </div>
             <h2 className="font-serif text-xl sm:text-2xl text-white font-normal">
               Create New Client Gallery
@@ -332,7 +332,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   <Link
                     href={`/admin/galleries/${createdResult.galleryId}`}
                     onClick={onClose}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
                   >
                     <span>Go to Gallery</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -553,7 +553,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               type="submit"
               form="new-gallery-form"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

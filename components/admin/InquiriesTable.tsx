@@ -176,7 +176,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                       <span
                         className={clsx(
                           'w-2 h-2 rounded-full mt-1.5 sm:mt-0 flex-shrink-0',
-                          inquiry.isRead ? 'bg-transparent border border-white/20' : 'bg-teal shadow-[0_0_8px_rgba(67,177,159,0.7)]'
+                          inquiry.isRead ? 'bg-transparent border border-white/20' : 'bg-teal shadow-[0_0_8px_rgba(1, 168, 181,0.7)]'
                         )}
                         title={inquiry.isRead ? 'Read' : 'Unread Lead'}
                       />
@@ -281,7 +281,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-[#9EABA2] block font-mono mb-0.5">Direct Email</span>
                           <a
-                            href={`mailto:${inquiry.email}?subject=EverLens%20Weddings%20Availability%20for%20${encodeURIComponent(inquiry.coupleNames)}`}
+                            href={`mailto:${inquiry.email}?subject=DNA%20Weddings%20Availability%20for%20${encodeURIComponent(inquiry.coupleNames)}`}
                             className="text-teal hover:underline font-medium inline-flex items-center gap-1.5"
                           >
                             <Mail className="w-3.5 h-3.5" />

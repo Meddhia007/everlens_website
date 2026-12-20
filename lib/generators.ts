@@ -2,7 +2,7 @@ import crypto from 'crypto';
 
 /**
  * Generates an intuitive, high-entropy password for client wedding galleries.
- * Format: EverLens-Word-Number (e.g., EverLens-Solace-842)
+ * Format: DNA-Word-Number (e.g., DNA-Solace-842)
  */
 export function generateSecurePassword(): string {
   const words = [
@@ -28,7 +28,7 @@ export function generateSecurePassword(): string {
   const randomNum = Math.floor(100 + Math.random() * 900); // 3 digits
   const suffix = crypto.randomBytes(2).toString('hex').toLowerCase(); // 4 chars
 
-  return `EverLens-${randomWord}-${randomNum}-${suffix}`;
+  return `DNA-${randomWord}-${randomNum}-${suffix}`;
 }
 
 /**

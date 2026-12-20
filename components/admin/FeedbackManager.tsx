@@ -281,7 +281,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                           onClick={() => handleToggleStatus(item)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-sans font-medium transition-all active:scale-[0.97] cursor-pointer disabled:opacity-50 ${
                             isOpen
-                              ? 'bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] hover:brightness-105 shadow-xs'
+                              ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] hover:brightness-105 shadow-xs'
                               : 'bg-[#182220] border border-white/10 text-[#9EABA2] hover:text-white hover:border-white/20'
                           }`}
                         >
@@ -371,7 +371,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                   handleToggleStatus(previewPhoto);
                   setPreviewPhoto(null);
                 }}
-                className="px-4 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-medium text-xs rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
+                className="px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-medium text-xs rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
               >
                 {previewPhoto.status === 'open' ? 'Mark as Resolved' : 'Reopen Issue'}
               </button>

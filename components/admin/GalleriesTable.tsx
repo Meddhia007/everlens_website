@@ -100,7 +100,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           onClick={() => setStatusFilter('all')}
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'all'
-              ? 'bg-[#182220] border-teal/40 shadow-[0_0_15px_rgba(67,177,159,0.15)]'
+              ? 'bg-[#182220] border-teal/40 shadow-[0_0_15px_rgba(1, 168, 181,0.15)]'
               : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
@@ -117,7 +117,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           onClick={() => setStatusFilter('active')}
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'active'
-              ? 'bg-teal/15 border-teal/40 shadow-[0_0_15px_rgba(67,177,159,0.2)]'
+              ? 'bg-teal/15 border-teal/40 shadow-[0_0_15px_rgba(1, 168, 181,0.2)]'
               : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
@@ -193,7 +193,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           <Link href="/admin/galleries/new">
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-medium text-xs transition-all shadow-[0_0_15px_rgba(67,177,159,0.25)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-medium text-xs transition-all shadow-[0_0_15px_rgba(1, 168, 181,0.25)]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Gallery</span>

@@ -205,7 +205,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(67,177,159,0.25)] hover:shadow-[0_0_25px_rgba(67,177,159,0.4)] self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)] self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Wedding Pack</span>
@@ -545,7 +545,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? (
                     <>

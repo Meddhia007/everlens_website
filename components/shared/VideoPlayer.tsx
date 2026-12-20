@@ -35,7 +35,7 @@ export function parseVideoSource(url?: string | null): ParsedVideo {
     const hashParam = hash ? `&h=${hash}` : '';
     return {
       type: 'vimeo',
-      embedUrl: `https://player.vimeo.com/video/${videoId}?autoplay=1&muted=0&title=0&byline=0&portrait=0&color=43B19F&dnt=1${hashParam}`,
+      embedUrl: `https://player.vimeo.com/video/${videoId}?autoplay=1&muted=0&title=0&byline=0&portrait=0&color=01A8B5&dnt=1${hashParam}`,
     };
   }
 
@@ -151,7 +151,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             className="w-full h-full border-0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
-            title="EverLens Wedding Cinema"
+            title="DNA Weddings Cinema"
           />
         </div>
       );
@@ -181,7 +181,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#43B19F] hover:bg-[#EAE8DA] text-[#0F1413] rounded-xs text-xs font-semibold tracking-wide transition-all shadow-md cursor-pointer select-none"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#01A8B5] hover:bg-[#EAE8DA] text-[#0F1413] rounded-xs text-xs font-semibold tracking-wide transition-all shadow-md cursor-pointer select-none"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry Playback</span>

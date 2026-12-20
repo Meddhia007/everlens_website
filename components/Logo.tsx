@@ -27,6 +27,8 @@ export const Logo: React.FC<LogoProps> = ({
 
   const selectedHeight = sizeMap[size];
 
+  const logoSrc = theme === 'default' ? '/logo-dark.png' : '/logo.png';
+
   const content = (
     <div
       className={twMerge(
@@ -37,8 +39,8 @@ export const Logo: React.FC<LogoProps> = ({
       )}
     >
       <img
-        src="/logo.png"
-        alt="EverLens Weddings"
+        src={logoSrc}
+        alt="DNA Weddings"
         className={clsx(
           selectedHeight,
           'w-auto object-contain transition-transform duration-300 group-hover:scale-105'
@@ -52,7 +54,7 @@ export const Logo: React.FC<LogoProps> = ({
       <Link
         href={href}
         className="inline-block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
-        aria-label="EverLens Weddings Home"
+        aria-label="DNA Weddings Home"
       >
         {content}
       </Link>

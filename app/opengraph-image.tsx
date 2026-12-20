@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'EverLens Weddings | Archival Wedding Photography & Cinematography';
+export const alt = 'DNA Weddings | Archival Wedding Photography & Cinematography';
 export const size = {
   width: 1200,
   height: 630,
@@ -18,7 +18,7 @@ export default function Image() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#FAF7F2',
+          backgroundColor: '#0F1413',
           padding: '44px',
           boxSizing: 'border-box',
         }}
@@ -32,10 +32,10 @@ export default function Image() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'space-between',
-            border: '1px solid rgba(26, 26, 26, 0.15)',
+            border: '1px solid rgba(234, 232, 218, 0.15)',
             padding: '52px 60px',
             boxSizing: 'border-box',
-            backgroundColor: '#FAF7F2',
+            backgroundColor: '#0F1413',
           }}
         >
           {/* Top Label */}
@@ -51,7 +51,7 @@ export default function Image() {
                 fontSize: 14,
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
-                color: '#7C9082',
+                color: '#01A8B5',
                 fontWeight: 600,
                 fontFamily: 'sans-serif',
               }}
@@ -75,38 +75,38 @@ export default function Image() {
               style={{
                 display: 'flex',
                 alignItems: 'baseline',
-                gap: '16px',
+                gap: '18px',
               }}
             >
               <div
                 style={{
-                  fontFamily: 'serif',
-                  fontSize: 88,
-                  fontWeight: 600,
-                  color: '#0D5C5A',
-                  letterSpacing: '0.02em',
+                  fontFamily: 'sans-serif',
+                  fontSize: 96,
+                  fontWeight: 800,
+                  color: '#EAE8DA',
+                  letterSpacing: '0.04em',
                 }}
               >
-                EverLens
+                DNA
               </div>
               <div
                 style={{
                   fontFamily: 'serif',
                   fontStyle: 'italic',
-                  fontSize: 76,
-                  color: '#2AA88F',
+                  fontSize: 80,
+                  color: '#01A8B5',
                 }}
               >
                 Weddings
               </div>
             </div>
 
-            {/* Terracotta Accent Line */}
+            {/* Brand Accent Line */}
             <div
               style={{
                 width: '64px',
                 height: '2px',
-                backgroundColor: '#C46D4E',
+                backgroundColor: '#01A8B5',
                 margin: '20px 0',
               }}
             />
@@ -114,7 +114,7 @@ export default function Image() {
             <div
               style={{
                 fontSize: 24,
-                color: '#1A1A1A',
+                color: '#EAE8DA',
                 fontFamily: 'sans-serif',
                 fontWeight: 500,
                 letterSpacing: '0.03em',
@@ -128,7 +128,7 @@ export default function Image() {
             <div
               style={{
                 fontSize: 16,
-                color: '#666666',
+                color: 'rgba(234, 232, 218, 0.65)',
                 fontFamily: 'sans-serif',
                 marginTop: '12px',
                 letterSpacing: '0.02em',
@@ -145,16 +145,16 @@ export default function Image() {
               width: '100%',
               justifyContent: 'space-between',
               alignItems: 'center',
-              borderTop: '1px solid rgba(26, 26, 26, 0.12)',
+              borderTop: '1px solid rgba(234, 232, 218, 0.12)',
               paddingTop: '18px',
               fontSize: 14,
-              color: '#666666',
+              color: 'rgba(234, 232, 218, 0.65)',
               fontFamily: 'sans-serif',
             }}
           >
             <div>Carthage • Sidi Bou Said • Destination Commissions</div>
-            <div style={{ fontFamily: 'monospace', fontSize: 13, color: '#0D5C5A', fontWeight: 600 }}>
-              everlensweddings.com
+            <div style={{ fontFamily: 'monospace', fontSize: 13, color: '#01A8B5', fontWeight: 600 }}>
+              DNA Weddings
             </div>
           </div>
         </div>

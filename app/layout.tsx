@@ -14,46 +14,44 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'EverLens Weddings | Archival Wedding Photography & Cinematography',
-    template: '%s | EverLens Weddings',
+    default: 'DNA Weddings | Archival Wedding Photography & Cinematography',
+    template: '%s | DNA Weddings',
   },
   description:
     'Modern editorial wedding photography and cinematic film commissions. Documented like art, preserved for generations.',
   keywords: [
     'Wedding Photography',
     'Cinematic Wedding Film',
-    'EverLens Weddings',
+    'DNA Weddings',
     'Carthage Wedding',
     'Sidi Bou Said Wedding',
     'Destination Wedding Photographer',
     'Archival Wedding Collection',
   ],
-  authors: [{ name: 'EverLens Weddings' }],
-  creator: 'EverLens Weddings',
-  publisher: 'EverLens Weddings',
+  authors: [{ name: 'DNA Weddings' }],
+  creator: 'DNA Weddings',
+  publisher: 'DNA Weddings',
   openGraph: {
-    title: 'EverLens Weddings | Archival Wedding Photography & Cinematography',
+    title: 'DNA Weddings | Archival Wedding Photography & Cinematography',
     description:
       'Modern editorial wedding photography and cinematic film commissions. Documented like art, preserved for generations.',
     url: siteUrl,
-    siteName: 'EverLens Weddings',
+    siteName: 'DNA Weddings',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EverLens Weddings | Archival Wedding Photography & Cinematography',
+    title: 'DNA Weddings | Archival Wedding Photography & Cinematography',
     description:
       'Modern editorial wedding photography and cinematic film commissions. Documented like art, preserved for generations.',
   },
   icons: {
     icon: [
-      { url: '/logo.png', type: 'image/png' },
-      { url: '/icon', type: 'image/png', sizes: '32x32' },
       { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon', type: 'image/png', sizes: '32x32' },
     ],
     apple: [
-      { url: '/logo.png', type: 'image/png' },
       { url: '/apple-icon', type: 'image/png', sizes: '180x180' },
     ],
   },
@@ -76,7 +74,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#0F1413] text-[#EAE8DA] font-sans min-h-screen antialiased selection:bg-[#43B19F] selection:text-[#0F1413]">
+      <body className="bg-[#0F1413] text-[#EAE8DA] font-sans min-h-screen antialiased selection:bg-[#01A8B5] selection:text-[#0F1413]">
         <div className="grain" aria-hidden="true" />
         {children}
       </body>

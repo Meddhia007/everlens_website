@@ -85,7 +85,7 @@ export default async function AdminFeedbackPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="w-2 h-2 rounded-full bg-teal animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-widest text-teal">EverLens Backstage</span>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-teal">DNA Weddings Backstage</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
             Client Feedback &amp; Photo Flags

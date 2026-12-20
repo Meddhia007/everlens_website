@@ -162,7 +162,7 @@ export default function GalleryDetailPage() {
     const randomWord = words[Math.floor(Math.random() * words.length)];
     const randomNum = Math.floor(100 + Math.random() * 900);
     const hash = Math.random().toString(36).substring(2, 6);
-    setNewPassword(`EverLens-${randomWord}-${randomNum}-${hash}`);
+    setNewPassword(`DNA-${randomWord}-${randomNum}-${hash}`);
   };
 
   const handleCopyLink = () => {
@@ -464,7 +464,7 @@ export default function GalleryDetailPage() {
                 href="/portal"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-medium text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(67,177,159,0.25)] hover:shadow-[0_0_25px_rgba(67,177,159,0.4)]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-medium text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)]"
               >
                 <span>Open Client Portal</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -632,7 +632,7 @@ export default function GalleryDetailPage() {
                       onClick={() => handleUpdateStage(s.id)}
                       className={`p-3 rounded-xs border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
                         isCurrent
-                          ? 'bg-teal/15 border-teal shadow-[0_0_15px_rgba(67,177,159,0.2)]'
+                          ? 'bg-teal/15 border-teal shadow-[0_0_15px_rgba(1, 168, 181,0.2)]'
                           : isPast
                           ? 'bg-[#182220] border-teal/30 hover:border-teal/50'
                           : 'bg-[#182220]/50 border-white/[0.06] hover:border-white/20 opacity-70'
@@ -1008,7 +1008,7 @@ export default function GalleryDetailPage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#389a8a] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>

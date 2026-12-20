@@ -20,7 +20,7 @@ export const StatusDot: React.FC<StatusDotProps> = ({
       textColor: 'text-[#9EABA2]',
     },
     active: {
-      dotColor: 'bg-teal shadow-[0_0_6px_rgba(67,177,159,0.8)]',
+      dotColor: 'bg-teal shadow-[0_0_6px_rgba(1, 168, 181,0.8)]',
       label: 'Active',
       textColor: 'text-teal font-medium',
     },

@@ -48,7 +48,7 @@ export default async function ClientPortalPage() {
           <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
             <div className="max-w-md w-full bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-xs space-y-6 text-left">
               <div className="flex flex-col items-center text-center space-y-4">
-                <Logo size="md" />
+                <Logo size="md" theme="default" />
                 <div className="space-y-2 pt-2">
                   <h1 className="font-serif text-2xl sm:text-3xl text-ink font-normal tracking-tight">
                     This gallery has expired — contact us

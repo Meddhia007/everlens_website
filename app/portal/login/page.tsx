@@ -61,7 +61,7 @@ function ClientLoginForm() {
       <div className="bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-[2px]">
         {/* Logo & Header */}
         <div className="flex flex-col items-center text-center mb-8">
-          <Logo size="md" />
+          <Logo size="md" theme="default" />
           <h1 className="font-display text-2xl sm:text-3xl text-ink font-normal mt-6 tracking-tight">
             Client Gallery
           </h1>
@@ -155,7 +155,7 @@ function ClientLoginForm() {
           href="/"
           className="font-body text-small text-ink/60 hover:text-ink transition-colors underline underline-offset-4"
         >
-          ← Return to EverLens Home
+          ← Return to DNA Weddings Home
         </Link>
       </div>
     </div>

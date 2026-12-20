@@ -40,7 +40,7 @@ export default function AdminError({
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xs bg-teal hover:bg-[#389a8a] text-[#0B0F0E] text-xs font-sans font-semibold transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] text-xs font-sans font-semibold transition-colors cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Try Again</span>

@@ -97,7 +97,7 @@ export const PortalVideosView: React.FC<PortalVideosViewProps> = ({
       {/* Videos List / Empty State */}
       {filteredVideos.length === 0 ? (
         <div className="py-20 text-center space-y-3 border border-[#EAE8DA]/10 rounded-xs bg-[#171D1C]/60 p-8">
-          <div className="w-12 h-12 rounded-full bg-[#43B19F]/10 border border-[#43B19F]/20 flex items-center justify-center text-[#43B19F] mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5] mx-auto">
             <PlayCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -117,7 +117,7 @@ export const PortalVideosView: React.FC<PortalVideosViewProps> = ({
             return (
               <div
                 key={video._id}
-                className="group bg-[#171D1C] border border-[#EAE8DA]/10 rounded-xs overflow-hidden flex flex-col justify-between hover:border-[#43B19F]/30 transition-all duration-300 shadow-lg"
+                className="group bg-[#171D1C] border border-[#EAE8DA]/10 rounded-xs overflow-hidden flex flex-col justify-between hover:border-[#01A8B5]/30 transition-all duration-300 shadow-lg"
               >
                 {/* Large Video Frame with Center Play Button */}
                 <div
@@ -143,13 +143,13 @@ export const PortalVideosView: React.FC<PortalVideosViewProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40 group-hover:via-black/20 transition-colors pointer-events-none" />
 
                   {/* Prominent Play Button */}
-                  <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#43B19F] text-[#0F1413] flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE8DA]">
+                  <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#01A8B5] text-[#0F1413] flex items-center justify-center shadow-2xl transition-all duration-300 group-hover:scale-110 group-hover:bg-[#EAE8DA]">
                     <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
                   </div>
 
                   {/* Top Badges: Category & Video Format */}
                   <div className="absolute top-4 left-4 flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-1 rounded-full bg-[#43B19F]/20 border border-[#43B19F]/40 text-[#43B19F] text-[10px] uppercase font-mono tracking-widest font-semibold backdrop-blur-xs">
+                    <span className="px-2.5 py-1 rounded-full bg-[#01A8B5]/20 border border-[#01A8B5]/40 text-[#01A8B5] text-[10px] uppercase font-mono tracking-widest font-semibold backdrop-blur-xs">
                       {formatCategoryLabel(video.category)}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-[#EAE8DA]/80 text-[10px] uppercase font-sans tracking-widest">
@@ -174,7 +174,7 @@ export const PortalVideosView: React.FC<PortalVideosViewProps> = ({
                           e.stopPropagation();
                           onDownloadVideo(video);
                         }}
-                        className="p-2 text-[#EAE8DA]/60 hover:text-[#43B19F] hover:bg-white/5 rounded-xs transition-colors cursor-pointer"
+                        className="p-2 text-[#EAE8DA]/60 hover:text-[#01A8B5] hover:bg-white/5 rounded-xs transition-colors cursor-pointer"
                         title="Download Video"
                       >
                         <Download className="w-4 h-4" />
@@ -183,7 +183,7 @@ export const PortalVideosView: React.FC<PortalVideosViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onPlayVideo(video, index)}
-                      className="px-4 py-1.5 bg-[#43B19F]/10 hover:bg-[#43B19F] text-[#43B19F] hover:text-[#0F1413] border border-[#43B19F]/30 rounded-xs text-xs font-medium tracking-wide transition-colors cursor-pointer"
+                      className="px-4 py-1.5 bg-[#01A8B5]/10 hover:bg-[#01A8B5] text-[#01A8B5] hover:text-[#0F1413] border border-[#01A8B5]/30 rounded-xs text-xs font-medium tracking-wide transition-colors cursor-pointer"
                     >
                       Watch
                     </button>

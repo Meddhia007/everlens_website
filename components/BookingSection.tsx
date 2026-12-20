@@ -88,7 +88,7 @@ export const BookingSection: React.FC = () => {
     }
 
     // Requirement: console.log data
-    console.log('EverLens Weddings - New Booking Inquiry:', formData);
+    console.log('DNA Weddings - New Booking Inquiry:', formData);
 
     setIsSubmitted(true);
   };
@@ -126,7 +126,7 @@ export const BookingSection: React.FC = () => {
               Got it — we’ll be in touch within 24 hours.
             </h3>
             <p className="font-body text-body text-ink/80 leading-relaxed max-w-xl">
-              Thank you for considering EverLens for your wedding. We review availability and date logistics personally and will reply directly to your inquiry.
+              Thank you for considering DNA Weddings for your wedding. We review availability and date logistics personally and will reply directly to your inquiry.
             </p>
             <div className="pt-4">
               <button

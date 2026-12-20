@@ -124,13 +124,13 @@ export async function processArchiveJob(jobId: string): Promise<void> {
       }
 
       // Include an archival manifest text file in root of ZIP
-      const manifestContent = `EVERLENS WEDDINGS — ARCHIVAL COLLECTION
+      const manifestContent = `DNA WEDDINGS — ARCHIVAL COLLECTION
 Couple: ${job.coupleNames}
 Delivered: ${new Date().toISOString()}
 Files Packaged: ${packagedCount} of ${items.length}
 
 Each chapter contains your original master files grading specifications.
-Thank you for trusting EverLens with your celebration memories.
+Thank you for trusting DNA Weddings with your celebration memories.
 `;
       archive.append(manifestContent, { name: 'README_ARCHIVE.txt' });
 

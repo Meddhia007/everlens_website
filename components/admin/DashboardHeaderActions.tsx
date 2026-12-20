@@ -13,7 +13,7 @@ export const DashboardHeaderActions: React.FC = () => {
       <button
         type="button"
         onClick={openNewGallery}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
       >
         <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
         <span>New Gallery</span>
@@ -32,7 +32,7 @@ export const DashboardHeaderActions: React.FC = () => {
           }
           window.location.href = '/';
         }}
-        className="inline-flex items-center gap-1.5 text-xs text-[#9EABA2] hover:text-[#43B19F] transition-colors px-3 py-2 rounded-[8px] border border-white/[0.08] hover:bg-white/[0.04] cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-xs text-[#9EABA2] hover:text-[#01A8B5] transition-colors px-3 py-2 rounded-[8px] border border-white/[0.08] hover:bg-white/[0.04] cursor-pointer"
       >
         <span>Return to Website</span>
         <ExternalLink className="w-3 h-3 text-[#9EABA2]" />

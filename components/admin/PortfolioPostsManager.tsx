@@ -1353,7 +1353,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                     </div>
                     <div className="w-full bg-ink-2 rounded-full h-1.5 overflow-hidden border border-cream/10">
                       <div
-                        className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(67,177,159,0.7)]"
+                        className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(1, 168, 181,0.7)]"
                         style={{ width: `${Math.max(2, uploadPercent)}%` }}
                       />
                     </div>
@@ -1391,7 +1391,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                       </div>
                       <div className="w-48 mx-auto bg-ink-3 rounded-full h-1.5 overflow-hidden border border-cream/10">
                         <div
-                          className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(67,177,159,0.5)]"
+                          className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(1, 168, 181,0.5)]"
                           style={{ width: `${Math.max(2, uploadPercent)}%` }}
                         />
                       </div>
@@ -1548,7 +1548,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                 type="button"
                 onClick={handleSavePost}
                 disabled={isSaving}
-                className="px-5 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-ink font-semibold rounded-[8px] text-xs transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 active:scale-[0.97] hover:brightness-105"
+                className="px-5 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-ink font-semibold rounded-[8px] text-xs transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 active:scale-[0.97] hover:brightness-105"
               >
                 {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                 <span>{editingPost ? 'Save Changes' : 'Publish Carousel Post'}</span>
@@ -1679,7 +1679,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                     </div>
                     <div className="w-full bg-ink-2 rounded-full h-1.5 overflow-hidden border border-cream/10">
                       <div
-                        className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(67,177,159,0.7)]"
+                        className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(1, 168, 181,0.7)]"
                         style={{ width: `${Math.max(2, batchUploadPercent)}%` }}
                       />
                     </div>
@@ -1716,7 +1716,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                       </div>
                       <div className="w-48 mx-auto bg-ink-3 rounded-full h-1.5 overflow-hidden border border-cream/10">
                         <div
-                          className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(67,177,159,0.5)]"
+                          className="bg-teal h-full transition-all duration-150 ease-out shadow-[0_0_8px_rgba(1, 168, 181,0.5)]"
                           style={{ width: `${Math.max(2, batchUploadPercent)}%` }}
                         />
                       </div>
@@ -1787,7 +1787,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                 type="button"
                 onClick={handleBatchCreate}
                 disabled={isSaving || batchPhotos.length === 0}
-                className="px-5 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-ink font-semibold rounded-[8px] text-xs transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 active:scale-[0.97] hover:brightness-105"
+                className="px-5 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-ink font-semibold rounded-[8px] text-xs transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2 active:scale-[0.97] hover:brightness-105"
               >
                 {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Split className="w-3.5 h-3.5" />}
                 <span>

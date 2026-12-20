@@ -6,12 +6,12 @@
   --ink: #0F1413;
   --ink-2: #171D1C;
   --ink-3: #1D2422;
-  --teal: #43B19F;
-  --teal-glow: rgba(67, 177, 159, 0.45);
+  --teal: #01A8B5;
+  --teal-glow: rgba(1, 168, 181, 0.45);
   --gray: #7A7D7E;
   --cream: #EAE8DA;
 
-  --color-teal: #43B19F;
+  --color-teal: #01A8B5;
   --color-cream: #EAE8DA;
   --color-ink: #0F1413;
 }
@@ -50,7 +50,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Custom Scrollbar in Cinematic Teal */
+/* Custom Scrollbar in Brand Cyan-Teal */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -59,11 +59,11 @@
   background: #0F1413;
 }
 ::-webkit-scrollbar-thumb {
-  background: #43B19F;
+  background: #01A8B5;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #52C2B1;
+  background: #1CC0CD;
 }
 
 /* Safe area inset support */
@@ -109,8 +109,8 @@
 
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 var(--teal-glow); }
-  70% { box-shadow: 0 0 0 22px rgba(67, 177, 159, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(67, 177, 159, 0); }
+  70% { box-shadow: 0 0 0 22px rgba(1, 168, 181, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(1, 168, 181, 0); }
 }
 
 @keyframes pulse2 {
@@ -120,7 +120,7 @@
 }
 
 /* ==========================================================================
-   UNIFIED CINEMATIC MOTION SYSTEM (EverLens Living Website)
+   UNIFIED CINEMATIC MOTION SYSTEM (DNA Weddings Living Website)
    ========================================================================== */
 
 /* 1. Luxury Button Light Sheen (Reflection Sweep on Hover) */
@@ -316,7 +316,7 @@
   transform: scale(0.97);
 }
 .btn-fill {
-  background: linear-gradient(to bottom, #48C9B0, #36998A);
+  background: linear-gradient(to bottom, #01B9C7, #018E99);
   color: var(--ink);
   font-weight: 600;
 }

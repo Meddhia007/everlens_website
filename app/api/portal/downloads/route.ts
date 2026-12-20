@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
       .lean();
 
     const now = new Date();
-    const safeSlug = (session.coupleNames || gallery.coupleNames || 'everlens')
+    const safeSlug = (session.coupleNames || gallery.coupleNames || 'dna_weddings')
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '_')
       .replace(/^_+|_+$/g, '');

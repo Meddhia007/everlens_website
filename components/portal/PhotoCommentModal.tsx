@@ -162,7 +162,7 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || !commentText.trim()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] text-xs font-semibold rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] text-xs font-semibold rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

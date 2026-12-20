@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
     const safeSlug = coupleNames
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '') || 'everlens';
+      .replace(/^_+|_+$/g, '') || 'dna_weddings';
 
     const zipFilename = `${safeSlug}_${typeParam === 'everything' ? 'complete_collection' : typeParam}.zip`;
 
@@ -159,17 +159,17 @@ export async function GET(request: NextRequest) {
         }
 
         // Add studio archival note text file
-        const manifestText = `EVERLENS WEDDINGS — ARCHIVE COLLECTION
+        const manifestText = `DNA WEDDINGS — ARCHIVE COLLECTION
 Couple: ${coupleNames}
 Delivered: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
 Collection Type: ${typeParam.toUpperCase()}
 Total Files: ${items.length}
 
 All photographs are delivered in original full-resolution master quality.
-Thank you for entrusting EverLens Weddings with your timeless memories.
+Thank you for entrusting DNA Weddings with your timeless memories.
 www.everlensweddings.com
 `;
-        archive.append(manifestText, { name: 'README_EVERLENS.txt' });
+        archive.append(manifestText, { name: 'README_DNA_WEDDINGS.txt' });
 
         await archive.finalize();
       } catch (streamErr) {

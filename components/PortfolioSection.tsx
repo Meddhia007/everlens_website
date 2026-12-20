@@ -191,7 +191,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
         </div>
       ) : filteredPosts.length === 0 ? (
         <div className="py-20 px-6 text-center border border-white/10 rounded-[14px] bg-[#131918]/60 max-w-2xl mx-auto my-8 backdrop-blur-xs reveal-on-scroll">
-          <div className="w-12 h-12 rounded-full bg-[#43B19F]/10 border border-[#43B19F]/30 flex items-center justify-center mx-auto mb-4 text-[#43B19F]">
+          <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 flex items-center justify-center mx-auto mb-4 text-[#01A8B5]">
             <Sparkles className="w-5 h-5" />
           </div>
           <h3 className="font-serif text-xl sm:text-2xl text-cream font-medium tracking-tight">

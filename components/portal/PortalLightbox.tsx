@@ -225,7 +225,7 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
             {currentItem.type === 'video' ? 'Video' : 'Photograph'} {currentIndex + 1} of {items.length}
           </span>
           {currentItem.type === 'photo' && !isGuest && (
-            <span className="text-[11px] font-sans text-[#43B19F] bg-[#43B19F]/15 px-2.5 py-0.5 rounded-[8px] border border-[#43B19F]/30 font-medium">
+            <span className="text-[11px] font-sans text-[#01A8B5] bg-[#01A8B5]/15 px-2.5 py-0.5 rounded-[8px] border border-[#01A8B5]/30 font-medium">
               {selectedIds.size} / {maxCap} selected
             </span>
           )}
@@ -240,8 +240,8 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
               className={clsx(
                 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] text-xs font-medium transition-all cursor-pointer active:scale-[0.97]',
                 isSelected
-                  ? 'bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0F1413] font-semibold shadow-xs'
-                  : 'border border-white/30 text-white hover:border-[#43B19F] hover:text-[#43B19F] bg-black/30'
+                  ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0F1413] font-semibold shadow-xs'
+                  : 'border border-white/30 text-white hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30'
               )}
             >
               {isSelected ? (
@@ -264,12 +264,12 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
           >
             {isDownloading ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#43B19F]" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#01A8B5]" />
                 <span className="hidden sm:inline">Downloading...</span>
               </>
             ) : downloadSuccess ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#43B19F]" />
+                <Check className="w-3.5 h-3.5 text-[#01A8B5]" />
                 <span className="hidden sm:inline">Downloaded</span>
               </>
             ) : (
@@ -284,7 +284,7 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
             <button
               type="button"
               onClick={() => onCommentPhoto(currentItem)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-white/20 text-xs font-sans text-white/80 hover:text-white hover:border-[#43B19F] hover:text-[#43B19F] bg-black/30 transition-all cursor-pointer active:scale-[0.97]"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-white/20 text-xs font-sans text-white/80 hover:text-white hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30 transition-all cursor-pointer active:scale-[0.97]"
               title="Flag an issue / comment on this photo"
             >
               <Flag className="w-3.5 h-3.5" />

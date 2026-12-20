@@ -8,7 +8,7 @@ export default function Loading() {
         <div className="w-10 h-10 rounded-full border-2 border-teal/30 border-t-teal animate-spin" />
       </div>
       <p className="font-serif italic text-cream/60 text-sm tracking-wider animate-pulse">
-        EverLens
+        DNA Weddings
       </p>
     </div>
   );

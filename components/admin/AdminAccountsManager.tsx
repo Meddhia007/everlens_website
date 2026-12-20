@@ -164,7 +164,7 @@ export const AdminAccountsManager: React.FC = () => {
             setCreateError(null);
             setIsCreateOpen(true);
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-gradient-to-b from-[#48C9B0] to-[#36998A] text-[#0B0F0E] font-sans font-semibold text-xs shadow-sm hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans font-semibold text-xs shadow-sm hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shrink-0"
         >
           <UserPlus className="w-4 h-4" />
           <span>New Admin Account</span>
@@ -432,7 +432,7 @@ export const AdminAccountsManager: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 rounded-[6px] bg-teal hover:bg-[#389a8a] text-[#0B0F0E] font-sans font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-[6px] bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Creating...' : 'Create Admin'}
                 </button>

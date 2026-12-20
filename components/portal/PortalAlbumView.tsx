@@ -48,7 +48,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
           <h2 className="font-serif text-3xl sm:text-4xl text-[#EAE8DA] font-medium tracking-tight">
             Your Wedding Album
           </h2>
-          <p className="text-sm font-sans text-[#43B19F]">
+          <p className="text-sm font-sans text-[#01A8B5]">
             {selectedItems.length} / {maxCap} photos selected
           </p>
         </div>
@@ -59,7 +59,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
             <button
               type="button"
               onClick={onContinueSelecting}
-              className="px-4 py-2 border border-[#EAE8DA]/25 hover:border-[#43B19F] hover:text-[#43B19F] rounded-[8px] text-xs font-medium text-[#EAE8DA] transition-all cursor-pointer active:scale-[0.97]"
+              className="px-4 py-2 border border-[#EAE8DA]/25 hover:border-[#01A8B5] hover:text-[#01A8B5] rounded-[8px] text-xs font-medium text-[#EAE8DA] transition-all cursor-pointer active:scale-[0.97]"
             >
               Continue Selecting
             </button>
@@ -67,7 +67,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
               type="button"
               onClick={() => setIsConfirmOpen(true)}
               disabled={isSubmitting}
-              className="px-5 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.97]"
+              className="px-5 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.97]"
             >
               {isSubmitting ? (
                 <>
@@ -96,7 +96,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
                 Submit {selectedItems.length} {selectedItems.length === 1 ? 'Photograph' : 'Photographs'} for Your Album?
               </h3>
               <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/70 leading-relaxed">
-                Your selected photographs will be sent directly to EverLens so we can begin designing and curating your wedding album.
+                Your selected photographs will be sent directly to DNA Weddings so we can begin designing and curating your wedding album.
               </p>
             </div>
 
@@ -113,7 +113,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
                 type="button"
                 onClick={handleConfirmSubmit}
                 disabled={isSubmitting}
-                className="px-5 py-2 bg-gradient-to-b from-[#48C9B0] to-[#36998A] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.97]"
+                className="px-5 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.97]"
               >
                 {isSubmitting ? (
                   <>
@@ -131,9 +131,9 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
 
       {/* LOCKED STATE BANNER */}
       {locked && (
-        <div className="p-6 rounded-[14px] border border-[#43B19F]/30 bg-[#162925] flex items-start gap-4 shadow-lg animate-in fade-in slide-in-from-top-3 duration-200">
-          <div className="w-10 h-10 rounded-full bg-[#43B19F]/20 border border-[#43B19F]/40 flex items-center justify-center text-[#43B19F] shrink-0 mt-0.5 animate-check-in">
-            <Check className="w-5 h-5 text-[#43B19F] stroke-[2.5]" />
+        <div className="p-6 rounded-[14px] border border-[#01A8B5]/30 bg-[#162925] flex items-start gap-4 shadow-lg animate-in fade-in slide-in-from-top-3 duration-200">
+          <div className="w-10 h-10 rounded-full bg-[#01A8B5]/20 border border-[#01A8B5]/40 flex items-center justify-center text-[#01A8B5] shrink-0 mt-0.5 animate-check-in">
+            <Check className="w-5 h-5 text-[#01A8B5] stroke-[2.5]" />
           </div>
           <div className="space-y-1">
             <h3 className="font-serif text-xl text-[#EAE8DA] font-medium">
@@ -143,7 +143,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
               {selectedItems.length} photographs selected
             </p>
             <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/70 leading-relaxed pt-1">
-              Your selected photographs have been successfully sent to EverLens. If you ever need to adjust your selection, please feel free to contact us.
+              Your selected photographs have been successfully sent to DNA Weddings. If you ever need to adjust your selection, please feel free to contact us.
             </p>
           </div>
         </div>
@@ -152,7 +152,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
       {/* EMPTY STATE */}
       {!locked && selectedItems.length === 0 ? (
         <div className="py-20 text-center space-y-4 border border-[#EAE8DA]/10 rounded-[14px] bg-[#171D1C]/60 p-8">
-          <div className="w-12 h-12 rounded-full bg-[#43B19F]/10 border border-[#43B19F]/20 flex items-center justify-center text-[#43B19F] mx-auto">
+          <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5] mx-auto">
             <BookOpen className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -166,7 +166,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
           <button
             type="button"
             onClick={onContinueSelecting}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-b from-[#48C9B0] to-[#36998A] hover:brightness-105 text-[#0F1413] font-semibold text-xs tracking-wide rounded-[8px] transition-all cursor-pointer active:scale-[0.97]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#0F1413] font-semibold text-xs tracking-wide rounded-[8px] transition-all cursor-pointer active:scale-[0.97]"
           >
             <span>Browse Photos →</span>
           </button>
@@ -177,7 +177,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
           {selectedItems.map((item, index) => (
             <div
               key={item._id}
-              className="group bg-[#171D1C] border border-[#EAE8DA]/10 rounded-[14px] overflow-hidden flex flex-col justify-between hover:border-[#43B19F]/30 transition-all card-lift"
+              className="group bg-[#171D1C] border border-[#EAE8DA]/10 rounded-[14px] overflow-hidden flex flex-col justify-between hover:border-[#01A8B5]/30 transition-all card-lift"
             >
               {/* Photo Display */}
               <div
@@ -271,7 +271,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
           <button
             type="button"
             onClick={onContinueSelecting}
-            className="inline-flex items-center gap-2 text-xs font-sans text-[#43B19F] hover:text-[#EAE8DA] transition-colors cursor-pointer active:scale-[0.97]"
+            className="inline-flex items-center gap-2 text-xs font-sans text-[#01A8B5] hover:text-[#EAE8DA] transition-colors cursor-pointer active:scale-[0.97]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Continue Selecting Photos</span>
@@ -280,7 +280,7 @@ export const PortalAlbumView: React.FC<PortalAlbumViewProps> = ({
             type="button"
             onClick={() => setIsConfirmOpen(true)}
             disabled={isSubmitting}
-            className="px-6 py-2.5 bg-gradient-to-b from-[#48C9B0] to-[#36998A] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.97]"
+            className="px-6 py-2.5 bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#0F1413] rounded-[8px] text-xs font-semibold tracking-wide transition-all shadow-xs cursor-pointer disabled:opacity-50 active:scale-[0.97]"
           >
             Submit Selection ({selectedItems.length})
           </button>

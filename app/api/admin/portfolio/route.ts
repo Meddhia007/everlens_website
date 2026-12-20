@@ -65,7 +65,7 @@ export async function GET(request: NextRequest) {
             _id: item._id.toString(),
             title: coupleTitle,
             slug: `gallery-media-${item._id.toString()}`,
-            location: item.location || (gallery?.coupleNames ? 'Tunisia' : 'Everlens Portfolio'),
+            location: item.location || (gallery?.coupleNames ? 'Tunisia' : 'DNA Weddings Portfolio'),
             year: weddingYear,
             category: itemCategory,
             coverImage: mediaUrl,

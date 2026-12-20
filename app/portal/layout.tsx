@@ -102,14 +102,13 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="text-left group cursor-pointer focus:outline-none"
+              className="text-left group cursor-pointer focus:outline-none inline-flex items-center"
             >
-              <span className="font-serif text-[22px] tracking-[0.08em] font-medium text-[#EAE8DA] uppercase block group-hover:text-[#43B19F] transition-colors">
-                EVERLENS
-              </span>
-              <span className="font-script text-[14px] text-[#43B19F] block -mt-1 font-normal">
-                Weddings
-              </span>
+              <img
+                src="/logo.png"
+                alt="DNA Weddings"
+                className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
             </button>
 
             {/* Couple Names & Date */}
@@ -135,12 +134,12 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
                   className={clsx(
                     'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xs text-[13px] font-medium tracking-wide transition-all duration-200 cursor-pointer text-left',
                     isActive
-                      ? 'bg-[#43B19F] text-[#0F1413] font-semibold shadow-xs'
+                      ? 'bg-[#01A8B5] text-[#0F1413] font-semibold shadow-xs'
                       : 'text-[#EAE8DA]/70 hover:text-[#EAE8DA] hover:bg-[#1D2422]'
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={isActive ? 'text-[#0F1413]' : 'text-[#43B19F]'}>
+                    <span className={isActive ? 'text-[#0F1413]' : 'text-[#01A8B5]'}>
                       {item.icon}
                     </span>
                     <span>{item.label}</span>
@@ -151,7 +150,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
                         'text-[10px] font-mono px-2 py-0.5 rounded-full',
                         isActive
                           ? 'bg-[#0F1413]/20 text-[#0F1413]'
-                          : 'bg-[#43B19F]/20 text-[#43B19F]'
+                          : 'bg-[#01A8B5]/20 text-[#01A8B5]'
                       )}
                     >
                       {item.badge}
@@ -168,7 +167,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => handleLogout('/')}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#EAE8DA]/60 hover:text-[#43B19F] transition-colors rounded-xs cursor-pointer text-left"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#EAE8DA]/60 hover:text-[#01A8B5] transition-colors rounded-xs cursor-pointer text-left"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Return to Website</span>
@@ -178,7 +177,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             onClick={() => handleLogout('/portal/login')}
             className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#EAE8DA]/60 hover:text-[#EAE8DA] hover:bg-[#1D2422] transition-colors rounded-xs cursor-pointer text-left"
           >
-            <LogOut className="w-3.5 h-3.5 text-[#43B19F]" />
+            <LogOut className="w-3.5 h-3.5 text-[#01A8B5]" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -190,16 +189,18 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
         className="min-h-screen flex flex-col min-w-0 md:pl-64 bg-[#0F1413]"
       >
         {/* Mobile Minimal Top Bar */}
-        <header className="md:hidden flex items-center justify-between px-5 py-4 bg-[#171D1C]/90 backdrop-blur-md border-b border-[#EAE8DA]/10 sticky top-0 z-30">
+        <header className="md:hidden flex items-center justify-between px-5 py-3.5 bg-[#171D1C]/90 backdrop-blur-md border-b border-[#EAE8DA]/10 sticky top-0 z-30">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="text-left cursor-pointer"
+            className="text-left cursor-pointer flex items-center gap-3"
           >
-            <span className="font-serif text-[17px] tracking-[0.06em] font-medium text-[#EAE8DA] uppercase block">
-              EVERLENS
-            </span>
-            <span className="text-[11px] text-[#EAE8DA]/60 block -mt-0.5 font-sans">
+            <img
+              src="/logo.png"
+              alt="DNA Weddings"
+              className="h-8 w-auto object-contain"
+            />
+            <span className="text-[11px] text-[#EAE8DA]/60 block font-sans border-l border-[#EAE8DA]/15 pl-3">
               {coupleNamesDisplay}
             </span>
           </button>
@@ -208,14 +209,14 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => handleLogout('/')}
-              className="text-[11px] font-sans text-[#EAE8DA]/60 hover:text-[#43B19F] transition-colors cursor-pointer"
+              className="text-[11px] font-sans text-[#EAE8DA]/60 hover:text-[#01A8B5] transition-colors cursor-pointer"
             >
               Website
             </button>
             <button
               type="button"
               onClick={() => handleLogout('/portal/login')}
-              className="text-[11px] font-sans text-[#43B19F] hover:text-[#EAE8DA] transition-colors cursor-pointer"
+              className="text-[11px] font-sans text-[#01A8B5] hover:text-[#EAE8DA] transition-colors cursor-pointer"
             >
               Sign Out
             </button>
@@ -242,13 +243,13 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
               onClick={() => handleNavClick(item.id)}
               className={clsx(
                 'flex-1 flex flex-col items-center justify-center py-1.5 px-1 relative transition-colors cursor-pointer select-none',
-                isActive ? 'text-[#43B19F]' : 'text-[#EAE8DA]/55 hover:text-[#EAE8DA]'
+                isActive ? 'text-[#01A8B5]' : 'text-[#EAE8DA]/55 hover:text-[#EAE8DA]'
               )}
             >
               <div className="relative">
                 {item.icon}
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#43B19F] text-[#0F1413] text-[9px] font-mono font-bold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-full bg-[#01A8B5] text-[#0F1413] text-[9px] font-mono font-bold flex items-center justify-center">
                     {item.badge}
                   </span>
                 )}
@@ -256,7 +257,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
               <span
                 className={clsx(
                   'text-[10px] tracking-wide mt-1 font-sans',
-                  isActive ? 'font-semibold text-[#43B19F]' : 'font-normal'
+                  isActive ? 'font-semibold text-[#01A8B5]' : 'font-normal'
                 )}
               >
                 {item.label}

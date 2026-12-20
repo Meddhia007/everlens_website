@@ -460,7 +460,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         onClick={() => fileInputRef.current?.click()}
         className={`relative border-2 border-dashed rounded-xs p-8 sm:p-10 text-center cursor-pointer transition-all select-none ${
           isDragging
-            ? 'border-teal bg-teal/10 shadow-[0_0_20px_rgba(67,177,159,0.15)]'
+            ? 'border-teal bg-teal/10 shadow-[0_0_20px_rgba(1, 168, 181,0.15)]'
             : 'border-white/10 hover:border-teal/40 bg-[#131918] hover:bg-[#161E1D]'
         }`}
       >

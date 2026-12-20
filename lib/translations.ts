@@ -133,7 +133,7 @@ export const translations: Record<Language, Translations> = {
       about: 'À Propos',
       contact: 'Contact',
       portal: 'Espace Client',
-      tagline: 'EverLens Weddings • Cinématographie & Photographie Éditoriale',
+      tagline: 'DNA Weddings • Cinématographie & Photographie Éditoriale',
       current_lang: 'FR',
       other_lang: 'EN',
     },
@@ -299,7 +299,7 @@ export const translations: Record<Language, Translations> = {
     about: {
       title: 'Votre journée. Notre passion pour la sublimer.',
       quote: '« Chaque mariage est une œuvre de cinéma. Le vôtre mérite d’être raconté comme tel. »',
-      desc: 'EverLens est un studio de photographie et cinématographie de mariage éditorial basé en Tunisie. Nous croyons que chaque célébration mérite d’être immortalisée avec authenticité, émotion et un sens cinématographique intemporel.',
+      desc: 'DNA Weddings est un studio de photographie et cinématographie de mariage éditorial basé en Tunisie. Nous croyons que chaque célébration mérite d’être immortalisée avec authenticité, émotion et un sens cinématographique intemporel.',
       stat1_num: '150+',
       stat1_label: 'Mariages célébrés',
       stat2_num: '9',
@@ -337,7 +337,7 @@ export const translations: Record<Language, Translations> = {
       success_btn: 'Envoyer un autre message',
     },
     footer: {
-      tagline: 'EverLens Weddings • Cinématographie & Photographie Éditoriale',
+      tagline: 'DNA Weddings • Cinématographie & Photographie Éditoriale',
       rights: 'Tous droits réservés.',
     },
     whatsapp: {
@@ -352,7 +352,7 @@ export const translations: Record<Language, Translations> = {
       about: 'About',
       contact: 'Contact',
       portal: 'Client Portal',
-      tagline: 'EverLens Weddings • Editorial Cinematography & Photography',
+      tagline: 'DNA Weddings • Editorial Cinematography & Photography',
       current_lang: 'EN',
       other_lang: 'FR',
     },
@@ -518,7 +518,7 @@ export const translations: Record<Language, Translations> = {
     about: {
       title: 'Your day. Our obsession with getting it right.',
       quote: '“Every wedding is cinema. Yours deserves to be treated that way.”',
-      desc: 'EverLens is an editorial wedding photography and cinematography studio based in Tunisia. We believe every celebration deserves to be preserved with authenticity, emotion, and an archival cinematic sensibility.',
+      desc: 'DNA Weddings is an editorial wedding photography and cinematography studio based in Tunisia. We believe every celebration deserves to be preserved with authenticity, emotion, and an archival cinematic sensibility.',
       stat1_num: '150+',
       stat1_label: 'Weddings captured',
       stat2_num: '9',
@@ -556,7 +556,7 @@ export const translations: Record<Language, Translations> = {
       success_btn: 'Send another message',
     },
     footer: {
-      tagline: 'EverLens Weddings • Editorial Cinematography & Photography',
+      tagline: 'DNA Weddings • Editorial Cinematography & Photography',
       rights: 'All rights reserved.',
     },
     whatsapp: {
