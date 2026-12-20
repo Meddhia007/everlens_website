@@ -10,34 +10,34 @@ export const MarqueeStrip: React.FC = () => {
     language === 'fr'
       ? [
           'DNA WEDDINGS',
-          'CINÉMATOGRAPHIE 4K',
-          'PHOTOGRAPHIE ÉDITORIALE',
+          'CINÉMATOGRAPHIE',
+          'PHOTOGRAPHIE ARTISTIQUE',
           'MARIAGE & WTEYA',
           'HENNA & TRADITIONS',
-          'DRONE AÉRIEN 5.1K',
-          'ALBUMS HAUTE COUTURE',
-          'TUNISIE & DESTINATION',
+          'VIDÉOGRAPHIE AÉRIENNE',
+          'PHOTOBOOK',
+          'TOUTE LA TUNISIE',
         ]
       : language === 'ar'
       ? [
           'DNA WEDDINGS',
-          'سينما 4K احترافية',
+          'تصوير سينمائي',
           'تصوير فوتوغرافي فني',
           'الزفاف والوطية',
           'الحنّة والتقاليد التونسية',
-          'تصوير جوي درون 5.1K',
-          'ألبومات فاخرة',
-          'تونس والعالم',
+          'تصوير فيديو جوي',
+          'فوتوبوك',
+          'كامل تراب الجمهورية التونسية',
         ]
       : [
           'DNA WEDDINGS',
-          '4K CINEMATOGRAPHY',
-          'EDITORIAL PHOTOGRAPHY',
+          'CINEMATOGRAPHY',
+          'ARTISTIC PHOTOGRAPHY',
           'MARIAGE & WTEYA',
           'HENNA & HERITAGE',
-          '5.1K AERIAL CINEMA',
-          'HEIRLOOM ALBUMS',
-          'TUNISIA & DESTINATION',
+          'AERIAL VIDEOGRAPHY',
+          'PHOTOBOOK',
+          'ALL ACROSS TUNISIA',
         ];
 
   const loop = [...items, ...items];

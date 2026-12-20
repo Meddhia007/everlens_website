@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 export const Hero: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   const handleScrollToPortfolio = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -133,18 +133,8 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Side Cinema Specs / Scroll Indicator */}
-        <div className="hidden lg:flex flex-col items-end gap-5 pb-1 opacity-0 [animation:fadeIn_1s_ease_forwards] [animation-delay:1.3s]">
-          <div className="text-right space-y-1 font-mono text-[11px] text-white/45 tracking-widest uppercase">
-            <div className="text-[#01A8B5]" dir="ltr">4K 120P · RAW 61MP</div>
-            <div>
-              {language === 'fr'
-                ? 'TUNISIE & INTERNATIONAL'
-                : language === 'ar'
-                ? 'تونس والعالم'
-                : 'TUNISIA & DESTINATION'}
-            </div>
-          </div>
+        {/* Right Side Scroll Indicator */}
+        <div className="hidden lg:flex flex-col items-end pb-1 opacity-0 [animation:fadeIn_1s_ease_forwards] [animation-delay:1.3s]">
           <a
             href="#work"
             onClick={handleScrollToPortfolio}
