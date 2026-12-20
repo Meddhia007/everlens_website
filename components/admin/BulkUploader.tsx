@@ -424,16 +424,16 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
   return (
     <div className="space-y-4 text-left">
       {/* 0. Celebration Category Selector */}
-      <div className="p-3 sm:p-4 bg-[#131918] border border-white/[0.08] rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
+      <div className="p-3 sm:p-4 bg-[#111619] border border-white/[0.08] rounded-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
         <div className="flex items-center gap-2.5 flex-wrap">
-          <label htmlFor="bulk-target-category" className="text-[#9EABA2] font-medium shrink-0">
+          <label htmlFor="bulk-target-category" className="text-[#94A3AD] font-medium shrink-0">
             Target Celebration:
           </label>
           <select
             id="bulk-target-category"
             value={targetCategory}
             onChange={(e) => setTargetCategory(e.target.value)}
-            className="bg-[#182220] border border-teal/40 rounded-xs px-3 py-1.5 text-xs text-teal font-semibold focus:outline-none focus:border-teal cursor-pointer shadow-sm"
+            className="bg-[#182024] border border-teal/40 rounded-xs px-3 py-1.5 text-xs text-teal font-semibold focus:outline-none focus:border-teal cursor-pointer shadow-sm"
           >
             {categoryOptions.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
@@ -443,7 +443,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           </select>
         </div>
 
-        <p className="text-[11px] text-[#9EABA2]">
+        <p className="text-[11px] text-[#94A3AD]">
           All files dropped below will be registered under{' '}
           <span className="text-teal font-semibold">
             {formatCategoryLabel(targetCategory, availableCategories)}
@@ -461,7 +461,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         className={`relative border-2 border-dashed rounded-xs p-8 sm:p-10 text-center cursor-pointer transition-all select-none ${
           isDragging
             ? 'border-teal bg-teal/10 shadow-[0_0_20px_rgba(1, 168, 181,0.15)]'
-            : 'border-white/10 hover:border-teal/40 bg-[#131918] hover:bg-[#161E1D]'
+            : 'border-white/10 hover:border-teal/40 bg-[#111619] hover:bg-[#161D21]'
         }`}
       >
         <input
@@ -484,10 +484,10 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs sm:text-sm font-medium text-[#F4F3ED]">
+            <p className="text-xs sm:text-sm font-medium text-[#F4F7F8]">
               Drag &amp; drop wedding photos and films here, or <span className="text-teal underline underline-offset-2">browse files</span>
             </p>
-            <p className="text-[11px] font-sans text-[#9EABA2]">
+            <p className="text-[11px] font-sans text-[#94A3AD]">
               Direct R2 presigned streaming: zero server proxying. Supports RAW photos, high-res JPEGs, and multi-GB 4K videos.
             </p>
           </div>
@@ -496,11 +496,11 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
 
       {/* 2. Upload Progress Queue List */}
       {queue.length > 0 && (
-        <div className="bg-[#131918] border border-white/[0.08] rounded-xs p-4 sm:p-5 space-y-3 shadow-xl">
+        <div className="bg-[#111619] border border-white/[0.08] rounded-xs p-4 sm:p-5 space-y-3 shadow-xl">
           {/* Queue Header */}
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 text-xs font-sans">
             <div className="flex items-center gap-3">
-              <span className="font-medium text-[#F4F3ED]">
+              <span className="font-medium text-[#F4F7F8]">
                 Upload Queue ({queue.length})
               </span>
               {activeCount > 0 && (
@@ -519,7 +519,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
               <button
                 type="button"
                 onClick={handleClearCompleted}
-                className="text-[11px] text-[#9EABA2] hover:text-white underline cursor-pointer"
+                className="text-[11px] text-[#94A3AD] hover:text-white underline cursor-pointer"
               >
                 Clear completed ({completedCount})
               </button>
@@ -531,7 +531,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
             {queue.map((item) => (
               <div
                 key={item.id}
-                className="p-2.5 bg-[#182220] border border-white/10 rounded-xs space-y-1.5 text-xs font-sans"
+                className="p-2.5 bg-[#182024] border border-white/10 rounded-xs space-y-1.5 text-xs font-sans"
               >
                 {/* File Info Row */}
                 <div className="flex items-center justify-between gap-3">
@@ -539,12 +539,12 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     {item.type === 'video' ? (
                       <Film className="w-3.5 h-3.5 text-teal shrink-0" />
                     ) : (
-                      <ImageIcon className="w-3.5 h-3.5 text-[#9EABA2] shrink-0" />
+                      <ImageIcon className="w-3.5 h-3.5 text-[#94A3AD] shrink-0" />
                     )}
-                    <span className="font-mono text-[11px] text-[#F4F3ED] truncate max-w-[240px] sm:max-w-md" title={item.name}>
+                    <span className="font-mono text-[11px] text-[#F4F7F8] truncate max-w-[240px] sm:max-w-md" title={item.name}>
                       {item.name}
                     </span>
-                    <span className="text-[10px] text-[#9EABA2]/70 font-mono shrink-0">
+                    <span className="text-[10px] text-[#94A3AD]/70 font-mono shrink-0">
                       ({formatBytes(item.size)})
                     </span>
                     <span className="px-1.5 py-0.2 rounded-2xs bg-teal/15 text-teal text-[9px] font-mono uppercase tracking-wider border border-teal/20 shrink-0">
@@ -561,7 +561,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     )}
 
                     {item.status === 'requesting_url' && (
-                      <span className="text-[10px] text-[#9EABA2] font-mono">
+                      <span className="text-[10px] text-[#94A3AD] font-mono">
                         Authorizing...
                       </span>
                     )}
@@ -588,7 +588,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRetry(item.id)}
-                          className="px-1.5 py-0.5 border border-white/10 bg-[#0E1413] text-[10px] rounded-xs hover:border-white/20 flex items-center gap-1 text-[#F4F3ED] cursor-pointer"
+                          className="px-1.5 py-0.5 border border-white/10 bg-[#0C1013] text-[10px] rounded-xs hover:border-white/20 flex items-center gap-1 text-[#F4F7F8] cursor-pointer"
                           title="Retry this file"
                         >
                           <RotateCcw className="w-2.5 h-2.5 text-teal" />

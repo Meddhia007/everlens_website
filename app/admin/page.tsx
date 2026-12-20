@@ -197,7 +197,7 @@ export default async function AdminDashboardPage() {
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
             Studio Dashboard
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-1">
+          <p className="text-xs text-[#94A3AD] font-sans mt-1">
             Executive management for private wedding galleries, client inquiries, print curation, and public offerings.
           </p>
         </div>
@@ -221,19 +221,19 @@ export default async function AdminDashboardPage() {
         {/* KPI 1: Active Galleries */}
         <Link
           href="/admin/galleries"
-          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
+          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
         >
-          <div className="flex items-center justify-between text-[#9EABA2] mb-2">
+          <div className="flex items-center justify-between text-[#94A3AD] mb-2">
             <span className="text-[11px] font-mono uppercase tracking-wider">Galleries</span>
             <Layers className="w-4 h-4 text-teal group-hover:scale-110 transition-transform" />
           </div>
           <div className="text-2xl font-serif text-white font-normal">
             {counts.activeGalleries}
-            <span className="text-xs font-sans text-[#9EABA2] font-normal ml-1.5">
+            <span className="text-xs font-sans text-[#94A3AD] font-normal ml-1.5">
               / {counts.totalGalleries} total
             </span>
           </div>
-          <div className="text-[11px] text-[#9EABA2] mt-1 font-sans">
+          <div className="text-[11px] text-[#94A3AD] mt-1 font-sans">
             Client archives live
           </div>
         </Link>
@@ -241,9 +241,9 @@ export default async function AdminDashboardPage() {
         {/* KPI 2: Inquiries */}
         <Link
           href="/admin/inquiries"
-          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift relative"
+          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift relative"
         >
-          <div className="flex items-center justify-between text-[#9EABA2] mb-2">
+          <div className="flex items-center justify-between text-[#94A3AD] mb-2">
             <span className="text-[11px] font-mono uppercase tracking-wider">Inquiries</span>
             <Inbox className="w-4 h-4 text-teal group-hover:scale-110 transition-transform" />
           </div>
@@ -257,7 +257,7 @@ export default async function AdminDashboardPage() {
               </span>
             )}
           </div>
-          <div className="text-[11px] text-[#9EABA2] mt-1 font-sans">
+          <div className="text-[11px] text-[#94A3AD] mt-1 font-sans">
             Couple consultation leads
           </div>
         </Link>
@@ -265,16 +265,16 @@ export default async function AdminDashboardPage() {
         {/* KPI 3: Print Orders */}
         <Link
           href="/admin/prints"
-          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
+          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
         >
-          <div className="flex items-center justify-between text-[#9EABA2] mb-2">
+          <div className="flex items-center justify-between text-[#94A3AD] mb-2">
             <span className="text-[11px] font-mono uppercase tracking-wider">Print Orders</span>
             <Printer className="w-4 h-4 text-teal group-hover:scale-110 transition-transform" />
           </div>
           <div className="text-2xl font-serif text-white font-normal">
             {counts.printOrders}
           </div>
-          <div className="text-[11px] text-[#9EABA2] mt-1 font-sans">
+          <div className="text-[11px] text-[#94A3AD] mt-1 font-sans">
             Submitted album curations
           </div>
         </Link>
@@ -282,16 +282,16 @@ export default async function AdminDashboardPage() {
         {/* KPI 4: Portfolio Posts */}
         <Link
           href="/admin/portfolio"
-          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
+          className="p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
         >
-          <div className="flex items-center justify-between text-[#9EABA2] mb-2">
+          <div className="flex items-center justify-between text-[#94A3AD] mb-2">
             <span className="text-[11px] font-mono uppercase tracking-wider">Portfolio</span>
             <Copy className="w-4 h-4 text-teal group-hover:scale-110 transition-transform" />
           </div>
           <div className="text-2xl font-serif text-white font-normal">
             {counts.portfolioPosts}
           </div>
-          <div className="text-[11px] text-[#9EABA2] mt-1 font-sans">
+          <div className="text-[11px] text-[#94A3AD] mt-1 font-sans">
             Published carousels
           </div>
         </Link>
@@ -299,16 +299,16 @@ export default async function AdminDashboardPage() {
         {/* KPI 5: Wedding Packs */}
         <Link
           href="/admin/services"
-          className="col-span-2 lg:col-span-1 p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
+          className="col-span-2 lg:col-span-1 p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:bg-[#18201E] hover:border-teal/30 transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.25)] card-lift"
         >
-          <div className="flex items-center justify-between text-[#9EABA2] mb-2">
+          <div className="flex items-center justify-between text-[#94A3AD] mb-2">
             <span className="text-[11px] font-mono uppercase tracking-wider">Packs</span>
             <Package className="w-4 h-4 text-teal group-hover:scale-110 transition-transform" />
           </div>
           <div className="text-2xl font-serif text-white font-normal">
             {counts.weddingPacks}
           </div>
-          <div className="text-[11px] text-[#9EABA2] mt-1 font-sans">
+          <div className="text-[11px] text-[#94A3AD] mt-1 font-sans">
             Active wedding offerings
           </div>
         </Link>
@@ -317,7 +317,7 @@ export default async function AdminDashboardPage() {
       {/* Quick Actions & Recent Inquiries Snapshot */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Quick Actions Toolbar with Popups */}
-        <div className="lg:col-span-1 p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] space-y-4 shadow-xl">
+        <div className="lg:col-span-1 p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-teal" />
@@ -334,7 +334,7 @@ export default async function AdminDashboardPage() {
         </div>
 
         {/* Recent Inquiries Snapshot Widget */}
-        <div className="lg:col-span-2 p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] space-y-4 shadow-xl">
+        <div className="lg:col-span-2 p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] space-y-4 shadow-xl">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
               <Inbox className="w-4 h-4 text-teal" />
@@ -352,10 +352,10 @@ export default async function AdminDashboardPage() {
           </div>
 
           {recentInquiries.length === 0 ? (
-            <div className="py-8 text-center text-[#9EABA2] space-y-2">
-              <Inbox className="w-8 h-8 text-[#9EABA2]/30 mx-auto" />
+            <div className="py-8 text-center text-[#94A3AD] space-y-2">
+              <Inbox className="w-8 h-8 text-[#94A3AD]/30 mx-auto" />
               <p className="text-xs">No pending client inquiries.</p>
-              <p className="text-[11px] text-[#9EABA2]/60">
+              <p className="text-[11px] text-[#94A3AD]/60">
                 New inquiries submitted through the contact page will appear here immediately.
               </p>
             </div>
@@ -375,13 +375,13 @@ export default async function AdminDashboardPage() {
                         <span className="w-1.5 h-1.5 rounded-full bg-teal shrink-0" title="Unread" />
                       )}
                     </div>
-                    <div className="text-[11px] text-[#9EABA2] truncate">
+                    <div className="text-[11px] text-[#94A3AD] truncate">
                       {inq.email} {inq.packageInterest && `• ${inq.packageInterest}`}
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-[11px] font-mono text-[#9EABA2]">
+                    <div className="text-[11px] font-mono text-[#94A3AD]">
                       {inq.eventDate ? formatEditorialDate(inq.eventDate) : 'Date TBD'}
                     </div>
                     <Link
@@ -405,7 +405,7 @@ export default async function AdminDashboardPage() {
             <h2 className="font-serif text-xl sm:text-2xl text-white font-normal">
               Recent Client Galleries
             </h2>
-            <p className="text-xs text-[#9EABA2] mt-0.5">
+            <p className="text-xs text-[#94A3AD] mt-0.5">
               Quick access to your active and newly created wedding sanctuaries.
             </p>
           </div>
@@ -419,19 +419,19 @@ export default async function AdminDashboardPage() {
         </div>
 
         {galleries.length === 0 ? (
-          <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#131918] rounded-[14px] shadow-xl">
+          <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#111619] rounded-[14px] shadow-xl">
             <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
               <Layers className="w-6 h-6" />
             </div>
-            <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+            <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
               No client galleries created yet
             </h3>
-            <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+            <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
               Create your first private wedding sanctuary to begin uploading client media and managing print orders.
             </p>
             <Link
               href="/admin/galleries/new"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Create First Gallery</span>
@@ -442,12 +442,12 @@ export default async function AdminDashboardPage() {
             {galleries.slice(0, 6).map((g) => (
               <div
                 key={g._id}
-                className="p-5 rounded-[14px] border border-white/[0.08] bg-[#131918] hover:border-teal/30 hover:bg-[#161F1D] transition-all flex flex-col justify-between space-y-4 shadow-lg group card-lift"
+                className="p-5 rounded-[14px] border border-white/[0.08] bg-[#111619] hover:border-teal/30 hover:bg-[#161F1D] transition-all flex flex-col justify-between space-y-4 shadow-lg group card-lift"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <StatusDot status={g.status} />
-                    <span className="text-[11px] font-mono text-[#9EABA2]">
+                    <span className="text-[11px] font-mono text-[#94A3AD]">
                       {g.weddingDate ? formatEditorialDate(g.weddingDate) : 'Date TBD'}
                     </span>
                   </div>
@@ -456,13 +456,13 @@ export default async function AdminDashboardPage() {
                       {g.coupleNames}
                     </Link>
                   </h3>
-                  <div className="text-xs text-[#9EABA2] font-mono truncate mt-0.5">
+                  <div className="text-xs text-[#94A3AD] font-mono truncate mt-0.5">
                     {g.clientEmail}
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-[11px] font-mono text-[#9EABA2]">
+                  <div className="flex items-center gap-2 text-[11px] font-mono text-[#94A3AD]">
                     <span>{g.mediaCount || 0} media</span>
                     <span className="text-white/20">•</span>
                     <span>{g.printCount || 0}/50 prints</span>
@@ -484,7 +484,7 @@ export default async function AdminDashboardPage() {
           <div className="pt-2 text-center">
             <Link
               href="/admin/galleries"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#182220] hover:bg-[#1E2B28] border border-white/10 hover:border-teal/40 text-xs text-[#F4F3ED] transition-all active:scale-[0.97] group font-sans"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#182024] hover:bg-[#1E2B28] border border-white/10 hover:border-teal/40 text-xs text-[#F4F7F8] transition-all active:scale-[0.97] group font-sans"
             >
               <span>Manage All {galleries.length} Client Galleries in Table</span>
               <ArrowRight className="w-3.5 h-3.5 text-teal group-hover:translate-x-0.5 transition-transform" />

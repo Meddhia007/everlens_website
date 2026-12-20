@@ -45,11 +45,11 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
           const isActive = activeTab === tab.id;
           const count = counts[tab.id] ?? 0;
 
-          // Light theme (Guest Sanctuary View with warm cream background #EAE8DA)
-          // Active: Deep ink #131918 font-semibold, teal underline, teal count
+          // Light theme (Guest Sanctuary View with warm cream background #F4F7F8)
+          // Active: Deep ink #111619 font-semibold, teal underline, teal count
           // Inactive: Muted ink text-ink/65 hover:text-ink font-normal, count text-ink/40
-          // Dark theme (Client Portal Sanctuary View with obsidian background #0F1413)
-          // Active: Cream #EAE8DA font-semibold, teal underline, teal count
+          // Dark theme (Client Portal Sanctuary View with obsidian background #090C0E)
+          // Active: Cream #F4F7F8 font-semibold, teal underline, teal count
           // Inactive: text-cream/50 hover:text-cream font-normal, count text-cream/35
           const tabTextClass = isLight
             ? isActive

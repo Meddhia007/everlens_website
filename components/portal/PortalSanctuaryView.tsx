@@ -360,11 +360,11 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
       {activeSection === 'photos' && (
         <section className="space-y-8 animate-hero-content">
           {/* Header */}
-          <div className="space-y-1.5 border-b border-[#EAE8DA]/10 pb-6">
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#EAE8DA] font-medium tracking-tight">
+          <div className="space-y-1.5 border-b border-[#F4F7F8]/10 pb-6">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F7F8] font-medium tracking-tight">
               Photos
             </h2>
-            <p className="text-sm font-sans text-[#EAE8DA]/60">
+            <p className="text-sm font-sans text-[#F4F7F8]/60">
               {displayedPhotos.length} {displayedPhotos.length === 1 ? 'photograph' : 'photographs'}
               {hasMultiplePhotoCategories && selectedPhotoCategory !== 'all' && (
                 <span> in {formatCategoryLabel(selectedPhotoCategory)}</span>
@@ -407,9 +407,9 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
               <button
                 type="button"
                 onClick={() => navigateToSection('album')}
-                className="bg-[#171D1C]/95 hover:bg-[#1D2422] text-[#EAE8DA] border border-[#01A8B5]/50 px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs font-medium cursor-pointer transition-all hover:scale-102 select-none"
+                className="bg-[#111619]/95 hover:bg-[#182024] text-[#F4F7F8] border border-[#01A8B5]/50 px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs font-medium cursor-pointer transition-all hover:scale-102 select-none"
               >
-                <div className="w-6 h-6 rounded-full bg-[#01A8B5] text-[#0F1413] flex items-center justify-center font-bold text-[10px]">
+                <div className="w-6 h-6 rounded-full bg-[#01A8B5] text-[#090C0E] flex items-center justify-center font-bold text-[10px]">
                   {selectedIds.size}
                 </div>
                 <span>

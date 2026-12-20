@@ -113,7 +113,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
   return (
     <div className="space-y-12 animate-hero-content text-left">
       {/* 1. Cinematic Hero Section */}
-      <div className="relative rounded-xs overflow-hidden min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-end p-6 sm:p-10 lg:p-14 border border-[#EAE8DA]/10 shadow-2xl">
+      <div className="relative rounded-xs overflow-hidden min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-end p-6 sm:p-10 lg:p-14 border border-[#F4F7F8]/10 shadow-2xl">
         {/* Background Image */}
         <img
           src={displayCover}
@@ -126,7 +126,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
         />
 
         {/* Cinematic Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1413] via-[#0F1413]/60 to-black/30 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090C0E] via-[#090C0E]/60 to-black/30 pointer-events-none" />
 
         {/* Hero Content */}
         <div className="relative z-10 space-y-4 max-w-2xl">
@@ -134,11 +134,11 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
             {formattedDate}
           </p>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#EAE8DA] font-medium tracking-tight leading-[1.08]">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F4F7F8] font-medium tracking-tight leading-[1.08]">
             {coupleNames}
           </h1>
 
-          <p className="font-serif italic text-base sm:text-lg text-[#EAE8DA]/85 pt-1">
+          <p className="font-serif italic text-base sm:text-lg text-[#F4F7F8]/85 pt-1">
             &ldquo;Your wedding memories, beautifully preserved.&rdquo;
           </p>
 
@@ -147,7 +147,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
             <button
               type="button"
               onClick={onViewPhotos}
-              className="px-7 py-3 bg-[#01A8B5] hover:bg-[#EAE8DA] text-[#0F1413] font-semibold text-xs sm:text-sm tracking-wide rounded-xs transition-colors cursor-pointer shadow-md select-none"
+              className="px-7 py-3 bg-[#01A8B5] hover:bg-[#F4F7F8] text-[#090C0E] font-semibold text-xs sm:text-sm tracking-wide rounded-xs transition-colors cursor-pointer shadow-md select-none"
             >
               View Photos
             </button>
@@ -156,7 +156,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
               <button
                 type="button"
                 onClick={onWatchVideos}
-                className="px-7 py-3 border border-[#EAE8DA]/30 hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30 backdrop-blur-xs text-[#EAE8DA] font-medium text-xs sm:text-sm tracking-wide rounded-xs transition-colors cursor-pointer select-none"
+                className="px-7 py-3 border border-[#F4F7F8]/30 hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30 backdrop-blur-xs text-[#F4F7F8] font-medium text-xs sm:text-sm tracking-wide rounded-xs transition-colors cursor-pointer select-none"
               >
                 Watch Videos
               </button>
@@ -166,22 +166,22 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
       </div>
 
       {/* 2. Production Status Tracker */}
-      <div className="bg-[#171D1C] border border-[#EAE8DA]/10 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAE8DA]/10 pb-5">
+      <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F4F7F8]/10 pb-5">
           <div className="space-y-1">
             <p className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
               Production Timeline
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#EAE8DA] font-medium tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium tracking-tight">
               {PRODUCTION_STAGES[currentStageIndex]?.label || 'In Production'}
             </h2>
-            <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/65">
+            <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/65">
               {PRODUCTION_STAGES[currentStageIndex]?.description}
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1D2422] border border-[#01A8B5]/30 text-xs font-sans text-[#EAE8DA] self-start sm:self-auto shrink-0">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#182024] border border-[#01A8B5]/30 text-xs font-sans text-[#F4F7F8] self-start sm:self-auto shrink-0">
             <span className="w-2 h-2 rounded-full bg-[#01A8B5] animate-pulse" />
-            <span className="text-[#EAE8DA]/60">Stage:</span>
+            <span className="text-[#F4F7F8]/60">Stage:</span>
             <span className="font-medium text-[#01A8B5]">
               {currentStageIndex + 1} of {PRODUCTION_STAGES.length}
             </span>
@@ -207,7 +207,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                   {idx < PRODUCTION_STAGES.length - 1 && (
                     <div
                       className={`absolute top-4 left-1/2 w-full h-[2px] -z-0 transition-colors ${
-                        idx < currentStageIndex ? 'bg-[#01A8B5]' : 'bg-[#EAE8DA]/10'
+                        idx < currentStageIndex ? 'bg-[#01A8B5]' : 'bg-[#F4F7F8]/10'
                       }`}
                     />
                   )}
@@ -216,10 +216,10 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                   <div
                     className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300 ${
                       isCompleted
-                        ? 'bg-[#01A8B5] text-[#0F1413] shadow-md'
+                        ? 'bg-[#01A8B5] text-[#090C0E] shadow-md'
                         : isCurrent
-                        ? 'bg-[#171D1C] text-[#01A8B5] border-2 border-[#01A8B5] ring-4 ring-[#01A8B5]/20'
-                        : 'bg-[#1D2422] text-[#EAE8DA]/40 border border-[#EAE8DA]/15'
+                        ? 'bg-[#111619] text-[#01A8B5] border-2 border-[#01A8B5] ring-4 ring-[#01A8B5]/20'
+                        : 'bg-[#182024] text-[#F4F7F8]/40 border border-[#F4F7F8]/15'
                     }`}
                   >
                     {isCompleted ? (
@@ -236,14 +236,14 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                         isCurrent
                           ? 'text-[#01A8B5] font-semibold'
                           : isCompleted
-                          ? 'text-[#EAE8DA] font-medium'
-                          : 'text-[#EAE8DA]/40'
+                          ? 'text-[#F4F7F8] font-medium'
+                          : 'text-[#F4F7F8]/40'
                       }`}
                     >
                       {stage.label}
                     </p>
                     {reachedDate && (
-                      <p className="text-[10px] font-sans text-[#EAE8DA]/45">
+                      <p className="text-[10px] font-sans text-[#F4F7F8]/45">
                         {new Date(reachedDate).toLocaleDateString('en-US', {
                           month: 'short',
                           day: 'numeric',
@@ -260,17 +260,17 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
 
       {/* 3. Celebration Chapters Breakdown (Only this couple's celebrations) */}
       {clientCategories && clientCategories.length > 1 && (
-        <div className="bg-[#171D1C] border border-[#EAE8DA]/10 rounded-xs p-6 sm:p-8 space-y-5 shadow-sm">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAE8DA]/10 pb-4">
+        <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-5 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F4F7F8]/10 pb-4">
             <div>
               <p className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
                 Your Celebrations
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#EAE8DA] font-medium tracking-tight">
+              <h2 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium tracking-tight">
                 Celebration Chapters
               </h2>
             </div>
-            <p className="text-xs text-[#EAE8DA]/60 font-sans">
+            <p className="text-xs text-[#F4F7F8]/60 font-sans">
               {clientCategories.length} celebration events documented in your collection
             </p>
           </div>
@@ -287,16 +287,16 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                     onViewPhotos();
                   }
                 }}
-                className="group p-5 bg-[#121615] hover:bg-[#151C1A] border border-white/5 hover:border-[#01A8B5]/40 rounded-xs text-left flex flex-col justify-between space-y-4 transition-all duration-200 cursor-pointer shadow-sm select-none"
+                className="group p-5 bg-[#111619] hover:bg-[#161D21] border border-white/5 hover:border-[#01A8B5]/40 rounded-xs text-left flex flex-col justify-between space-y-4 transition-all duration-200 cursor-pointer shadow-sm select-none"
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-serif text-lg text-[#EAE8DA] group-hover:text-[#01A8B5] transition-colors font-medium">
+                    <h3 className="font-serif text-lg text-[#F4F7F8] group-hover:text-[#01A8B5] transition-colors font-medium">
                       {cat.label}
                     </h3>
                     <span className="w-2 h-2 rounded-full bg-[#01A8B5]/40 group-hover:bg-[#01A8B5] transition-colors" />
                   </div>
-                  <p className="text-xs font-sans text-[#EAE8DA]/50">
+                  <p className="text-xs font-sans text-[#F4F7F8]/50">
                     {cat.photoCount > 0 && `${cat.photoCount} photos`}
                     {cat.photoCount > 0 && cat.videoCount > 0 && ' · '}
                     {cat.videoCount > 0 && `${cat.videoCount} ${cat.videoCount === 1 ? 'film' : 'films'}`}
@@ -318,24 +318,24 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
         {/* Photos Card */}
         <div
           onClick={onViewPhotos}
-          className="group bg-[#171D1C] border border-[#EAE8DA]/10 hover:border-[#01A8B5]/40 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 cursor-pointer shadow-sm"
+          className="group bg-[#111619] border border-[#F4F7F8]/10 hover:border-[#01A8B5]/40 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 cursor-pointer shadow-sm"
         >
           <div className="space-y-4">
             <div className="w-11 h-11 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5] group-hover:scale-105 transition-transform">
               <ImageIcon className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#EAE8DA] font-medium">Photos</h3>
+              <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">Photos</h3>
               <p className="text-sm font-sans text-[#01A8B5] font-medium">
                 {photoCount} {photoCount === 1 ? 'Photograph' : 'Photographs'}
               </p>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/60 leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 leading-relaxed pt-1">
                 Your complete wedding day captured in timeless editorial photographs.
               </p>
             </div>
           </div>
 
-          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#EAE8DA]/70 group-hover:text-[#01A8B5] transition-colors">
+          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#F4F7F8]/70 group-hover:text-[#01A8B5] transition-colors">
             <span>Open Gallery</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </div>
@@ -344,7 +344,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
         {/* Videos Card */}
         <div
           onClick={videoCount > 0 ? onWatchVideos : undefined}
-          className={`group bg-[#171D1C] border border-[#EAE8DA]/10 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 shadow-sm ${
+          className={`group bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 shadow-sm ${
             videoCount > 0 ? 'hover:border-[#01A8B5]/40 cursor-pointer' : 'opacity-85'
           }`}
         >
@@ -353,11 +353,11 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
               <PlayCircle className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#EAE8DA] font-medium">Videos</h3>
+              <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">Videos</h3>
               <p className="text-sm font-sans text-[#01A8B5] font-medium">
                 {videoCount} {videoCount === 1 ? 'Video' : 'Videos'}
               </p>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/60 leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 leading-relaxed pt-1">
                 {videoCount > 0
                   ? 'Cinematic moments, wedding film highlights, and vows in motion.'
                   : 'Your wedding videos will appear here when they are ready.'}
@@ -365,7 +365,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#EAE8DA]/70 group-hover:text-[#01A8B5] transition-colors">
+          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#F4F7F8]/70 group-hover:text-[#01A8B5] transition-colors">
             <span>{videoCount > 0 ? 'Watch Videos' : 'Coming Soon'}</span>
             {videoCount > 0 && (
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -376,24 +376,24 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
         {/* Album Card */}
         <div
           onClick={onViewAlbum}
-          className="group bg-[#171D1C] border border-[#EAE8DA]/10 hover:border-[#01A8B5]/40 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 cursor-pointer shadow-sm"
+          className="group bg-[#111619] border border-[#F4F7F8]/10 hover:border-[#01A8B5]/40 rounded-xs p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all duration-300 cursor-pointer shadow-sm"
         >
           <div className="space-y-4">
             <div className="w-11 h-11 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5] group-hover:scale-105 transition-transform">
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl sm:text-2xl text-[#EAE8DA] font-medium">Album</h3>
+              <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">Album</h3>
               <p className="text-sm font-sans text-[#01A8B5] font-medium">
                 {albumCount} / {maxAlbumCap} Selected
               </p>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/60 leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 leading-relaxed pt-1">
                 Curate your favorite photographs for your handcrafted wedding album.
               </p>
             </div>
           </div>
 
-          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#EAE8DA]/70 group-hover:text-[#01A8B5] transition-colors">
+          <div className="pt-2 flex items-center gap-1.5 text-xs font-sans text-[#F4F7F8]/70 group-hover:text-[#01A8B5] transition-colors">
             <span>View Album</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </div>

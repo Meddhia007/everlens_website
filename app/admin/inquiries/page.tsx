@@ -46,17 +46,17 @@ export default async function AdminInquiriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F0E] text-[#F4F3ED] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
       <AdminNavbar adminEmail={session.email} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         {/* Page Title & Context */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 border-b border-white/[0.08] pb-5">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F3ED] font-normal tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F7F8] font-normal tracking-tight">
               Client Inquiries
             </h1>
-            <p className="text-xs text-[#9EABA2] font-sans mt-1">
+            <p className="text-xs text-[#94A3AD] font-sans mt-1">
               Review and manage incoming wedding booking inquiries and bespoke commissions.
             </p>
           </div>

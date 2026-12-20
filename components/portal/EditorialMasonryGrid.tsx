@@ -41,19 +41,19 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
         className={`py-20 text-center space-y-2 rounded-[14px] ${
           isGuest
             ? 'border border-ink/10 bg-cream-deep/30'
-            : 'border border-[#EAE8DA]/10 bg-[#171D1C]/60'
+            : 'border border-[#F4F7F8]/10 bg-[#111619]/60'
         }`}
       >
         <p
           className={`font-serif text-lg ${
-            isGuest ? 'text-ink/80' : 'text-[#EAE8DA]/80'
+            isGuest ? 'text-ink/80' : 'text-[#F4F7F8]/80'
           }`}
         >
           {isVideoSection ? 'No videos in this collection yet.' : 'No photographs in this collection yet.'}
         </p>
         <p
           className={`text-xs font-sans max-w-sm mx-auto leading-relaxed ${
-            isGuest ? 'text-ink/50' : 'text-[#EAE8DA]/45'
+            isGuest ? 'text-ink/50' : 'text-[#F4F7F8]/45'
           }`}
         >
           {isGuest
@@ -81,11 +81,11 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
             {/* Image Container with natural proportions and quiet hover lift */}
             <div
               className={`relative rounded-[14px] overflow-hidden ${
-                isGuest ? 'bg-cream-deep/40' : 'bg-[#171D1C]'
+                isGuest ? 'bg-cream-deep/40' : 'bg-[#111619]'
               } card-lift transition-all duration-300 group-hover:brightness-105 ${
                 item.type === 'video' ? 'aspect-[16/9]' : ''
               } ${
-                isSelected ? 'ring-2 ring-[#01A8B5] ring-offset-2 ring-offset-[#0F1413]' : ''
+                isSelected ? 'ring-2 ring-[#01A8B5] ring-offset-2 ring-offset-[#090C0E]' : ''
               }`}
             >
               {/* Top-left action buttons (download, comment/flag issue) */}
@@ -129,7 +129,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
 
               {item.type === 'video' ? (
                 /* Film item */
-                <div className="w-full h-full bg-[#162925] flex items-center justify-center relative">
+                <div className="w-full h-full bg-[#0E1A1E] flex items-center justify-center relative">
                   {item.thumbnailUrl ? (
                     <img
                       src={item.thumbnailUrl}
@@ -149,12 +149,12 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
                   {/* Quiet Film Play Affordance */}
-                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#01A8B5] text-[#0F1413] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105 active:scale-[0.97]">
+                  <div className="relative z-10 w-12 h-12 rounded-full bg-[#01A8B5] text-[#090C0E] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105 active:scale-[0.97]">
                     <Play className="w-5 h-5 fill-current ml-0.5" />
                   </div>
 
                   {/* Bottom Film Badge */}
-                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 text-[#EAE8DA]/90 text-[11px] font-sans">
+                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 text-[#F4F7F8]/90 text-[11px] font-sans">
                     <Film className="w-3.5 h-3.5 text-[#01A8B5]" />
                     <span className="font-medium">
                       Wedding Video
@@ -177,17 +177,17 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                 /* Fallback Placeholder */
                 <div
                   className={`w-full aspect-[4/5] flex flex-col items-center justify-center space-y-2 p-4 text-center ${
-                    isGuest ? 'text-ink/30' : 'text-[#EAE8DA]/30'
+                    isGuest ? 'text-ink/30' : 'text-[#F4F7F8]/30'
                   }`}
                 >
                   <ImageIcon
                     className={`w-6 h-6 ${
-                      isGuest ? 'text-ink/25' : 'text-[#EAE8DA]/25'
+                      isGuest ? 'text-ink/25' : 'text-[#F4F7F8]/25'
                     }`}
                   />
                   <span
                     className={`text-[11px] font-sans ${
-                      isGuest ? 'text-ink/40' : 'text-[#EAE8DA]/40'
+                      isGuest ? 'text-ink/40' : 'text-[#F4F7F8]/40'
                     }`}
                   >
                     Photograph

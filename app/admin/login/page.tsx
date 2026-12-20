@@ -58,7 +58,7 @@ function AdminLoginForm() {
   return (
     <div className="w-full max-w-[420px] relative z-10">
       {/* Card Container */}
-      <div className="bg-[#131918] border border-white/10 p-8 sm:p-10 rounded-xs shadow-2xl backdrop-blur-xl">
+      <div className="bg-[#111619] border border-white/10 p-8 sm:p-10 rounded-xs shadow-2xl backdrop-blur-xl">
         {/* Logo & Header */}
         <div className="flex flex-col items-center text-center mb-8">
           <Logo size="md" theme="on-dark" />
@@ -68,10 +68,10 @@ function AdminLoginForm() {
               Studio Portal
             </span>
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl text-[#F4F3ED] font-normal mt-3 tracking-tight">
+          <h1 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-normal mt-3 tracking-tight">
             Studio Admin
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-2">
+          <p className="text-xs text-[#94A3AD] font-sans mt-2">
             Sign in to manage client collections, media archives, and print orders.
           </p>
         </div>
@@ -92,7 +92,7 @@ function AdminLoginForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="admin-email"
-              className="block text-xs font-sans font-medium text-[#9EABA2]"
+              className="block text-xs font-sans font-medium text-[#94A3AD]"
             >
               Studio Email
             </label>
@@ -111,7 +111,7 @@ function AdminLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
+              className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
             />
           </div>
 
@@ -119,7 +119,7 @@ function AdminLoginForm() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-sans font-medium text-[#9EABA2]"
+                className="block text-xs font-sans font-medium text-[#94A3AD]"
               >
                 Password
               </label>
@@ -139,7 +139,7 @@ function AdminLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
+              className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
             />
           </div>
 
@@ -147,7 +147,7 @@ function AdminLoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+              className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? 'Signing In...' : 'Sign In to Studio'}
             </button>
@@ -159,7 +159,7 @@ function AdminLoginForm() {
       <div className="mt-6 text-center">
         <Link
           href="/"
-          className="text-xs text-[#9EABA2] hover:text-white transition-colors underline underline-offset-4"
+          className="text-xs text-[#94A3AD] hover:text-white transition-colors underline underline-offset-4"
         >
           ← Return to DNA Weddings Home
         </Link>
@@ -170,10 +170,10 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <main className="min-h-screen bg-[#0B0F0E] text-[#F4F3ED] flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+    <main className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-teal/10 rounded-full blur-[140px] pointer-events-none" />
-      <Suspense fallback={<div className="w-full max-w-[420px] h-96 bg-[#131918] rounded-xs animate-pulse" />}>
+      <Suspense fallback={<div className="w-full max-w-[420px] h-96 bg-[#111619] rounded-xs animate-pulse" />}>
         <AdminLoginForm />
       </Suspense>
     </main>

@@ -61,7 +61,7 @@ export default async function AdminServicesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F0E] text-[#F4F3ED] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
       <AdminNavbar adminEmail={session.email} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
@@ -75,11 +75,11 @@ export default async function AdminServicesPage() {
             <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
               Wedding Packs &amp; Pricing
             </h1>
-            <p className="text-xs text-[#9EABA2] font-sans mt-1">
+            <p className="text-xs text-[#94A3AD] font-sans mt-1">
               Manage your 2026 wedding packages, included features, options, badges, and pricing displayed on the website.
             </p>
           </div>
-          <span className="text-xs font-mono text-[#9EABA2] bg-[#141A19] px-3 py-1.5 rounded-xs border border-white/[0.08] self-start sm:self-auto">
+          <span className="text-xs font-mono text-[#94A3AD] bg-[#141A19] px-3 py-1.5 rounded-xs border border-white/[0.08] self-start sm:self-auto">
             Total Packs: {services.length}
           </span>
         </div>

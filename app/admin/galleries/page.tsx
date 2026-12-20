@@ -80,7 +80,7 @@ export default async function AdminGalleriesPage() {
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
             Client Galleries
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-1">
+          <p className="text-xs text-[#94A3AD] font-sans mt-1">
             Manage private client wedding sanctuaries, direct guest links, download archives, and print selections.
           </p>
         </div>

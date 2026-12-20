@@ -18,7 +18,7 @@ export default function Image() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#0F1413',
+          backgroundColor: '#090C0E',
           padding: '44px',
           boxSizing: 'border-box',
         }}
@@ -35,7 +35,7 @@ export default function Image() {
             border: '1px solid rgba(234, 232, 218, 0.15)',
             padding: '52px 60px',
             boxSizing: 'border-box',
-            backgroundColor: '#0F1413',
+            backgroundColor: '#090C0E',
           }}
         >
           {/* Top Label */}
@@ -83,7 +83,7 @@ export default function Image() {
                   fontFamily: 'sans-serif',
                   fontSize: 96,
                   fontWeight: 800,
-                  color: '#EAE8DA',
+                  color: '#F4F7F8',
                   letterSpacing: '0.04em',
                 }}
               >
@@ -114,7 +114,7 @@ export default function Image() {
             <div
               style={{
                 fontSize: 24,
-                color: '#EAE8DA',
+                color: '#F4F7F8',
                 fontFamily: 'sans-serif',
                 fontWeight: 500,
                 letterSpacing: '0.03em',

@@ -159,12 +159,12 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
 
       {/* Slide-over panel */}
       <aside
-        className="relative z-50 w-full max-w-2xl bg-[#0E1413] border-l border-white/10 shadow-2xl flex flex-col h-full overflow-hidden animate-in slide-in-from-right duration-200 text-left text-[#F4F3ED]"
+        className="relative z-50 w-full max-w-2xl bg-[#0C1013] border-l border-white/10 shadow-2xl flex flex-col h-full overflow-hidden animate-in slide-in-from-right duration-200 text-left text-[#F4F7F8]"
         role="dialog"
         aria-modal="true"
       >
         {/* Drawer Header */}
-        <div className="p-5 sm:p-6 border-b border-white/[0.08] bg-[#131918] shrink-0">
+        <div className="p-5 sm:p-6 border-b border-white/[0.08] bg-[#111619] shrink-0">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1 min-w-0">
               <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+              className="p-2 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer shrink-0"
               aria-label="Close drawer"
             >
               <X className="w-5 h-5" />
@@ -189,16 +189,16 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
           </div>
 
           {order && (
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#9EABA2] mt-3">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#94A3AD] mt-3">
               <span className="flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-[#9EABA2]/60" />
+                <Mail className="w-3.5 h-3.5 text-[#94A3AD]/60" />
                 <span>{order.clientEmail}</span>
               </span>
               {order.weddingDate && (
                 <>
                   <span className="text-white/20">•</span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#9EABA2]/60" />
+                    <Calendar className="w-3.5 h-3.5 text-[#94A3AD]/60" />
                     <span>{formatEditorialDate(order.weddingDate)}</span>
                   </span>
                 </>
@@ -219,7 +219,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
         {/* Drawer Body */}
         <div className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
           {loading ? (
-            <div className="py-24 text-center text-xs font-mono text-[#9EABA2] flex flex-col items-center gap-3">
+            <div className="py-24 text-center text-xs font-mono text-[#94A3AD] flex flex-col items-center gap-3">
               <Loader2 className="w-6 h-6 animate-spin text-teal" />
               <span>Loading archival print order...</span>
             </div>
@@ -231,7 +231,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
           ) : (
             <>
               {/* Export Toolbar & Metrics */}
-              <div className="p-4 bg-[#131918] border border-white/[0.08] rounded-[14px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-sm">
+              <div className="p-4 bg-[#111619] border border-white/[0.08] rounded-[14px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-[8px] bg-teal/10 text-teal border border-teal/20 text-xs font-mono font-medium">
                     {photos.length} / 50 Selected
@@ -247,7 +247,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182220] hover:bg-[#1E2B28] border border-white/10 text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182024] hover:bg-[#1E2B28] border border-white/10 text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
                     title="Export CSV"
                   >
                     <FileSpreadsheet className="w-3.5 h-3.5 text-teal" />
@@ -257,7 +257,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                   <button
                     type="button"
                     onClick={handleExportTxt}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182220] hover:bg-[#1E2B28] border border-white/10 text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182024] hover:bg-[#1E2B28] border border-white/10 text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
                     title="Export TXT"
                   >
                     <FileText className="w-3.5 h-3.5 text-amber-400" />
@@ -267,7 +267,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyFilenames}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182220] hover:bg-[#1E2B28] border border-white/10 text-[#9EABA2] hover:text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#182024] hover:bg-[#1E2B28] border border-white/10 text-[#94A3AD] hover:text-white text-xs font-mono rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
                     title="Copy names to clipboard"
                   >
                     {copied ? (
@@ -287,7 +287,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
 
               {/* Working Photo Grid */}
               <div className="space-y-3">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-[#9EABA2] px-1">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#94A3AD] px-1">
                   Selected Photographs ({photos.length})
                 </div>
 
@@ -295,7 +295,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                   {photos.map((photo, index) => (
                     <div
                       key={photo._id}
-                      className="bg-[#131918] border border-white/[0.08] hover:border-teal/30 rounded-[14px] overflow-hidden flex flex-col justify-between transition-colors shadow-md group"
+                      className="bg-[#111619] border border-white/[0.08] hover:border-teal/30 rounded-[14px] overflow-hidden flex flex-col justify-between transition-colors shadow-md group"
                     >
                       {/* Photo Thumbnail */}
                       <div className="relative aspect-[4/3] bg-[#0A0E0D] overflow-hidden border-b border-white/[0.08]">
@@ -317,7 +317,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                           #{index + 1}
                         </div>
 
-                        <div className="absolute top-2 right-2 px-2 py-0.5 bg-[#131918]/90 text-teal font-mono text-[10px] uppercase rounded-[8px] border border-teal/20 backdrop-blur-xs">
+                        <div className="absolute top-2 right-2 px-2 py-0.5 bg-[#111619]/90 text-teal font-mono text-[10px] uppercase rounded-[8px] border border-teal/20 backdrop-blur-xs">
                           {photo.category.replace(/-/g, ' ')}
                         </div>
                       </div>
@@ -325,10 +325,10 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                       {/* Photo Metadata */}
                       <div className="p-3 space-y-2 flex-1 flex flex-col justify-between">
                         <div>
-                          <span className="text-[10px] font-mono uppercase text-[#9EABA2] block tracking-wider mb-0.5">
+                          <span className="text-[10px] font-mono uppercase text-[#94A3AD] block tracking-wider mb-0.5">
                             Camera Original
                           </span>
-                          <span className="font-mono text-xs text-[#F4F3ED] font-semibold select-all break-all">
+                          <span className="font-mono text-xs text-[#F4F7F8] font-semibold select-all break-all">
                             {photo.originalFilename}
                           </span>
                         </div>
@@ -338,7 +338,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
                             <span className="text-[10px] font-mono text-amber-400 uppercase tracking-wider block font-semibold">
                               Client Retouch Note:
                             </span>
-                            <p className="text-xs text-[#F4F3ED] font-sans leading-relaxed">
+                            <p className="text-xs text-[#F4F7F8] font-sans leading-relaxed">
                               &ldquo;{photo.printNote}&rdquo;
                             </p>
                           </div>
@@ -358,7 +358,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
 
         {/* Drawer Footer */}
         {order && (
-          <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#131918] shrink-0 flex items-center justify-between">
+          <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#111619] shrink-0 flex items-center justify-between">
             <Link
               href={`/admin/galleries/${order.galleryId}`}
               className="text-xs font-sans text-teal hover:underline flex items-center gap-1.5"
@@ -370,7 +370,7 @@ export const PrintOrderSlideOver: React.FC<PrintOrderSlideOverProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-[#182220] hover:bg-[#1E2B28] text-xs font-sans text-[#F4F3ED] rounded-[8px] transition-all active:scale-[0.97] cursor-pointer border border-white/10"
+              className="px-4 py-2 bg-[#182024] hover:bg-[#1E2B28] text-xs font-sans text-[#F4F7F8] rounded-[8px] transition-all active:scale-[0.97] cursor-pointer border border-white/10"
             >
               Close
             </button>

@@ -128,15 +128,15 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
   return (
     <section id="downloads" className="space-y-8 pt-4 scroll-mt-24 text-left animate-in fade-in duration-200">
       {/* Header */}
-      <div className="space-y-2 border-b border-[#EAE8DA]/10 pb-6">
+      <div className="space-y-2 border-b border-[#F4F7F8]/10 pb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 text-[#01A8B5] text-xs font-sans">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Direct Original Master Quality</span>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#EAE8DA] font-medium tracking-tight">
+        <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F7F8] font-medium tracking-tight">
           Direct Downloads
         </h2>
-        <p className="text-sm font-sans text-[#EAE8DA]/65 max-w-2xl leading-relaxed">
+        <p className="text-sm font-sans text-[#F4F7F8]/65 max-w-2xl leading-relaxed">
           Download your complete wedding films and photographs directly to your phone, tablet, or computer in full original quality. No ZIP extraction or special software required.
         </p>
 
@@ -152,14 +152,14 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
       {/* 3 Minimal Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* ================= 1. VIDEOS CARD ================= */}
-        <div className="bg-[#171D1C] border border-[#EAE8DA]/10 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#01A8B5]/30 transition-all card-lift">
+        <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#01A8B5]/30 transition-all card-lift">
           <div className="space-y-4">
             <div className="w-11 h-11 rounded-[8px] bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5]">
               <PlayCircle className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl text-[#EAE8DA] font-medium">Wedding Films</h3>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/60 leading-relaxed">
+              <h3 className="font-serif text-xl text-[#F4F7F8] font-medium">Wedding Films</h3>
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 leading-relaxed">
                 Download your cinematic 4K wedding films directly as standard MP4 video files ready to play anywhere.
               </p>
             </div>
@@ -176,7 +176,7 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               <a
                 href={`/api/portal/media/${videos[0]._id}/download`}
                 download={videos[0].originalFilename}
-                className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0F1413] hover:brightness-105 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.97]"
+                className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] hover:brightness-105 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.97]"
               >
                 <Download className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Download Video (MP4)</span>
@@ -188,11 +188,11 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
                   type="button"
                   onClick={() => handleDownloadDirectBatch(videos, 'videos')}
                   disabled={directBatchType !== null}
-                  className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0F1413] hover:brightness-105 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.97] disabled:opacity-50"
+                  className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] hover:brightness-105 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer active:scale-[0.97] disabled:opacity-50"
                 >
                   {directBatchType === 'videos' ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0F1413]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#090C0E]" />
                       <span>Downloading {directProgress.current} of {directProgress.total}...</span>
                     </>
                   ) : (
@@ -209,13 +209,13 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
                       key={vid._id}
                       className="p-2 rounded-[6px] bg-[#121716] border border-white/5 flex items-center justify-between gap-2 text-left"
                     >
-                      <span className="text-[11px] text-[#EAE8DA]/80 truncate font-sans">
+                      <span className="text-[11px] text-[#F4F7F8]/80 truncate font-sans">
                         {vid.originalFilename.replace(/\.[^/.]+$/, '') || `Video #${idx + 1}`}
                       </span>
                       <a
                         href={`/api/portal/media/${vid._id}/download`}
                         download={vid.originalFilename}
-                        className="px-2 py-1 rounded bg-[#01A8B5]/20 hover:bg-[#01A8B5] text-[#01A8B5] hover:text-[#0F1413] text-[10px] font-semibold tracking-wide transition-colors shrink-0"
+                        className="px-2 py-1 rounded bg-[#01A8B5]/20 hover:bg-[#01A8B5] text-[#01A8B5] hover:text-[#090C0E] text-[10px] font-semibold tracking-wide transition-colors shrink-0"
                       >
                         MP4
                       </a>
@@ -227,7 +227,7 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               <button
                 type="button"
                 disabled
-                className="w-full py-2.5 px-4 rounded-[8px] text-xs font-medium border border-white/10 text-[#EAE8DA]/30 cursor-not-allowed text-center"
+                className="w-full py-2.5 px-4 rounded-[8px] text-xs font-medium border border-white/10 text-[#F4F7F8]/30 cursor-not-allowed text-center"
               >
                 No videos uploaded
               </button>
@@ -236,14 +236,14 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
         </div>
 
         {/* ================= 2. PHOTOS CARD ================= */}
-        <div className="bg-[#171D1C] border border-[#EAE8DA]/10 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#01A8B5]/30 transition-all card-lift">
+        <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-[#01A8B5]/30 transition-all card-lift">
           <div className="space-y-4">
             <div className="w-11 h-11 rounded-[8px] bg-[#01A8B5]/10 border border-[#01A8B5]/20 flex items-center justify-center text-[#01A8B5]">
               <ImageIcon className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl text-[#EAE8DA] font-medium">Photographs</h3>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/60 leading-relaxed">
+              <h3 className="font-serif text-xl text-[#F4F7F8] font-medium">Photographs</h3>
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 leading-relaxed">
                 Download your full wedding photo collection directly as original high-resolution JPG images.
               </p>
             </div>
@@ -262,12 +262,12 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               disabled={actualPhotoCount === 0 || directBatchType !== null}
               className={clsx(
                 'w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-[0.97]',
-                'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0F1413] hover:brightness-105 shadow-xs disabled:opacity-50'
+                'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] hover:brightness-105 shadow-xs disabled:opacity-50'
               )}
             >
               {directBatchType === 'photos' ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0F1413]" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#090C0E]" />
                   <span>Downloading {directProgress.current} of {directProgress.total} Photos...</span>
                 </>
               ) : (
@@ -311,7 +311,7 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               type="button"
               onClick={() => triggerZipDownload('photos', 'wedding_photos.zip')}
               disabled={downloadingZipType === 'photos' || actualPhotoCount === 0}
-              className="text-[11px] text-[#EAE8DA]/45 hover:text-[#01A8B5] transition-colors cursor-pointer block mx-auto pt-0.5 text-center"
+              className="text-[11px] text-[#F4F7F8]/45 hover:text-[#01A8B5] transition-colors cursor-pointer block mx-auto pt-0.5 text-center"
             >
               {downloadingZipType === 'photos' ? 'Preparing ZIP archive...' : 'Prefer a single ZIP archive? Download as ZIP'}
             </button>
@@ -319,7 +319,7 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
         </div>
 
         {/* ================= 3. COMPLETE COLLECTION CARD ================= */}
-        <div className="bg-[#171D1C] border border-[#01A8B5]/30 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden shadow-lg card-lift">
+        <div className="bg-[#111619] border border-[#01A8B5]/30 rounded-[14px] p-6 sm:p-7 flex flex-col justify-between space-y-6 relative overflow-hidden shadow-lg card-lift">
           <div className="absolute top-0 right-0 w-48 h-48 bg-[#01A8B5]/5 rounded-full blur-2xl pointer-events-none" />
 
           <div className="space-y-4 relative z-10">
@@ -327,8 +327,8 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               <Layers className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-serif text-xl text-[#EAE8DA] font-medium">Complete Memories</h3>
-              <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/70 leading-relaxed">
+              <h3 className="font-serif text-xl text-[#F4F7F8] font-medium">Complete Memories</h3>
+              <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/70 leading-relaxed">
                 Download your complete DNA Weddings collection (all photos &amp; films) in original master quality.
               </p>
             </div>
@@ -343,16 +343,16 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               type="button"
               onClick={() => handleDownloadDirectBatch([...videos, ...photos], 'everything')}
               disabled={(actualPhotoCount === 0 && actualVideoCount === 0) || directBatchType !== null}
-              className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#0F1413] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60 active:scale-[0.97]"
+              className="w-full py-2.5 px-4 rounded-[8px] text-xs font-semibold tracking-wide bg-gradient-to-b from-[#01B9C7] to-[#018E99] hover:brightness-105 text-[#090C0E] transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60 active:scale-[0.97]"
             >
               {directBatchType === 'everything' ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0F1413]" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#090C0E]" />
                   <span>Downloading {directProgress.current} of {directProgress.total} files...</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-4 h-4 text-[#0F1413] stroke-[2.5]" />
+                  <Download className="w-4 h-4 text-[#090C0E] stroke-[2.5]" />
                   <span>Download Everything Directly</span>
                 </>
               )}
@@ -378,7 +378,7 @@ export const DownloadRequestsPanel: React.FC<DownloadRequestsPanelProps> = ({
               type="button"
               onClick={() => triggerZipDownload('everything', 'wedding_collection.zip')}
               disabled={downloadingZipType === 'everything' || isRequestingDownload}
-              className="text-[11px] text-[#EAE8DA]/45 hover:text-[#01A8B5] transition-colors cursor-pointer block mx-auto pt-0.5 text-center"
+              className="text-[11px] text-[#F4F7F8]/45 hover:text-[#01A8B5] transition-colors cursor-pointer block mx-auto pt-0.5 text-center"
             >
               {downloadingZipType === 'everything' || isRequestingDownload
                 ? 'Packaging ZIP archive...'

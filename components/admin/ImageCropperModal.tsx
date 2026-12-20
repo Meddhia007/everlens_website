@@ -188,7 +188,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
     if (!ctx) return;
 
     // Fill background with dark luxury tone for letterbox / safety margins
-    ctx.fillStyle = '#0B0F0E';
+    ctx.fillStyle = '#090C0E';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     const dispWidth = baseWidth * zoom;
@@ -230,11 +230,11 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
       aria-modal="true"
     >
       <div
-        className="bg-[#131918] border border-white/10 rounded-[14px] max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in text-left text-[#F4F3ED]"
+        className="bg-[#111619] border border-white/10 rounded-[14px] max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in text-left text-[#F4F7F8]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#0E1413] flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#0C1013] flex items-center justify-between shrink-0">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
               <Scissors className="w-3.5 h-3.5 text-teal" />
@@ -250,7 +250,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="p-1.5 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-1.5 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -260,7 +260,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
         {/* Ratio Selector & Specs Toolbar */}
         <div className="p-3 sm:px-5 bg-[#171E1D] border-b border-white/[0.06] flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-[#9EABA2]">Ratio:</span>
+            <span className="text-[11px] font-mono text-[#94A3AD]">Ratio:</span>
             <button
               type="button"
               onClick={() => {
@@ -271,7 +271,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               className={`px-3 py-1 rounded-[8px] font-mono text-xs transition-all active:scale-[0.97] cursor-pointer ${
                 ratio === '4:5'
                   ? 'bg-teal/20 text-teal border border-teal/40 font-semibold'
-                  : 'bg-[#131918] text-[#9EABA2] hover:text-white border border-white/10'
+                  : 'bg-[#111619] text-[#94A3AD] hover:text-white border border-white/10'
               }`}
             >
               4:5 Portrait (1080 × 1350)
@@ -286,7 +286,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               className={`px-3 py-1 rounded-[8px] font-mono text-xs transition-all active:scale-[0.97] cursor-pointer ${
                 ratio === '1:1'
                   ? 'bg-teal/20 text-teal border border-teal/40 font-semibold'
-                  : 'bg-[#131918] text-[#9EABA2] hover:text-white border border-white/10'
+                  : 'bg-[#111619] text-[#94A3AD] hover:text-white border border-white/10'
               }`}
             >
               1:1 Square (1080 × 1080)
@@ -352,19 +352,19 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           </div>
 
           {/* Hint Overlay */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-black/75 rounded-full text-[10px] font-mono text-[#9EABA2] pointer-events-none flex items-center gap-1.5 backdrop-blur-xs border border-white/10 whitespace-nowrap">
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-1 bg-black/75 rounded-full text-[10px] font-mono text-[#94A3AD] pointer-events-none flex items-center gap-1.5 backdrop-blur-xs border border-white/10 whitespace-nowrap">
             <Move className="w-3 h-3 text-teal" />
             <span>Drag to re-center • Scroll or slider to zoom</span>
           </div>
         </div>
 
         {/* Zoom Controls */}
-        <div className="p-3 px-5 bg-[#0F1413] border-t border-white/[0.08] flex items-center justify-between gap-4 text-xs font-mono">
+        <div className="p-3 px-5 bg-[#090C0E] border-t border-white/[0.08] flex items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-3 flex-1 max-w-sm">
             <button
               type="button"
               onClick={() => setZoom((prev) => Math.max(0.8, +(prev - 0.1).toFixed(2)))}
-              className="text-[#9EABA2] hover:text-white transition-colors cursor-pointer"
+              className="text-[#94A3AD] hover:text-white transition-colors cursor-pointer"
               title="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
@@ -376,17 +376,17 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
               step={0.01}
               value={zoom}
               onChange={(e) => setZoom(parseFloat(e.target.value))}
-              className="w-full accent-teal h-1 bg-[#182220] rounded-[8px] cursor-pointer"
+              className="w-full accent-teal h-1 bg-[#182024] rounded-[8px] cursor-pointer"
             />
             <button
               type="button"
               onClick={() => setZoom((prev) => Math.min(3, +(prev + 0.1).toFixed(2)))}
-              className="text-[#9EABA2] hover:text-white transition-colors cursor-pointer"
+              className="text-[#94A3AD] hover:text-white transition-colors cursor-pointer"
               title="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] text-[#9EABA2] w-12 text-right">
+            <span className="text-[11px] text-[#94A3AD] w-12 text-right">
               {Math.round(zoom * 100)}%
             </span>
           </div>
@@ -394,7 +394,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1 text-[11px] text-[#9EABA2] hover:text-white px-2 py-1 rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-[11px] text-[#94A3AD] hover:text-white px-2 py-1 rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
             title="Reset position and zoom"
           >
             <RotateCcw className="w-3 h-3" />
@@ -403,11 +403,11 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#131918] flex items-center justify-between gap-3 shrink-0">
+        <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#111619] flex items-center justify-between gap-3 shrink-0">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white hover:bg-white/[0.04] rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
+            className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white hover:bg-white/[0.04] rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
           >
             Cancel
           </button>
@@ -415,7 +415,7 @@ export const ImageCropperModal: React.FC<ImageCropperModalProps> = ({
           <button
             type="button"
             onClick={handleCrop}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
           >
             <Check className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Apply Crop ({targetDims.width} × {targetDims.height})</span>

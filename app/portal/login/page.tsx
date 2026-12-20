@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/Button';
+import { Lock } from 'lucide-react';
 
 function ClientLoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/portal';
 
@@ -42,12 +42,10 @@ function ClientLoginForm() {
         return;
       }
 
-      // Mark session as active in this browser tab
       if (typeof window !== 'undefined') {
         sessionStorage.setItem('everlens_client_active', '1');
       }
 
-      // Hard navigation to ensure middleware updates request headers (x-gallery-id) cleanly
       window.location.href = callbackUrl;
     } catch {
       setError('A network error occurred. Please try again.');
@@ -56,37 +54,47 @@ function ClientLoginForm() {
   };
 
   return (
-    <div className="w-full max-w-[400px]">
+    <div className="w-full max-w-[430px] relative z-10">
       {/* Card Container */}
-      <div className="bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-[2px]">
+      <div className="bg-[#111619]/90 border border-white/[0.09] p-8 sm:p-10 rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-xl relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#01A8B5] to-transparent"
+        />
+
         {/* Logo & Header */}
         <div className="flex flex-col items-center text-center mb-8">
-          <Logo size="md" theme="default" />
-          <h1 className="font-display text-2xl sm:text-3xl text-ink font-normal mt-6 tracking-tight">
+          <Logo size="md" theme="on-dark" />
+          <div className="inline-flex items-center gap-2 mt-6 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25">
+            <Lock className="w-3 h-3 text-[#01A8B5]" />
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#5FD5DF] font-semibold">
+              Private Sanctuary
+            </span>
+          </div>
+          <h1 className="font-serif text-2xl sm:text-3xl text-white font-medium mt-3 tracking-tight">
             Client Gallery
           </h1>
-          <p className="font-body text-small text-ink/70 mt-2">
+          <p className="font-sans text-xs text-white/60 mt-2 leading-relaxed">
             Enter your registered email and gallery password provided in your delivery invitation.
           </p>
         </div>
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 p-3.5 bg-[#FAF0ED] border-l-2 border-terracotta text-ink font-body text-small text-left">
+          <div className="mb-6 p-3.5 bg-red-950/40 border-l-2 border-red-500 text-red-200 font-sans text-xs text-left rounded-r-md">
             {error}
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6 text-left">
-          {/* Hidden inputs to prevent aggressive browser autofill popups */}
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5 text-left">
           <input type="text" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="password" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
           <div className="space-y-2">
             <label
               htmlFor="client-email"
-              className="block font-body text-small text-ink font-normal"
+              className="block font-sans text-xs font-medium text-white/70"
             >
               Client Email
             </label>
@@ -105,14 +113,14 @@ function ClientLoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full bg-cream/70 text-ink placeholder:text-ink/35 border-b border-ink/40 focus:border-ink focus:outline-none py-2.5 px-1 text-body transition-colors rounded-none"
+              className="w-full bg-[#090C0E] text-white placeholder:text-white/30 border border-white/10 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3.5 text-xs rounded-xl transition-all"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="gallery-password"
-              className="block font-body text-small text-ink font-normal"
+              className="block font-sans text-xs font-medium text-white/70"
             >
               Gallery Password
             </label>
@@ -131,7 +139,7 @@ function ClientLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your gallery password"
-              className="w-full bg-cream/70 text-ink placeholder:text-ink/35 border-b border-ink/40 focus:border-ink focus:outline-none py-2.5 px-1 text-body transition-colors rounded-none"
+              className="w-full bg-[#090C0E] text-white placeholder:text-white/30 border border-white/10 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3.5 text-xs rounded-xl transition-all"
             />
           </div>
 
@@ -141,7 +149,7 @@ function ClientLoginForm() {
               variant="primary"
               size="md"
               disabled={isLoading}
-              className="w-full justify-center"
+              className="w-full justify-center rounded-full"
             >
               {isLoading ? 'Unlocking Gallery...' : 'Access Your Gallery'}
             </Button>
@@ -153,7 +161,7 @@ function ClientLoginForm() {
       <div className="mt-6 text-center">
         <Link
           href="/"
-          className="font-body text-small text-ink/60 hover:text-ink transition-colors underline underline-offset-4"
+          className="font-sans text-xs text-white/50 hover:text-[#01A8B5] transition-colors"
         >
           ← Return to DNA Weddings Home
         </Link>
@@ -164,8 +172,12 @@ function ClientLoginForm() {
 
 export default function ClientLoginPage() {
   return (
-    <main className="min-h-screen bg-cream flex flex-col items-center justify-center p-4 sm:p-6">
-      <Suspense fallback={<div className="w-full max-w-[400px] h-96 bg-cream" />}>
+    <main className="min-h-screen bg-[#090C0E] text-white flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-[#01A8B5]/12 blur-[140px] pointer-events-none"
+      />
+      <Suspense fallback={<div className="w-full max-w-[430px] h-96 rounded-2xl bg-[#111619] animate-pulse" />}>
         <ClientLoginForm />
       </Suspense>
     </main>

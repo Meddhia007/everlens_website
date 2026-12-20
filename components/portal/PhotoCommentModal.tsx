@@ -78,16 +78,16 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
       aria-modal="true"
     >
       <div
-        className="bg-[#171D1C] border border-[#EAE8DA]/15 rounded-[14px] p-6 max-w-md w-full shadow-2xl space-y-4 text-left text-[#EAE8DA] animate-modal-in"
+        className="bg-[#111619] border border-[#F4F7F8]/15 rounded-[14px] p-6 max-w-md w-full shadow-2xl space-y-4 text-left text-[#F4F7F8] animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#EAE8DA]/10 pb-3">
+        <div className="flex items-center justify-between border-b border-[#F4F7F8]/10 pb-3">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-full bg-teal/15 border border-teal/30 text-teal flex items-center justify-center">
               <Flag className="w-3.5 h-3.5 text-teal" />
             </div>
-            <h3 className="font-serif text-lg text-[#EAE8DA] font-medium">
+            <h3 className="font-serif text-lg text-[#F4F7F8] font-medium">
               Flag Photo Issue
             </h3>
           </div>
@@ -96,7 +96,7 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="p-1 text-[#EAE8DA]/50 hover:text-white rounded-[6px] hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-1 text-[#F4F7F8]/50 hover:text-white rounded-[6px] hover:bg-white/5 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -104,15 +104,15 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
 
         {/* Thumbnail Preview */}
         {item.url && (
-          <div className="flex items-center gap-3 p-2 bg-[#0F1413] rounded-[8px] border border-white/[0.06]">
+          <div className="flex items-center gap-3 p-2 bg-[#090C0E] rounded-[8px] border border-white/[0.06]">
             <img
               src={item.url}
               alt={item.originalFilename}
               className="w-12 h-14 object-cover rounded-[6px] border border-white/10"
             />
             <div className="min-w-0 flex-1 text-xs">
-              <div className="font-mono text-[#EAE8DA] truncate">{item.originalFilename}</div>
-              <div className="text-[11px] text-[#EAE8DA]/50">Report an issue on this specific photograph</div>
+              <div className="font-mono text-[#F4F7F8] truncate">{item.originalFilename}</div>
+              <div className="text-[11px] text-[#F4F7F8]/50">Report an issue on this specific photograph</div>
             </div>
           </div>
         )}
@@ -126,7 +126,7 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#EAE8DA]/80">
+              <label className="block text-xs font-medium text-[#F4F7F8]/80">
                 Let us know if something&apos;s not right with this photo
               </label>
               <textarea
@@ -135,9 +135,9 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="e.g. Wrong crop, lighting adjustment requested, skin retouching, color grading..."
-                className="w-full bg-[#0F1413] text-[#EAE8DA] placeholder:text-[#EAE8DA]/35 border border-white/15 rounded-[8px] p-3 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal font-sans resize-none transition-all"
+                className="w-full bg-[#090C0E] text-[#F4F7F8] placeholder:text-[#F4F7F8]/35 border border-white/15 rounded-[8px] p-3 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal font-sans resize-none transition-all"
               />
-              <p className="text-[10px] text-[#EAE8DA]/50">
+              <p className="text-[10px] text-[#F4F7F8]/50">
                 Note: This flags a production issue to the studio. For album print selection instructions, use the note under selected photos.
               </p>
             </div>
@@ -149,12 +149,12 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#EAE8DA]/10">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#F4F7F8]/10">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-3.5 py-2 text-xs font-sans text-[#EAE8DA]/60 hover:text-white rounded-[6px] hover:bg-white/[0.04] transition-all cursor-pointer"
+                className="px-3.5 py-2 text-xs font-sans text-[#F4F7F8]/60 hover:text-white rounded-[6px] hover:bg-white/[0.04] transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -162,7 +162,7 @@ export const PhotoCommentModal: React.FC<PhotoCommentModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || !commentText.trim()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] text-xs font-semibold rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] text-xs font-semibold rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>

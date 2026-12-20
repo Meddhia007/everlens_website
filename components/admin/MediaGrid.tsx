@@ -176,7 +176,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
       {/* Filters Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-sans pb-3 border-b border-white/[0.08]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-[#9EABA2] flex items-center gap-1">
+          <span className="text-[#94A3AD] flex items-center gap-1">
             <Filter className="w-3.5 h-3.5 text-teal" />
             <span>Filter:</span>
           </span>
@@ -185,7 +185,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value as any)}
-            className="bg-[#182220] border border-white/10 rounded-xs px-2.5 py-1 text-xs text-white focus:outline-none focus:border-teal cursor-pointer"
+            className="bg-[#182024] border border-white/10 rounded-xs px-2.5 py-1 text-xs text-white focus:outline-none focus:border-teal cursor-pointer"
           >
             <option value="all">Photos &amp; Videos</option>
             <option value="photo">Photos</option>
@@ -196,7 +196,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="bg-[#182220] border border-white/10 rounded-xs px-2.5 py-1 text-xs text-teal font-medium focus:outline-none focus:border-teal cursor-pointer"
+            className="bg-[#182024] border border-white/10 rounded-xs px-2.5 py-1 text-xs text-teal font-medium focus:outline-none focus:border-teal cursor-pointer"
           >
             <option value="all">All Celebrations</option>
             {categoryOptions.map((c) => (
@@ -207,7 +207,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
           </select>
 
           {/* Portfolio Only Checkbox */}
-          <label className="flex items-center gap-1.5 cursor-pointer ml-1 select-none text-[#F4F3ED] hover:text-teal transition-colors">
+          <label className="flex items-center gap-1.5 cursor-pointer ml-1 select-none text-[#F4F7F8] hover:text-teal transition-colors">
             <input
               type="checkbox"
               checked={filterPortfolioOnly}
@@ -218,26 +218,26 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
           </label>
         </div>
 
-        <div className="text-[11px] font-mono text-[#9EABA2]">
+        <div className="text-[11px] font-mono text-[#94A3AD]">
           Showing {filteredItems.length} of {items.length} items
         </div>
       </div>
 
       {/* Grid of items */}
       {filteredItems.length === 0 ? (
-        <div className="bg-[#131918] border border-white/[0.08] rounded-xs p-12 text-center text-xs font-sans text-[#9EABA2] space-y-1.5 shadow-xl">
-          <p className="font-serif text-sm text-[#F4F3ED]">No photographs or films cataloged in this collection yet.</p>
-          <p className="text-[11px] text-[#9EABA2]/70">Upload files above to begin curating the client archive.</p>
+        <div className="bg-[#111619] border border-white/[0.08] rounded-xs p-12 text-center text-xs font-sans text-[#94A3AD] space-y-1.5 shadow-xl">
+          <p className="font-serif text-sm text-[#F4F7F8]">No photographs or films cataloged in this collection yet.</p>
+          <p className="text-[11px] text-[#94A3AD]/70">Upload files above to begin curating the client archive.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {filteredItems.map((item) => (
             <div
               key={item._id}
-              className="bg-[#131918] border border-white/[0.08] rounded-xs overflow-hidden flex flex-col justify-between group transition-colors hover:border-teal/30 shadow-lg"
+              className="bg-[#111619] border border-white/[0.08] rounded-xs overflow-hidden flex flex-col justify-between group transition-colors hover:border-teal/30 shadow-lg"
             >
               {/* Media Thumbnail / Preview */}
-              <div className="relative aspect-4/3 bg-[#0B0F0E] overflow-hidden flex items-center justify-center border-b border-white/[0.08]">
+              <div className="relative aspect-4/3 bg-[#090C0E] overflow-hidden flex items-center justify-center border-b border-white/[0.08]">
                 {item.type === 'video' ? (
                   item.thumbnailUrl ? (
                     <div className="relative w-full h-full">
@@ -278,7 +278,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
                   <span className="bg-black/75 text-white text-[9px] font-mono px-1.5 py-0.5 rounded-2xs uppercase tracking-wider border border-white/10">
                     {item.type}
                   </span>
-                  <span className="bg-teal text-[#0B0F0E] text-[9px] font-mono px-1.5 py-0.5 rounded-2xs uppercase tracking-wider font-bold">
+                  <span className="bg-teal text-[#090C0E] text-[9px] font-mono px-1.5 py-0.5 rounded-2xs uppercase tracking-wider font-bold">
                     {formatCategoryLabel(item.category)}
                   </span>
                 </div>
@@ -286,7 +286,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
                 {/* Print Selected Badge (if client marked it) */}
                 {item.isPrintSelected && (
                   <div className="absolute top-2 right-2">
-                    <span className="bg-amber-400 text-[#0B0F0E] text-[9px] font-mono px-1.5 py-0.5 rounded-2xs font-bold">
+                    <span className="bg-amber-400 text-[#090C0E] text-[9px] font-mono px-1.5 py-0.5 rounded-2xs font-bold">
                       Print Selected
                     </span>
                   </div>
@@ -298,7 +298,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
                 {/* Filename Row */}
                 <div className="flex items-baseline justify-between gap-2">
                   <span
-                    className="font-mono text-[11px] text-[#F4F3ED] font-medium truncate flex-1"
+                    className="font-mono text-[11px] text-[#F4F7F8] font-medium truncate flex-1"
                     title={item.originalFilename}
                   >
                     {item.originalFilename}
@@ -318,12 +318,12 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
 
                 {/* Celebration Category Selector Row */}
                 <div className="pt-1.5 flex items-center justify-between gap-2 border-t border-white/[0.06] text-[11px]">
-                  <span className="text-[#9EABA2]">Celebration:</span>
+                  <span className="text-[#94A3AD]">Celebration:</span>
                   <select
                     value={(item.category || (item.type === 'video' ? 'films' : 'mariage')).toLowerCase().trim()}
                     disabled={savingId === item._id}
                     onChange={(e) => handleCategoryChange(item._id, e.target.value)}
-                    className="bg-[#182220] border border-white/10 rounded-xs px-2 py-0.5 text-[11px] text-teal font-medium hover:border-teal/50 focus:outline-none focus:border-teal cursor-pointer"
+                    className="bg-[#182024] border border-white/10 rounded-xs px-2 py-0.5 text-[11px] text-teal font-medium hover:border-teal/50 focus:outline-none focus:border-teal cursor-pointer"
                   >
                     {categoryOptions.map((c) => (
                       <option key={c.slug} value={c.slug}>
@@ -335,7 +335,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
 
                 {/* Feature on Public Portfolio Checkbox */}
                 <div className="pt-1.5 flex items-center justify-between border-t border-white/[0.06]">
-                  <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#9EABA2] hover:text-white transition-colors select-none">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#94A3AD] hover:text-white transition-colors select-none">
                     <input
                       type="checkbox"
                       checked={item.isPublicPortfolio}

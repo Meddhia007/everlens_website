@@ -162,14 +162,14 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#131918] border border-white/[0.08] p-4 rounded-xs">
-        <p className="text-xs text-[#9EABA2] font-sans">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111619] border border-white/[0.08] p-4 rounded-xs">
+        <p className="text-xs text-[#94A3AD] font-sans">
           Manage portfolio filter categories and taxonomy grouping for wedding collections.
         </p>
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold transition-colors shadow-sm self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold transition-colors shadow-sm self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Category</span>
@@ -177,9 +177,9 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
       </div>
 
       {/* Categories Table */}
-      <div className="bg-[#131918] rounded-xs border border-white/[0.08] overflow-hidden shadow-xl">
+      <div className="bg-[#111619] rounded-xs border border-white/[0.08] overflow-hidden shadow-xl">
         <table className="w-full text-left text-xs font-sans">
-          <thead className="bg-[#0E1413] border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-[#9EABA2] font-medium font-mono">
+          <thead className="bg-[#0C1013] border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-[#94A3AD] font-medium font-mono">
             <tr>
               <th className="py-3 px-4">Category Name</th>
               <th className="py-3 px-4">Slug (URL Key)</th>
@@ -196,16 +196,16 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                   <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
                     <Tag className="w-6 h-6" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+                  <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
                     No work categories defined
                   </h3>
-                  <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+                  <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
                     Categories help organize your public portfolio and editorial collections.
                   </p>
                   <button
                     type="button"
                     onClick={openAddModal}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Create First Category</span>
@@ -215,7 +215,7 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
             ) : (
               categories.map((cat) => (
               <tr key={cat._id} className="hover:bg-[#18201E] transition-colors">
-                <td className="py-3.5 px-4 font-serif text-sm font-medium text-[#F4F3ED]">
+                <td className="py-3.5 px-4 font-serif text-sm font-medium text-[#F4F7F8]">
                   <div className="flex items-center gap-2.5">
                     <div className="p-1 rounded-xs bg-teal/10 border border-teal/20 text-teal">
                       <Tag className="w-3.5 h-3.5 shrink-0" />
@@ -228,10 +228,10 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                     {cat.slug}
                   </span>
                 </td>
-                <td className="py-3.5 px-4 text-[#9EABA2] hidden sm:table-cell max-w-xs truncate">
+                <td className="py-3.5 px-4 text-[#94A3AD] hidden sm:table-cell max-w-xs truncate">
                   {cat.description || '—'}
                 </td>
-                <td className="py-3.5 px-4 text-center font-mono text-[#9EABA2]">
+                <td className="py-3.5 px-4 text-center font-mono text-[#94A3AD]">
                   {cat.order}
                 </td>
                 <td className="py-3.5 px-4 text-center">
@@ -280,16 +280,16 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#131918] max-w-md w-full rounded-[14px] border border-white/10 shadow-2xl overflow-hidden flex flex-col animate-modal-in">
+          <div className="bg-[#111619] max-w-md w-full rounded-[14px] border border-white/10 shadow-2xl overflow-hidden flex flex-col animate-modal-in">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0E1413] flex items-center justify-between">
-              <h2 className="font-serif text-lg text-[#F4F3ED] font-medium">
+            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0C1013] flex items-center justify-between">
+              <h2 className="font-serif text-lg text-[#F4F7F8] font-medium">
                 {editingCategory ? 'Edit Work Category' : 'Add Work Category'}
               </h2>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/5 transition-colors"
+                className="p-1 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/5 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -305,7 +305,7 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
 
               {/* Name */}
               <div>
-                <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1.5">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1.5">
                   Category Name *
                 </label>
                 <input
@@ -314,13 +314,13 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                   placeholder="e.g. Photography, Films, Super 8mm"
                   value={formData.name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                 />
               </div>
 
               {/* Slug */}
               <div>
-                <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1.5">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1.5">
                   URL Slug *
                 </label>
                 <input
@@ -329,13 +329,13 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                   placeholder="e.g. photography, films, super-8mm"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                  className="w-full text-xs font-mono px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                  className="w-full text-xs font-mono px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1.5">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1.5">
                   Description
                 </label>
                 <textarea
@@ -343,21 +343,21 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                   placeholder="Short description of this portfolio category..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                 />
               </div>
 
               {/* Order & Active */}
               <div className="grid grid-cols-2 gap-4 items-center">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1.5">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1.5">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.order}
                     onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })}
-                    className="w-full text-xs font-mono px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full text-xs font-mono px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
                 </div>
 
@@ -369,7 +369,7 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                     onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
                     className="rounded-2xs accent-teal cursor-pointer w-4 h-4"
                   />
-                  <label htmlFor="catActive" className="text-xs font-sans text-[#F4F3ED] cursor-pointer">
+                  <label htmlFor="catActive" className="text-xs font-sans text-[#F4F7F8] cursor-pointer">
                     Active
                   </label>
                 </div>
@@ -380,14 +380,14 @@ export const WorkCategoriesManager: React.FC<WorkCategoriesManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? (
                     <>

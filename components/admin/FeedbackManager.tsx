@@ -97,7 +97,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
   return (
     <div className="space-y-6 text-left">
       {/* Filter Tabs & Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#131918] p-4 rounded-[14px] border border-white/[0.08] shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[#111619] p-4 rounded-[14px] border border-white/[0.08] shadow-sm">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-white/40 absolute left-3 top-2.5 pointer-events-none" />
@@ -106,7 +106,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by couple, email, or issue note..."
-            className="w-full bg-[#182220] text-xs font-sans text-white placeholder:text-white/30 pl-9 pr-3 py-2 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none rounded-[8px] transition-all"
+            className="w-full bg-[#182024] text-xs font-sans text-white placeholder:text-white/30 pl-9 pr-3 py-2 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none rounded-[8px] transition-all"
           />
         </div>
 
@@ -118,7 +118,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
             className={`px-3 py-1.5 rounded-[8px] border transition-all cursor-pointer ${
               filterTab === 'all'
                 ? 'bg-white/15 border-white/40 text-white font-medium'
-                : 'bg-[#182220] border-white/10 text-[#9EABA2] hover:text-white'
+                : 'bg-[#182024] border-white/10 text-[#94A3AD] hover:text-white'
             }`}
           >
             All ({feedbackList.length})
@@ -130,7 +130,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
             className={`px-3 py-1.5 rounded-[8px] border transition-all cursor-pointer flex items-center gap-1.5 ${
               filterTab === 'open'
                 ? 'bg-amber-500/20 border-amber-500/50 text-amber-300 font-medium'
-                : 'bg-[#182220] border-white/10 text-amber-400 hover:border-amber-500/30'
+                : 'bg-[#182024] border-white/10 text-amber-400 hover:border-amber-500/30'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
@@ -143,7 +143,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
             className={`px-3 py-1.5 rounded-[8px] border transition-all cursor-pointer ${
               filterTab === 'resolved'
                 ? 'bg-teal/20 border-teal text-teal font-medium'
-                : 'bg-[#182220] border-white/10 text-[#9EABA2] hover:text-white'
+                : 'bg-[#182024] border-white/10 text-[#94A3AD] hover:text-white'
             }`}
           >
             Resolved ({resolvedCount})
@@ -152,11 +152,11 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
       </div>
 
       {/* Feedback Items Table */}
-      <div className="bg-[#131918] border border-white/[0.08] rounded-[14px] overflow-hidden shadow-xl">
+      <div className="bg-[#111619] border border-white/[0.08] rounded-[14px] overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs font-sans border-collapse">
             <thead>
-              <tr className="bg-[#0E1413] border-b border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-[#9EABA2]">
+              <tr className="bg-[#0C1013] border-b border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-[#94A3AD]">
                 <th className="py-3.5 px-4 font-medium">Photo Thumbnail</th>
                 <th className="py-3.5 px-4 font-medium">Client / Gallery</th>
                 <th className="py-3.5 px-4 font-medium">Issue Description</th>
@@ -172,10 +172,10 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                     <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
                       <Flag className="w-6 h-6" />
                     </div>
-                    <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+                    <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
                       {search ? 'No feedback matches your search' : 'No client photo issues reported'}
                     </h3>
-                    <p className="text-xs text-[#9EABA2] max-w-sm mx-auto font-sans">
+                    <p className="text-xs text-[#94A3AD] max-w-sm mx-auto font-sans">
                       When couples flag a photo or report an issue (crop, color grading, retouches), it will appear here immediately.
                     </p>
                   </td>
@@ -194,7 +194,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div
                           onClick={() => setPreviewPhoto(item)}
-                          className="w-16 h-20 bg-[#182220] rounded-[8px] overflow-hidden border border-white/10 hover:border-teal/50 transition-all cursor-pointer relative group/thumb"
+                          className="w-16 h-20 bg-[#182024] rounded-[8px] overflow-hidden border border-white/10 hover:border-teal/50 transition-all cursor-pointer relative group/thumb"
                         >
                           {item.photoUrl ? (
                             <img
@@ -218,16 +218,16 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                         <div className="space-y-0.5">
                           <Link
                             href={`/admin/galleries/${item.galleryId}`}
-                            className="font-serif text-sm text-[#F4F3ED] hover:text-teal font-medium transition-colors flex items-center gap-1.5"
+                            className="font-serif text-sm text-[#F4F7F8] hover:text-teal font-medium transition-colors flex items-center gap-1.5"
                           >
                             <span>{item.coupleNames}</span>
                             <ExternalLink className="w-3 h-3 opacity-50 group-hover:opacity-100" />
                           </Link>
-                          <div className="font-mono text-[11px] text-[#9EABA2]">
+                          <div className="font-mono text-[11px] text-[#94A3AD]">
                             {item.clientEmail}
                           </div>
                           {item.weddingDate && (
-                            <div className="text-[11px] text-[#9EABA2]/70 font-sans">
+                            <div className="text-[11px] text-[#94A3AD]/70 font-sans">
                               {formatEditorialDate(item.weddingDate)}
                             </div>
                           )}
@@ -236,21 +236,21 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
 
                       {/* Issue Description */}
                       <td className="py-3.5 px-4 max-w-md">
-                        <div className="p-3 bg-[#182220] border border-white/[0.08] rounded-[8px] space-y-1">
-                          <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#9EABA2]">
+                        <div className="p-3 bg-[#182024] border border-white/[0.08] rounded-[8px] space-y-1">
+                          <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#94A3AD]">
                             <MessageSquare className="w-3 h-3 text-teal" />
                             <span className="truncate">{item.originalFilename}</span>
                           </div>
-                          <p className="text-xs text-[#EAE8DA] font-sans leading-relaxed whitespace-pre-wrap">
+                          <p className="text-xs text-[#F4F7F8] font-sans leading-relaxed whitespace-pre-wrap">
                             {item.commentText}
                           </p>
                         </div>
                       </td>
 
                       {/* Submitted Date */}
-                      <td className="py-3.5 px-4 whitespace-nowrap text-[#9EABA2] font-mono text-[11px]">
+                      <td className="py-3.5 px-4 whitespace-nowrap text-[#94A3AD] font-mono text-[11px]">
                         <div>{new Date(item.submittedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
-                        <div className="text-[10px] text-[#9EABA2]/60">
+                        <div className="text-[10px] text-[#94A3AD]/60">
                           {new Date(item.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </td>
@@ -281,8 +281,8 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                           onClick={() => handleToggleStatus(item)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-sans font-medium transition-all active:scale-[0.97] cursor-pointer disabled:opacity-50 ${
                             isOpen
-                              ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] hover:brightness-105 shadow-xs'
-                              : 'bg-[#182220] border border-white/10 text-[#9EABA2] hover:text-white hover:border-white/20'
+                              ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] hover:brightness-105 shadow-xs'
+                              : 'bg-[#182024] border border-white/10 text-[#94A3AD] hover:text-white hover:border-white/20'
                           }`}
                         >
                           {isBusy ? (
@@ -316,7 +316,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
           onClick={() => setPreviewPhoto(null)}
         >
           <div
-            className="max-w-3xl w-full bg-[#131918] border border-white/10 rounded-[14px] overflow-hidden shadow-2xl p-6 space-y-4 text-left animate-modal-in"
+            className="max-w-3xl w-full bg-[#111619] border border-white/10 rounded-[14px] overflow-hidden shadow-2xl p-6 space-y-4 text-left animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
@@ -324,14 +324,14 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                 <h3 className="font-serif text-lg text-white font-normal">
                   {previewPhoto.coupleNames} — {previewPhoto.originalFilename}
                 </h3>
-                <p className="text-xs text-[#9EABA2] font-sans">
+                <p className="text-xs text-[#94A3AD] font-sans">
                   Reported on {new Date(previewPhoto.submittedAt).toLocaleDateString()}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPreviewPhoto(null)}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -347,11 +347,11 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
               </div>
             )}
 
-            <div className="p-4 bg-[#182220] rounded-[8px] border border-white/[0.06] space-y-1">
+            <div className="p-4 bg-[#182024] rounded-[8px] border border-white/[0.06] space-y-1">
               <span className="text-[10px] font-mono uppercase tracking-wider text-teal font-semibold">
                 Client Issue Description:
               </span>
-              <p className="text-xs text-[#EAE8DA] font-sans whitespace-pre-wrap leading-relaxed">
+              <p className="text-xs text-[#F4F7F8] font-sans whitespace-pre-wrap leading-relaxed">
                 {previewPhoto.commentText}
               </p>
             </div>
@@ -371,7 +371,7 @@ export const FeedbackManager: React.FC<FeedbackManagerProps> = ({ initialFeedbac
                   handleToggleStatus(previewPhoto);
                   setPreviewPhoto(null);
                 }}
-                className="px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-medium text-xs rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
+                className="px-4 py-2 bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-medium text-xs rounded-[8px] hover:brightness-105 active:scale-[0.97] transition-all cursor-pointer"
               >
                 {previewPhoto.status === 'open' ? 'Mark as Resolved' : 'Reopen Issue'}
               </button>

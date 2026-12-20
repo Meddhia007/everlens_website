@@ -182,14 +182,18 @@ export const EquipmentSection: React.FC = () => {
   });
 
   return (
-    <section id="equipment" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-12 bg-ink border-t border-cream/10 relative z-10">
+    <section id="equipment" className="py-20 sm:py-28 lg:py-36 px-4 sm:px-8 lg:px-12 bg-[#090C0E] border-t border-white/[0.07] relative z-10">
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
         {/* Centered Heading */}
         <div className="text-center space-y-4 max-w-3xl mx-auto reveal-on-scroll">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-cream font-medium tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
+            <span>{language === 'fr' ? 'Arsenal Cinéma' : 'Cinema Arsenal'}</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-white font-medium tracking-tight">
             {t.equipment.title}
           </h2>
-          <p className="text-sm sm:text-base text-cream/60 font-sans leading-relaxed">
+          <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
             {t.equipment.desc}
           </p>
 
@@ -200,10 +204,10 @@ export const EquipmentSection: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-sans font-medium transition-all duration-300 cursor-pointer active:scale-95 ${
+                className={`px-4 py-2 rounded-full text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-95 ${
                   activeTab === tab.id
-                    ? 'bg-teal text-ink shadow-sm font-semibold'
-                    : 'bg-ink-2 text-cream/70 hover:text-cream border border-cream/10 hover:border-cream/20'
+                    ? 'bg-[#01A8B5] text-[#06090B] shadow-[0_6px_20px_-4px_rgba(1,168,181,0.55)]'
+                    : 'bg-[#111619] text-white/65 hover:text-white border border-white/10 hover:border-[#01A8B5]/40'
                 }`}
               >
                 {tab.label}
@@ -221,40 +225,40 @@ export const EquipmentSection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="group relative p-5 sm:p-8 rounded-2xl bg-ink-2 border border-cream/10 hover:border-teal/50 hover:bg-[#1D2422] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_35px_rgba(1, 168, 181,0.15)] flex flex-col justify-between space-y-7 select-none"
+                className="group relative p-6 sm:p-8 rounded-2xl bg-[#111619]/90 border border-white/[0.08] hover:border-[#01A8B5]/50 hover:bg-[#141C20] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(0,0,0,0.6),0_0_35px_rgba(1,168,181,0.16)] flex flex-col justify-between space-y-7 select-none"
               >
                 {/* Header Row: Icon + Name + Role + Badge */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-teal group-hover:bg-teal/20 group-hover:text-teal group-hover:border-teal/40 transition-all duration-300 shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-[#01A8B5]/10 border border-[#01A8B5]/25 flex items-center justify-center text-[#01A8B5] group-hover:bg-[#01A8B5]/20 group-hover:border-[#01A8B5]/50 transition-all duration-300 shrink-0">
                       <IconComponent className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-sans font-semibold text-lg sm:text-2xl text-cream tracking-tight group-hover:text-cream transition-colors truncate lining-nums">
+                      <h3 className="font-sans font-bold text-lg sm:text-2xl text-white tracking-tight truncate lining-nums">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-cream/55 font-sans mt-0.5 truncate tracking-wide">
+                      <p className="text-xs text-white/55 font-sans mt-0.5 truncate tracking-wide">
                         {item.role}
                       </p>
                     </div>
                   </div>
 
                   {/* Top-Right Badge */}
-                  <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono tracking-wider text-teal bg-teal/10 border border-teal/30 shrink-0 whitespace-nowrap">
+                  <span className="px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono tracking-wider text-[#5FD5DF] bg-[#01A8B5]/10 border border-[#01A8B5]/30 shrink-0 whitespace-nowrap">
                     {item.badge}
                   </span>
                 </div>
 
                 {/* Section 1: Key Features */}
-                <div className="space-y-3 pt-1 border-t border-cream/10">
-                  <div className="flex items-center gap-2 text-xs font-sans font-semibold tracking-wider text-amber-300/90 uppercase">
-                    <Star className="w-3.5 h-3.5 fill-amber-300/80 text-amber-300" />
+                <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+                  <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-wider text-[#5FD5DF] uppercase">
+                    <Star className="w-3.5 h-3.5 fill-[#01A8B5]/60 text-[#01A8B5]" />
                     <span>{t.equipment.capabilities}</span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-cream/80 font-sans">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/80 font-sans">
                     {item.keyFeatures.map((feat) => (
                       <div key={feat} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-teal shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5] shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}

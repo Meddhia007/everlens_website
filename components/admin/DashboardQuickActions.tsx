@@ -40,7 +40,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
         <button
           type="button"
           onClick={openNewGallery}
-          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182220] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F3ED] transition-all group active:scale-[0.98] cursor-pointer text-left"
+          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182024] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F7F8] transition-all group active:scale-[0.98] cursor-pointer text-left"
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-[8px] bg-teal/10 border border-teal/20 text-teal flex items-center justify-center">
@@ -48,14 +48,14 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
             </div>
             <span className="font-medium">Create New Client Gallery</span>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-[#9EABA2] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3AD] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
         </button>
 
         {/* Action 2: Manage Portfolio Posts */}
         <button
           type="button"
           onClick={() => setActiveModal('portfolio')}
-          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182220] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F3ED] transition-all group active:scale-[0.98] cursor-pointer text-left"
+          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182024] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F7F8] transition-all group active:scale-[0.98] cursor-pointer text-left"
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-[8px] bg-teal/10 border border-teal/20 text-teal flex items-center justify-center">
@@ -63,14 +63,14 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
             </div>
             <span className="font-medium">Manage Portfolio Posts</span>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-[#9EABA2] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3AD] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
         </button>
 
         {/* Action 3: Edit Wedding Packs & Pricing */}
         <button
           type="button"
           onClick={() => setActiveModal('packs')}
-          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182220] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F3ED] transition-all group active:scale-[0.98] cursor-pointer text-left"
+          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182024] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F7F8] transition-all group active:scale-[0.98] cursor-pointer text-left"
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-[8px] bg-teal/10 border border-teal/20 text-teal flex items-center justify-center">
@@ -78,14 +78,14 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
             </div>
             <span className="font-medium">Edit Wedding Packs &amp; Pricing</span>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-[#9EABA2] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3AD] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
         </button>
 
         {/* Action 4: Manage Studio Equipment */}
         <button
           type="button"
           onClick={() => setActiveModal('equipment')}
-          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182220] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F3ED] transition-all group active:scale-[0.98] cursor-pointer text-left"
+          className="w-full flex items-center justify-between p-3 rounded-[8px] bg-[#182024] hover:bg-[#1E2B28] border border-white/[0.06] hover:border-teal/30 text-xs text-[#F4F7F8] transition-all group active:scale-[0.98] cursor-pointer text-left"
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-[8px] bg-teal/10 border border-teal/20 text-teal flex items-center justify-center">
@@ -93,7 +93,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
             </div>
             <span className="font-medium">Manage Studio Equipment</span>
           </div>
-          <ArrowRight className="w-3.5 h-3.5 text-[#9EABA2] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3AD] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
         </button>
       </div>
 
@@ -106,10 +106,10 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
           aria-modal="true"
         >
           <div
-            className="bg-[#0B0F0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
+            className="bg-[#090C0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#131918] shrink-0">
+            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#111619] shrink-0">
               <div className="flex items-center gap-2.5">
                 <Copy className="w-4 h-4 text-teal" />
                 <h3 className="font-serif text-lg text-white font-medium">
@@ -119,12 +119,12 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
               <button
                 type="button"
                 onClick={closeModal}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#0F1413]">
+            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#090C0E]">
               <PortfolioPostsManager />
             </div>
           </div>
@@ -140,10 +140,10 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
           aria-modal="true"
         >
           <div
-            className="bg-[#0B0F0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
+            className="bg-[#090C0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#131918] shrink-0">
+            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#111619] shrink-0">
               <div className="flex items-center gap-2.5">
                 <Package className="w-4 h-4 text-teal" />
                 <h3 className="font-serif text-lg text-white font-medium">
@@ -153,12 +153,12 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
               <button
                 type="button"
                 onClick={closeModal}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#0F1413]">
+            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#090C0E]">
               <ServicesManager initialServices={initialServices} />
             </div>
           </div>
@@ -174,10 +174,10 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
           aria-modal="true"
         >
           <div
-            className="bg-[#0B0F0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
+            className="bg-[#090C0E] border border-white/10 rounded-[14px] max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#131918] shrink-0">
+            <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#111619] shrink-0">
               <div className="flex items-center gap-2.5">
                 <Layers className="w-4 h-4 text-teal" />
                 <h3 className="font-serif text-lg text-white font-medium">
@@ -187,12 +187,12 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
               <button
                 type="button"
                 onClick={closeModal}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#0F1413]">
+            <div className="p-5 sm:p-6 overflow-y-auto flex-1 bg-[#090C0E]">
               <EquipmentManager initialEquipment={initialEquipment} />
             </div>
           </div>

@@ -17,7 +17,7 @@ export const StatusDot: React.FC<StatusDotProps> = ({
     draft: {
       dotColor: 'bg-white/40',
       label: 'Draft',
-      textColor: 'text-[#9EABA2]',
+      textColor: 'text-[#94A3AD]',
     },
     active: {
       dotColor: 'bg-teal shadow-[0_0_6px_rgba(1, 168, 181,0.8)]',
@@ -32,7 +32,7 @@ export const StatusDot: React.FC<StatusDotProps> = ({
   }[status] || {
     dotColor: 'bg-white/30',
     label: status,
-    textColor: 'text-[#9EABA2]',
+    textColor: 'text-[#94A3AD]',
   };
 
   return (

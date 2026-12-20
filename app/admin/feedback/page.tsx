@@ -90,7 +90,7 @@ export default async function AdminFeedbackPage() {
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
             Client Feedback &amp; Photo Flags
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-1">
+          <p className="text-xs text-[#94A3AD] font-sans mt-1">
             Review reported retouch requests, crop revisions, and notes submitted directly on photos by couples.
           </p>
         </div>

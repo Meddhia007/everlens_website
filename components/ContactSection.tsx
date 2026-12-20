@@ -76,14 +76,22 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-12 bg-ink border-t border-cream/10 relative z-10">
-      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
+    <section id="contact" className="py-20 sm:py-28 lg:py-36 px-4 sm:px-8 lg:px-12 bg-[#090C0E] border-t border-white/[0.07] relative z-10 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-0 w-[480px] h-[480px] rounded-full bg-[#01A8B5]/8 blur-[140px] pointer-events-none"
+      />
+      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16 relative z-10">
         {/* Main Centered Header */}
         <div className="text-center space-y-4 max-w-2xl mx-auto reveal-on-scroll">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-cream font-medium tracking-tight">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5] animate-pulse" />
+            <span>{language === 'fr' ? 'Réservation & Contact' : 'Bookings & Inquiries'}</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[46px] text-white font-medium tracking-tight">
             {t.contact.title}
           </h2>
-          <p className="text-sm sm:text-base text-cream/60 font-sans leading-relaxed">
+          <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed">
             {t.contact.subtitle}
           </p>
         </div>
@@ -244,7 +252,7 @@ export const ContactSection: React.FC = () => {
                         placeholder={t.contact.placeholder_couple_names}
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full bg-[#0F1413] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
+                        className="w-full bg-[#090C0E] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -258,7 +266,7 @@ export const ContactSection: React.FC = () => {
                         placeholder={t.contact.placeholder_email}
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full bg-[#0F1413] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
+                        className="w-full bg-[#090C0E] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
                       />
                     </div>
                   </div>
@@ -274,7 +282,7 @@ export const ContactSection: React.FC = () => {
                       placeholder={t.contact.placeholder_venue}
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full bg-[#0F1413] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
+                      className="w-full bg-[#090C0E] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors"
                     />
                   </div>
 
@@ -288,41 +296,41 @@ export const ContactSection: React.FC = () => {
                         name="packageInterest"
                         value={formData.packageInterest}
                         onChange={handleChange}
-                        className="w-full bg-[#0F1413] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream focus:outline-none focus:border-teal transition-colors appearance-none cursor-pointer pr-10"
+                        className="w-full bg-[#090C0E] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream focus:outline-none focus:border-teal transition-colors appearance-none cursor-pointer pr-10"
                       >
                         {language === 'fr' ? (
                           <>
-                            <option value="PACK STANDARD (Meilleure Offre)" className="bg-[#171D1C] text-cream">
+                            <option value="PACK STANDARD (Meilleure Offre)" className="bg-[#111619] text-cream">
                               PACK STANDARD (Meilleure Offre · Drone + Album)
                             </option>
-                            <option value="PACK ESSENTIEL" className="bg-[#171D1C] text-cream">
+                            <option value="PACK ESSENTIEL" className="bg-[#111619] text-cream">
                               PACK ESSENTIEL (Réception 2H · Photos illimitées + Teaser)
                             </option>
-                            <option value="PACK BASIC" className="bg-[#171D1C] text-cream">
+                            <option value="PACK BASIC" className="bg-[#111619] text-cream">
                               PACK BASIC (Vidéo 4K + Aftermovie + 50 Tirages)
                             </option>
-                            <option value="PACK PREMIUM SIGNATURE" className="bg-[#171D1C] text-cream">
+                            <option value="PACK PREMIUM SIGNATURE" className="bg-[#111619] text-cream">
                               PACK PREMIUM SIGNATURE (Grue 7M Pro + PhotoBook Luxe 15p)
                             </option>
-                            <option value="Formule Sur Mesure" className="bg-[#171D1C] text-cream">
+                            <option value="Formule Sur Mesure" className="bg-[#111619] text-cream">
                               Formule Sur Mesure / Événement Personnalisé
                             </option>
                           </>
                         ) : (
                           <>
-                            <option value="STANDARD COLLECTION (Best Value)" className="bg-[#171D1C] text-cream">
+                            <option value="STANDARD COLLECTION (Best Value)" className="bg-[#111619] text-cream">
                               STANDARD COLLECTION (Best Value · Drone + Album)
                             </option>
-                            <option value="ESSENTIAL COLLECTION" className="bg-[#171D1C] text-cream">
+                            <option value="ESSENTIAL COLLECTION" className="bg-[#111619] text-cream">
                               ESSENTIAL COLLECTION (2H Reception · Unlimited Stills + Teaser)
                             </option>
-                            <option value="BASIC COLLECTION" className="bg-[#171D1C] text-cream">
+                            <option value="BASIC COLLECTION" className="bg-[#111619] text-cream">
                               BASIC COLLECTION (4K Video + Aftermovie + 50 Prints)
                             </option>
-                            <option value="PREMIUM SIGNATURE COLLECTION" className="bg-[#171D1C] text-cream">
+                            <option value="PREMIUM SIGNATURE COLLECTION" className="bg-[#111619] text-cream">
                               PREMIUM SIGNATURE COLLECTION (7M Crane + Luxe PhotoBook 15p)
                             </option>
-                            <option value="Bespoke Commission" className="bg-[#171D1C] text-cream">
+                            <option value="Bespoke Commission" className="bg-[#111619] text-cream">
                               Bespoke Commission / Destination Celebration
                             </option>
                           </>
@@ -346,7 +354,7 @@ export const ContactSection: React.FC = () => {
                       placeholder={t.contact.placeholder_notes}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full bg-[#0F1413] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors resize-y"
+                      className="w-full bg-[#090C0E] border border-cream/15 rounded-xl px-4 py-3 text-base sm:text-sm text-cream placeholder:text-cream/30 focus:outline-none focus:border-teal transition-colors resize-y"
                     />
                   </div>
 

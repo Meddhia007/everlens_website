@@ -17,7 +17,7 @@ export default async function AdminAccountsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0F0E] text-[#F4F3ED] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
       <AdminNavbar adminEmail={session.email} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">

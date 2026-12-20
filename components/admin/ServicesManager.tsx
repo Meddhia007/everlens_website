@@ -195,17 +195,17 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
   return (
     <div className="space-y-6">
       {/* Header Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#131918] p-4 rounded-sm border border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#111619] p-4 rounded-sm border border-white/[0.08]">
         <div>
           <h3 className="text-sm font-medium text-white">Active Wedding Packs (Offres 2026)</h3>
-          <p className="text-xs text-[#9EABA2] font-sans mt-0.5">
+          <p className="text-xs text-[#94A3AD] font-sans mt-0.5">
             Wedding packages currently presented to couples on the website. Features, options, badges, and ordering can be customized anytime.
           </p>
         </div>
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)] self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)] self-start sm:self-auto cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add Wedding Pack</span>
@@ -214,20 +214,20 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
 
       {/* Packs Grid or Designed Empty State */}
       {services.length === 0 ? (
-        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#131918] rounded-xs shadow-xl">
+        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#111619] rounded-xs shadow-xl">
           <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
             <Package className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+          <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
             No wedding packs configured
           </h3>
-          <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+          <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
             No packages are currently published to prospective couples. Create your first wedding pack to showcase services and pricing.
           </p>
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create First Pack</span>
@@ -246,7 +246,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                 service.active
                   ? isBestOffer
                     ? 'bg-[#151E1C] border-teal/40 hover:border-teal'
-                    : 'bg-[#131918] border-white/[0.08] hover:border-teal/35 hover:bg-[#161E1D]'
+                    : 'bg-[#111619] border-white/[0.08] hover:border-teal/35 hover:bg-[#161D21]'
                   : 'bg-[#0E1312] border-white/[0.04] opacity-60'
               }`}
             >
@@ -263,7 +263,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                           {service.title}
                         </h3>
                         {!service.active && (
-                          <span className="text-[9px] uppercase font-mono px-1.5 py-0.5 bg-white/10 text-[#9EABA2] rounded-full">
+                          <span className="text-[9px] uppercase font-mono px-1.5 py-0.5 bg-white/10 text-[#94A3AD] rounded-full">
                             Hidden
                           </span>
                         )}
@@ -280,7 +280,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     <button
                       type="button"
                       onClick={() => openEditModal(service)}
-                      className="p-1.5 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/10 transition-colors cursor-pointer"
+                      className="p-1.5 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors cursor-pointer"
                       title="Edit pack"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                       type="button"
                       onClick={() => setServiceToDelete({ id: service._id, title: service.title })}
                       disabled={deletingId === service._id}
-                      className="p-1.5 text-[#9EABA2]/60 hover:text-red-400 rounded-[8px] hover:bg-red-950/25 transition-colors cursor-pointer"
+                      className="p-1.5 text-[#94A3AD]/60 hover:text-red-400 rounded-[8px] hover:bg-red-950/25 transition-colors cursor-pointer"
                       title="Delete pack"
                     >
                       {deletingId === service._id ? (
@@ -309,14 +309,14 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                       {service.badge}
                     </span>
                   )}
-                  <span className="text-[11px] font-mono text-[#9EABA2]/80">
+                  <span className="text-[11px] font-mono text-[#94A3AD]/80">
                     {service.price || 'Tarifs sur demande'}
                   </span>
                 </div>
 
                 {/* Included Features Preview */}
                 <div className="mt-4 pt-3 border-t border-white/[0.08] space-y-1.5">
-                  <div className="text-[10px] uppercase font-mono text-[#9EABA2]/60 flex items-center justify-between">
+                  <div className="text-[10px] uppercase font-mono text-[#94A3AD]/60 flex items-center justify-between">
                     <span>Included ({(service.features || []).length})</span>
                     <span>Order #{service.order}</span>
                   </div>
@@ -341,7 +341,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     <span className="text-[10px] uppercase font-mono text-amber-300/80 font-medium block mb-1">
                       Options :
                     </span>
-                    <p className="text-[11px] text-[#9EABA2] font-sans line-clamp-2">
+                    <p className="text-[11px] text-[#94A3AD] font-sans line-clamp-2">
                       {service.options.join(' · ')}
                     </p>
                   </div>
@@ -350,8 +350,8 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
 
               {/* Footer status */}
               <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-sans">
-                <span className="text-[#9EABA2]/60 font-mono text-[10px]">Icon: {service.icon}</span>
-                <span className={`font-mono text-[11px] flex items-center gap-1.5 ${service.active ? 'text-teal' : 'text-[#9EABA2]/50'}`}>
+                <span className="text-[#94A3AD]/60 font-mono text-[10px]">Icon: {service.icon}</span>
+                <span className={`font-mono text-[11px] flex items-center gap-1.5 ${service.active ? 'text-teal' : 'text-[#94A3AD]/50'}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${service.active ? 'bg-teal' : 'bg-white/30'}`} />
                   {service.active ? 'Active on site' : 'Inactive'}
                 </span>
@@ -365,9 +365,9 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150 overflow-y-auto">
-          <div className="bg-[#131918] max-w-xl w-full rounded-[14px] border border-white/10 shadow-[0_10px_50px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col my-8 animate-modal-in">
+          <div className="bg-[#111619] max-w-xl w-full rounded-[14px] border border-white/10 shadow-[0_10px_50px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col my-8 animate-modal-in">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0F1413] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#090C0E] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-teal">Offres Mariage 2026</span>
                 <h2 className="font-serif text-lg text-white font-medium">
@@ -377,7 +377,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -394,7 +394,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
               {/* Title & Subtitle */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Pack Title *
                   </label>
                   <input
@@ -403,12 +403,12 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     placeholder="e.g. PACK STANDARD"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Subtitle / Coverage
                   </label>
                   <input
@@ -416,7 +416,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     placeholder="e.g. Réception 2H or Le choix coup de cœur"
                     value={formData.subtitle}
                     onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
                   />
                 </div>
               </div>
@@ -424,7 +424,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
               {/* Badge & Price */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Badge / Ribbon Tag
                   </label>
                   <input
@@ -432,12 +432,12 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     placeholder="e.g. MEILLEURE OFFRE or SIGNATURE"
                     value={formData.badge}
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Price Note
                   </label>
                   <input
@@ -445,7 +445,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     placeholder="e.g. Tarifs sur demande or 1 800 TND"
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors"
                   />
                 </div>
               </div>
@@ -453,7 +453,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
               {/* Features Included (one per line) */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                     Included Features * (one per line)
                   </label>
                   <span className="text-[10px] text-teal font-mono">1 item = 1 bullet point</span>
@@ -464,14 +464,14 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                   placeholder="Reportage vidéo 4K&#10;Aftermovie cinématique&#10;Photos numériques illimitées&#10;80 photos imprimées&#10;Shooting extérieur&#10;Drone"
                   value={formData.featuresText}
                   onChange={(e) => setFormData({ ...formData, featuresText: e.target.value })}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors font-mono leading-relaxed"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors font-mono leading-relaxed"
                 />
               </div>
 
               {/* Options / Add-ons (one per line) */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                     Add-on Options (one per line)
                   </label>
                   <span className="text-[10px] text-amber-300 font-mono">Optional</span>
@@ -481,41 +481,41 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                   placeholder="Reel cinématique&#10;Préparatifs"
                   value={formData.optionsText}
                   onChange={(e) => setFormData({ ...formData, optionsText: e.target.value })}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors font-mono leading-relaxed"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal transition-colors font-mono leading-relaxed"
                 />
               </div>
 
               {/* Icon & Order & Active */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Emblem Icon
                   </label>
                   <select
                     value={formData.icon}
                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white focus:outline-none focus:border-teal transition-colors"
                   >
-                    <option value="Camera" className="bg-[#131918]">Camera (Photo)</option>
-                    <option value="Video" className="bg-[#131918]">Video (Camera)</option>
-                    <option value="Film" className="bg-[#131918]">Film (Cinema)</option>
-                    <option value="Gem" className="bg-[#131918]">Gem (Diamond Standard)</option>
-                    <option value="Crown" className="bg-[#131918]">Crown (Signature Luxury)</option>
-                    <option value="Sparkles" className="bg-[#131918]">Sparkles (Super 8 / Glamour)</option>
-                    <option value="BookOpen" className="bg-[#131918]">BookOpen (Album &amp; Prints)</option>
-                    <option value="Layers" className="bg-[#131918]">Layers (Custom)</option>
+                    <option value="Camera" className="bg-[#111619]">Camera (Photo)</option>
+                    <option value="Video" className="bg-[#111619]">Video (Camera)</option>
+                    <option value="Film" className="bg-[#111619]">Film (Cinema)</option>
+                    <option value="Gem" className="bg-[#111619]">Gem (Diamond Standard)</option>
+                    <option value="Crown" className="bg-[#111619]">Crown (Signature Luxury)</option>
+                    <option value="Sparkles" className="bg-[#111619]">Sparkles (Super 8 / Glamour)</option>
+                    <option value="BookOpen" className="bg-[#111619]">BookOpen (Album &amp; Prints)</option>
+                    <option value="Layers" className="bg-[#111619]">Layers (Custom)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.order}
                     onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white focus:outline-none focus:border-teal transition-colors"
                   />
                 </div>
 
@@ -525,7 +525,7 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                     id="serviceActive"
                     checked={formData.active}
                     onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                    className="rounded-xs bg-[#182220] border-white/20 text-teal focus:ring-teal"
+                    className="rounded-xs bg-[#182024] border-white/20 text-teal focus:ring-teal"
                   />
                   <label htmlFor="serviceActive" className="text-xs font-sans text-white cursor-pointer">
                     Active on website
@@ -538,14 +538,14 @@ export const ServicesManager: React.FC<ServicesManagerProps> = ({ initialService
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? (
                     <>

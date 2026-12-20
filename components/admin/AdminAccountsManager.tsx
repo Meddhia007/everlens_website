@@ -150,10 +150,10 @@ export const AdminAccountsManager: React.FC = () => {
               Access & Security
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F3ED] font-normal tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F7F8] font-normal tracking-tight">
             Studio Administrators
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-1">
+          <p className="text-xs text-[#94A3AD] font-sans mt-1">
             Manage who has studio access to galleries, media archives, inquiries, and print orders.
           </p>
         </div>
@@ -164,7 +164,7 @@ export const AdminAccountsManager: React.FC = () => {
             setCreateError(null);
             setIsCreateOpen(true);
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans font-semibold text-xs shadow-sm hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans font-semibold text-xs shadow-sm hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer shrink-0"
         >
           <UserPlus className="w-4 h-4" />
           <span>New Admin Account</span>
@@ -198,11 +198,11 @@ export const AdminAccountsManager: React.FC = () => {
         <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#131B19]">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-teal" />
-            <span className="text-xs font-sans font-medium text-[#F4F3ED]">
+            <span className="text-xs font-sans font-medium text-[#F4F7F8]">
               Active Studio Admins ({admins.length})
             </span>
           </div>
-          <span className="text-[11px] font-mono text-[#9EABA2]">
+          <span className="text-[11px] font-mono text-[#94A3AD]">
             Total: {admins.length} account{admins.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -210,14 +210,14 @@ export const AdminAccountsManager: React.FC = () => {
         {isLoading ? (
           <div className="p-12 text-center space-y-3">
             <div className="w-8 h-8 rounded-full border-2 border-teal/20 border-t-teal animate-spin mx-auto" />
-            <p className="text-xs font-mono text-[#9EABA2] uppercase tracking-wider">
+            <p className="text-xs font-mono text-[#94A3AD] uppercase tracking-wider">
               Loading admin accounts...
             </p>
           </div>
         ) : admins.length === 0 ? (
           <div className="p-12 text-center space-y-2">
-            <ShieldCheck className="w-8 h-8 text-[#9EABA2]/40 mx-auto" />
-            <p className="text-xs text-[#9EABA2]">No admin accounts found.</p>
+            <ShieldCheck className="w-8 h-8 text-[#94A3AD]/40 mx-auto" />
+            <p className="text-xs text-[#94A3AD]">No admin accounts found.</p>
           </div>
         ) : (
           <div className="divide-y divide-white/[0.06]">
@@ -252,7 +252,7 @@ export const AdminAccountsManager: React.FC = () => {
 
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-sans font-semibold text-[#F4F3ED]">
+                        <span className="text-xs font-sans font-semibold text-[#F4F7F8]">
                           {admin.name}
                         </span>
                         {admin.isCurrentUser && (
@@ -261,7 +261,7 @@ export const AdminAccountsManager: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#9EABA2]">
+                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#94A3AD]">
                         <span>{admin.email}</span>
                       </div>
                     </div>
@@ -269,7 +269,7 @@ export const AdminAccountsManager: React.FC = () => {
 
                   {/* Right: Date & Actions */}
                   <div className="flex items-center gap-4 sm:gap-6 self-end sm:self-center">
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#9EABA2]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#94A3AD]">
                       <Calendar className="w-3.5 h-3.5 opacity-60" />
                       <span>{formattedDate}</span>
                     </div>
@@ -286,7 +286,7 @@ export const AdminAccountsManager: React.FC = () => {
                       </button>
                     ) : (
                       <span
-                        className="text-[11px] font-mono text-[#9EABA2]/40 italic cursor-not-allowed"
+                        className="text-[11px] font-mono text-[#94A3AD]/40 italic cursor-not-allowed"
                         title={
                           admin.isCurrentUser
                             ? 'Cannot delete your active account'
@@ -305,10 +305,10 @@ export const AdminAccountsManager: React.FC = () => {
       </div>
 
       {/* Safety Notice Card */}
-      <div className="p-4 bg-[#111716] border border-white/[0.06] rounded-[8px] flex items-start gap-3 text-xs text-[#9EABA2]">
+      <div className="p-4 bg-[#111716] border border-white/[0.06] rounded-[8px] flex items-start gap-3 text-xs text-[#94A3AD]">
         <Lock className="w-4 h-4 text-teal shrink-0 mt-0.5" />
         <div className="space-y-1">
-          <p className="text-[#F4F3ED] font-medium">Security Guardrails</p>
+          <p className="text-[#F4F7F8] font-medium">Security Guardrails</p>
           <p>
             At least one admin account must always remain active to prevent locking yourself out of
             the studio dashboard. You cannot delete the account you are currently logged in with.
@@ -327,10 +327,10 @@ export const AdminAccountsManager: React.FC = () => {
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-sans font-semibold text-[#F4F3ED]">
+                  <h3 className="text-sm font-sans font-semibold text-[#F4F7F8]">
                     Create Studio Admin
                   </h3>
-                  <p className="text-[11px] text-[#9EABA2]">
+                  <p className="text-[11px] text-[#94A3AD]">
                     Add a new administrator to manage the studio.
                   </p>
                 </div>
@@ -338,7 +338,7 @@ export const AdminAccountsManager: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -358,7 +358,7 @@ export const AdminAccountsManager: React.FC = () => {
               <input type="password" className="hidden" tabIndex={-1} autoComplete="off" />
 
               <div className="space-y-1.5 text-left">
-                <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                   Administrator Name
                 </label>
                 <input
@@ -368,12 +368,12 @@ export const AdminAccountsManager: React.FC = () => {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="e.g. Meddhia Ben Abdelmalek"
-                  className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-[6px] transition-all"
+                  className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-[6px] transition-all"
                 />
               </div>
 
               <div className="space-y-1.5 text-left">
-                <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                   Email Address
                 </label>
                 <input
@@ -388,12 +388,12 @@ export const AdminAccountsManager: React.FC = () => {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="admin@yourdomain.com"
-                  className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-[6px] transition-all"
+                  className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-[6px] transition-all"
                 />
               </div>
 
               <div className="space-y-1.5 text-left">
-                <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                   Password (min. 6 characters)
                 </label>
                 <div className="relative">
@@ -407,12 +407,12 @@ export const AdminAccountsManager: React.FC = () => {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter secure password"
-                    className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 pl-3 pr-10 text-xs rounded-[6px] transition-all"
+                    className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 pl-3 pr-10 text-xs rounded-[6px] transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#9EABA2] hover:text-white p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94A3AD] hover:text-white p-1"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -425,14 +425,14 @@ export const AdminAccountsManager: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(false)}
-                  className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white rounded-[6px] hover:bg-white/10 transition-colors"
+                  className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white rounded-[6px] hover:bg-white/10 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 rounded-[6px] bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-[6px] bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans font-semibold text-xs transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Creating...' : 'Create Admin'}
                 </button>
@@ -451,10 +451,10 @@ export const AdminAccountsManager: React.FC = () => {
             </div>
 
             <div className="text-center space-y-1.5">
-              <h3 className="text-sm font-sans font-semibold text-[#F4F3ED]">
+              <h3 className="text-sm font-sans font-semibold text-[#F4F7F8]">
                 Delete Admin Account?
               </h3>
-              <p className="text-xs text-[#9EABA2]">
+              <p className="text-xs text-[#94A3AD]">
                 Are you sure you want to permanently remove access for{' '}
                 <strong className="text-white">{deletingAdmin.email}</strong>? This cannot be undone.
               </p>
@@ -465,7 +465,7 @@ export const AdminAccountsManager: React.FC = () => {
                 type="button"
                 onClick={() => setDeletingAdmin(null)}
                 disabled={isDeleting}
-                className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white rounded-[6px] hover:bg-white/10 transition-colors"
+                className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white rounded-[6px] hover:bg-white/10 transition-colors"
               >
                 Cancel
               </button>

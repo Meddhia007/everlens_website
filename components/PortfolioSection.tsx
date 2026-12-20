@@ -159,12 +159,19 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
     : filteredPosts.slice(0, COLLAPSED_LIMIT);
 
   return (
-    <section id="work" className="section-pad relative">
+    <section id="work" className="section-pad relative bg-[#090C0E]">
       {/* Anchor alias for #portfolio */}
       <span id="portfolio" className="absolute -top-24 block pointer-events-none" />
+      <div className="max-w-7xl mx-auto">
       {/* Section Head with Filter Tabs */}
       <div className="p-head reveal-on-scroll">
-        <h2>{t.work.title}</h2>
+        <div className="space-y-2.5 text-left">
+          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.24em] text-[#01A8B5]">
+            <span className="w-5 h-[1.5px] bg-[#01A8B5]" />
+            <span>{language === 'fr' ? 'Sélection Cinéma & Photo' : 'Selected Works'}</span>
+          </div>
+          <h2>{t.work.title}</h2>
+        </div>
         <div className="p-tabs" aria-label="Portfolio Category Filters">
           {categories.map((cat) => (
             <button
@@ -181,30 +188,30 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
 
       {/* Grid Content or Empty State */}
       {isLoading ? (
-        <div className="grid grid-cols-3 lg:grid-cols-4 gap-[2px] sm:gap-[3px]">
+        <div className="grid grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2.5">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="aspect-[4/5] bg-[#131918]/80 animate-pulse rounded-[2px]"
+              className="aspect-[4/5] bg-[#111619] animate-pulse rounded-lg"
             />
           ))}
         </div>
       ) : filteredPosts.length === 0 ? (
-        <div className="py-20 px-6 text-center border border-white/10 rounded-[14px] bg-[#131918]/60 max-w-2xl mx-auto my-8 backdrop-blur-xs reveal-on-scroll">
+        <div className="py-20 px-6 text-center border border-white/10 rounded-2xl bg-[#111619]/80 max-w-2xl mx-auto my-8 backdrop-blur-md reveal-on-scroll">
           <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 flex items-center justify-center mx-auto mb-4 text-[#01A8B5]">
             <Sparkles className="w-5 h-5" />
           </div>
-          <h3 className="font-serif text-xl sm:text-2xl text-cream font-medium tracking-tight">
+          <h3 className="font-serif text-xl sm:text-2xl text-white font-medium tracking-tight">
             {t.work.empty_title}
           </h3>
-          <p className="text-xs sm:text-sm text-cream/60 mt-2 font-sans max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/60 mt-2 font-sans max-w-md mx-auto leading-relaxed">
             {t.work.empty_desc}
           </p>
         </div>
       ) : (
         <div className="relative">
-          {/* Instagram Profile Grid: 3 cols mobile & tablet, 4 cols desktop, 2-3px gaps, 4:5 portrait aspect */}
-          <div className="grid grid-cols-3 lg:grid-cols-4 gap-[2px] sm:gap-[3px] reveal-stagger">
+          {/* Cinema Portfolio Grid: 3 cols mobile & tablet, 4 cols desktop, 4:5 portrait aspect */}
+          <div className="grid grid-cols-3 lg:grid-cols-4 gap-1.5 sm:gap-2.5 reveal-stagger">
             {displayedPosts.map((post, index) => {
               // Desktop has 4 columns:
               // - Rows 1 & 2 (index 0-7) = 8 sharp posts
@@ -254,7 +261,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
                     }
                   }}
                   className={clsx(
-                    'relative aspect-[4/5] overflow-hidden bg-[#131918] group select-none transition-shadow duration-500 hover:shadow-[0_12px_32px_rgba(0,0,0,0.6)] cursor-pointer',
+                    'relative aspect-[4/5] overflow-hidden bg-[#111619] rounded-md sm:rounded-lg border border-white/[0.04] hover:border-[#01A8B5]/45 group select-none transition-all duration-500 hover:shadow-[0_14px_38px_rgba(0,0,0,0.65)] cursor-pointer',
                     isMobileHidden && 'hidden lg:block'
                   )}
                   role="button"
@@ -318,26 +325,26 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
                   {!isBlurredDesktop && (
                     <div
                       className={clsx(
-                        'absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-300 pointer-events-none',
+                        'absolute inset-0 bg-gradient-to-t from-[#090C0E]/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none',
                         isMobileOnlyBlurred && 'hidden lg:block'
                       )}
                     />
                   )}
 
-                  {/* Top-Right Instagram Corner Indicator */}
+                  {/* Top-Right Cinema Corner Indicator */}
                   {!isBlurredDesktop && (
                     <div
                       className={clsx(
-                        'absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 pointer-events-none',
+                        'absolute top-2 right-2 sm:top-3 sm:right-3 z-10 pointer-events-none',
                         isMobileOnlyBlurred && 'hidden lg:block'
                       )}
                     >
                       {isVideo ? (
-                        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/60 backdrop-blur-xs flex items-center justify-center text-white shadow-md">
-                          <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-white ml-0.5 text-white" />
+                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#090C0E]/75 border border-[#01A8B5]/50 backdrop-blur-md flex items-center justify-center text-[#01A8B5] shadow-lg">
+                          <Play className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#01A8B5] ml-0.5" />
                         </div>
                       ) : isCarousel ? (
-                        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/60 backdrop-blur-xs flex items-center justify-center text-white shadow-md">
+                        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#090C0E]/75 border border-white/20 backdrop-blur-md flex items-center justify-center text-white shadow-lg">
                           <Copy className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
                         </div>
                       ) : null}
@@ -352,7 +359,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
           {!isExpanded && hasMore && (
             <div
               onClick={handleExpandTab}
-              className="absolute inset-x-0 bottom-0 h-[38%] sm:h-[35%] flex flex-col items-center justify-center bg-gradient-to-t from-[#0F1413] via-[#0F1413]/85 to-transparent cursor-pointer group z-20"
+              className="absolute inset-x-0 bottom-0 h-[38%] sm:h-[35%] flex flex-col items-center justify-center bg-gradient-to-t from-[#090C0E] via-[#090C0E]/88 to-transparent cursor-pointer group z-20"
             >
               <button
                 type="button"
@@ -360,14 +367,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
                   e.stopPropagation();
                   handleExpandTab();
                 }}
-                className="btn-shine inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#131918]/95 hover:bg-[#1A2321] text-cream border border-teal/40 hover:border-teal backdrop-blur-md shadow-2xl text-xs sm:text-sm font-sans font-medium tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                className="btn-shine inline-flex items-center gap-2.5 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-[#111619]/95 hover:bg-[#01A8B5] text-white hover:text-[#06090B] border border-[#01A8B5]/60 backdrop-blur-md shadow-[0_12px_36px_rgba(1,168,181,0.3)] text-xs sm:text-sm font-sans font-semibold tracking-wide transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <span>
                   {language === 'fr'
                     ? `Voir plus (+${filteredPosts.length - INITIAL_SHARP_COUNT})`
                     : `See more (+${filteredPosts.length - INITIAL_SHARP_COUNT})`}
                 </span>
-                <ChevronDown className="w-4 h-4 text-teal transition-transform duration-300 group-hover:translate-y-0.5" />
+                <ChevronDown className="w-4 h-4 text-[#01A8B5] group-hover:text-current transition-transform duration-300 group-hover:translate-y-0.5" />
               </button>
             </div>
           )}
@@ -378,6 +385,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onOpenLightb
       <a href="#contact" className="more-link">
         {t.work.inquire_link} <span className="arrow">→</span>
       </a>
+      </div>
 
       {/* Instagram-Style Media-Only Lightbox Modal */}
       <PortfolioCarouselModal

@@ -43,7 +43,7 @@ export default async function AdminPortfolioPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0A0E0D] text-[#EAE8DA] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0A0E0D] text-[#F4F7F8] flex flex-col font-sans">
       <AdminNavbar adminEmail={session.email} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">

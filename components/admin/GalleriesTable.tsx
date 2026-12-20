@@ -100,11 +100,11 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           onClick={() => setStatusFilter('all')}
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'all'
-              ? 'bg-[#182220] border-teal/40 shadow-[0_0_15px_rgba(1, 168, 181,0.15)]'
-              : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
+              ? 'bg-[#182024] border-teal/40 shadow-[0_0_15px_rgba(1, 168, 181,0.15)]'
+              : 'bg-[#111619] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
-          <span className="text-[11px] font-sans text-[#9EABA2] uppercase tracking-wider block">
+          <span className="text-[11px] font-sans text-[#94A3AD] uppercase tracking-wider block">
             Total Galleries
           </span>
           <span className="text-xl font-mono font-medium text-white block mt-0.5">
@@ -118,7 +118,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'active'
               ? 'bg-teal/15 border-teal/40 shadow-[0_0_15px_rgba(1, 168, 181,0.2)]'
-              : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
+              : 'bg-[#111619] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
           <span className="text-[11px] font-sans text-teal uppercase tracking-wider flex items-center gap-1.5">
@@ -136,7 +136,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'draft'
               ? 'bg-amber-500/15 border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)]'
-              : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
+              : 'bg-[#111619] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
           <span className="text-[11px] font-sans text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
@@ -154,14 +154,14 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           className={`p-3.5 text-left border rounded-xs transition-all cursor-pointer ${
             statusFilter === 'archived'
               ? 'bg-white/10 border-white/30'
-              : 'bg-[#131918] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
+              : 'bg-[#111619] border-white/[0.08] hover:bg-[#171E1D] hover:border-white/20'
           }`}
         >
-          <span className="text-[11px] font-sans text-[#9EABA2] uppercase tracking-wider flex items-center gap-1.5">
+          <span className="text-[11px] font-sans text-[#94A3AD] uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
             Archived
           </span>
-          <span className="text-xl font-mono font-medium text-[#9EABA2] block mt-0.5">
+          <span className="text-xl font-mono font-medium text-[#94A3AD] block mt-0.5">
             {counts.archived}
           </span>
         </button>
@@ -170,13 +170,13 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
       {/* Controls Bar: Search & Action */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#9EABA2] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#94A3AD] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by couple, email, or token..."
-            className="w-full bg-[#141A19] text-white placeholder:text-[#9EABA2]/50 border border-white/[0.08] rounded-xs pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-teal/60 transition-colors"
+            className="w-full bg-[#141A19] text-white placeholder:text-[#94A3AD]/50 border border-white/[0.08] rounded-xs pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-teal/60 transition-colors"
           />
         </div>
 
@@ -184,7 +184,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           {statusFilter !== 'all' && (
             <button
               onClick={() => setStatusFilter('all')}
-              className="text-xs text-[#9EABA2] hover:text-teal underline px-2 py-1 transition-colors"
+              className="text-xs text-[#94A3AD] hover:text-teal underline px-2 py-1 transition-colors"
             >
               Clear filter
             </button>
@@ -193,7 +193,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           <Link href="/admin/galleries/new">
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-medium text-xs transition-all shadow-[0_0_15px_rgba(1, 168, 181,0.25)]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-medium text-xs transition-all shadow-[0_0_15px_rgba(1, 168, 181,0.25)]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Gallery</span>
@@ -203,11 +203,11 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
       </div>
 
       {/* Dense Luxury Table */}
-      <div className="bg-[#131918] border border-white/[0.08] rounded-xs overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
+      <div className="bg-[#111619] border border-white/[0.08] rounded-xs overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.3)]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.08] bg-[#0F1413] text-[#9EABA2] font-medium">
+              <tr className="border-b border-white/[0.08] bg-[#090C0E] text-[#94A3AD] font-medium">
                 <th className="py-3 px-4">
                   <button
                     type="button"
@@ -215,7 +215,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     className="flex items-center gap-1 hover:text-white transition-colors"
                   >
                     <span>Couple Names</span>
-                    <ArrowUpDown className="w-3 h-3 text-[#9EABA2]/60" />
+                    <ArrowUpDown className="w-3 h-3 text-[#94A3AD]/60" />
                   </button>
                 </th>
                 <th className="py-3 px-4">
@@ -225,7 +225,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     className="flex items-center gap-1 hover:text-white transition-colors"
                   >
                     <span>Wedding Date</span>
-                    <ArrowUpDown className="w-3 h-3 text-[#9EABA2]/60" />
+                    <ArrowUpDown className="w-3 h-3 text-[#94A3AD]/60" />
                   </button>
                 </th>
                 <th className="py-3 px-4">Client Email</th>
@@ -242,10 +242,10 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
                       <Layers className="w-6 h-6" />
                     </div>
-                    <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+                    <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
                       No client galleries found
                     </h3>
-                    <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+                    <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
                       {search || statusFilter !== 'all'
                         ? 'No client archives match your current search keywords or status filter.'
                         : 'No private wedding sanctuaries have been created yet. Create a client archive to begin uploading photographs.'}
@@ -258,14 +258,14 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                             setSearch('');
                             setStatusFilter('all');
                           }}
-                          className="px-3 py-1.5 rounded-xs bg-[#182220] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-xs bg-[#182024] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
                         >
                           Reset filters
                         </button>
                       ) : (
                         <Link
                           href="/admin/galleries/new"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Create First Gallery</span>
@@ -291,12 +291,12 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     </td>
 
                     {/* Wedding Date */}
-                    <td className="py-3.5 px-4 text-[#9EABA2] font-sans whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-[#94A3AD] font-sans whitespace-nowrap">
                       {formatDate(gallery.weddingDate)}
                     </td>
 
                     {/* Client Email */}
-                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#9EABA2] max-w-[200px] truncate">
+                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#94A3AD] max-w-[200px] truncate">
                       {gallery.clientEmail}
                     </td>
 
@@ -306,16 +306,16 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     </td>
 
                     {/* Expiration Date */}
-                    <td className="py-3.5 px-4 text-[#9EABA2] font-sans whitespace-nowrap text-[11px]">
+                    <td className="py-3.5 px-4 text-[#94A3AD] font-sans whitespace-nowrap text-[11px]">
                       {gallery.expirationDate ? (
                         <span>{formatDate(gallery.expirationDate)}</span>
                       ) : (
-                        <span className="text-[#9EABA2]/40">No expiration</span>
+                        <span className="text-[#94A3AD]/40">No expiration</span>
                       )}
                     </td>
 
                     {/* Media / Prints Count */}
-                    <td className="py-3.5 px-4 text-center font-mono text-[11px] text-[#9EABA2] whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-center font-mono text-[11px] text-[#94A3AD] whitespace-nowrap">
                       <span>{gallery.mediaCount || 0} media</span>
                       <span className="mx-1.5 text-white/20">•</span>
                       {gallery.printCount && gallery.printCount > 0 ? (
@@ -327,7 +327,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                           {gallery.printCount}/50 prints
                         </Link>
                       ) : (
-                        <span className="text-[#9EABA2]/40">0/50 prints</span>
+                        <span className="text-[#94A3AD]/40">0/50 prints</span>
                       )}
                     </td>
 
@@ -336,7 +336,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                       <div className="flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/galleries/${gallery._id}`}
-                          className="p-1.5 text-[#9EABA2] hover:text-white hover:bg-white/[0.08] rounded-xs transition-colors"
+                          className="p-1.5 text-[#94A3AD] hover:text-white hover:bg-white/[0.08] rounded-xs transition-colors"
                           title="Edit gallery"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                             href={`/guest/${gallery.guestLinkToken}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 text-[#9EABA2] hover:text-teal hover:bg-teal/10 rounded-xs transition-colors"
+                            className="p-1.5 text-[#94A3AD] hover:text-teal hover:bg-teal/10 rounded-xs transition-colors"
                             title="Open guest link"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -363,7 +363,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
         </div>
 
         {/* Footer info */}
-        <div className="py-2.5 px-4 bg-[#0F1413] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-sans text-[#9EABA2]">
+        <div className="py-2.5 px-4 bg-[#090C0E] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-sans text-[#94A3AD]">
           <span>Showing {filteredGalleries.length} of {initialGalleries.length} total galleries</span>
           <span className="font-mono text-[10px] text-teal/80">Cloudflare R2 Storage Connected</span>
         </div>

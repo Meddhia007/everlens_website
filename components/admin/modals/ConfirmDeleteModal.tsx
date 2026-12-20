@@ -52,7 +52,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
       aria-labelledby="confirm-delete-title"
     >
       <div
-        className="bg-[#131918] border border-white/10 rounded-[14px] p-6 max-w-md w-full shadow-2xl space-y-5 text-left text-[#F4F3ED] animate-modal-in"
+        className="bg-[#111619] border border-white/10 rounded-[14px] p-6 max-w-md w-full shadow-2xl space-y-5 text-left text-[#F4F7F8] animate-modal-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-3.5">
@@ -64,7 +64,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             <h3 id="confirm-delete-title" className="font-serif text-lg text-white font-medium">
               {title}
             </h3>
-            <p className="text-xs text-[#9EABA2] font-sans leading-relaxed">
+            <p className="text-xs text-[#94A3AD] font-sans leading-relaxed">
               {description}
             </p>
           </div>
@@ -73,7 +73,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             type="button"
             onClick={onCancel}
             disabled={isDeleting}
-            className="text-[#9EABA2] hover:text-white p-1 rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
+            className="text-[#94A3AD] hover:text-white p-1 rounded-[8px] hover:bg-white/5 transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -85,7 +85,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
             type="button"
             onClick={onCancel}
             disabled={isDeleting}
-            className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white hover:bg-white/[0.04] border border-white/10 rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
+            className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white hover:bg-white/[0.04] border border-white/10 rounded-[8px] transition-all active:scale-[0.97] cursor-pointer"
           >
             {cancelLabel}
           </button>

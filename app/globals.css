@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0F1413;
-  --ink-2: #171D1C;
-  --ink-3: #1D2422;
+  --ink: #090C0E;
+  --ink-2: #111619;
+  --ink-3: #182024;
   --teal: #01A8B5;
   --teal-glow: rgba(1, 168, 181, 0.45);
-  --gray: #7A7D7E;
-  --cream: #EAE8DA;
+  --gray: #8A99A1;
+  --cream: #F4F7F8;
 
   --color-teal: #01A8B5;
-  --color-cream: #EAE8DA;
-  --color-ink: #0F1413;
+  --color-cream: #F4F7F8;
+  --color-ink: #090C0E;
 }
 
 @layer base {
@@ -35,7 +35,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -45,18 +45,18 @@
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.05;
+  opacity: 0.035;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Custom Scrollbar in Brand Cyan-Teal */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0F1413;
+  background: #090C0E;
 }
 ::-webkit-scrollbar-thumb {
   background: #01A8B5;
@@ -316,9 +316,10 @@
   transform: scale(0.97);
 }
 .btn-fill {
-  background: linear-gradient(to bottom, #01B9C7, #018E99);
-  color: var(--ink);
-  font-weight: 600;
+  background: linear-gradient(135deg, #01B9C7 0%, #01A8B5 55%, #018E99 100%);
+  color: #06090B;
+  font-weight: 700;
+  box-shadow: 0 10px 30px -8px rgba(1, 168, 181, 0.45);
 }
 .btn-fill span {
   position: relative;
@@ -328,7 +329,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--cream);
+  background: #FFFFFF;
   transform: translateX(-101%);
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
   z-index: 1;
@@ -337,13 +338,16 @@
   transform: translateX(0);
 }
 .btn-outline {
-  border: 1px solid rgba(234, 232, 218, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
   color: var(--cream);
-  transition: border-color 0.3s, color 0.3s;
+  transition: border-color 0.3s, color 0.3s, background-color 0.3s;
 }
 .btn-outline:hover {
   border-color: var(--teal);
-  color: var(--teal);
+  background: rgba(1, 168, 181, 0.1);
+  color: #FFFFFF;
 }
 
 /* Script and Logo classes */
@@ -352,10 +356,11 @@
   font-weight: 400;
 }
 .logo-word {
-  font-family: 'Bodoni Moda', serif;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
   font-size: 22px;
   color: var(--cream);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
 }
 .logo-script {
   font-family: 'Yellowtail', cursive;
@@ -365,16 +370,17 @@
   margin-top: -4px;
 }
 
-/* Shared Section Layouts from Mockup */
+/* Shared Section Layouts */
 .section-pad {
-  padding: 120px 56px;
+  padding: 112px 56px;
 }
 .eyebrow-sm {
-  font-size: 12px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.24em;
   color: var(--teal);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-family: 'Manrope', sans-serif;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -383,22 +389,25 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
   flex-wrap: wrap;
   gap: 20px;
 }
 .p-head h2 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(30px, 4.2vw, 48px);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
 }
 .p-tabs {
   display: flex;
-  gap: 24px;
-  font-size: 13px;
-  letter-spacing: 0.05em;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   font-family: 'Manrope', sans-serif;
+  font-weight: 600;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -410,20 +419,24 @@
   display: none;
 }
 .p-tab {
-  color: rgba(234, 232, 218, 0.4);
-  padding-bottom: 6px;
+  color: rgba(244, 247, 248, 0.55);
+  padding: 8px 16px;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: color 0.3s ease;
-  background: none;
-  border: none;
-  border-bottom: 1px solid transparent;
+  transition: all 0.25s ease;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .p-tab:hover {
-  color: var(--cream);
+  color: #FFFFFF;
+  border-color: rgba(1, 168, 181, 0.4);
+  background: rgba(1, 168, 181, 0.08);
 }
 .p-tab.active {
-  color: var(--cream);
-  border-bottom: 1px solid var(--teal);
+  color: #06090B;
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 6px 20px -4px rgba(1, 168, 181, 0.5);
 }
 .bento {
   display: grid;
@@ -435,12 +448,12 @@
   overflow: hidden;
   border-radius: 14px;
   cursor: pointer;
-  background: linear-gradient(150deg, #2b332f, #171d1c);
+  background: linear-gradient(150deg, #182024, #0D1215);
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.55);
 }
 .card.c1 { grid-column: span 4; aspect-ratio: 16/10; }
 .card.c2 { grid-column: span 2; aspect-ratio: 3/4; }
@@ -457,17 +470,17 @@
 .card:hover .tint {
   transform: scale(1.08);
 }
-.c1 .tint { background: radial-gradient(circle at 30% 30%, #3a4440, #171d1c); }
-.c2 .tint { background: radial-gradient(circle at 60% 40%, #3d3934, #171d1c); }
-.c3 .tint { background: radial-gradient(circle at 40% 60%, #2f3a37, #171d1c); }
-.c4 .tint { background: radial-gradient(circle at 50% 50%, #423b32, #171d1c); }
-.c5 .tint { background: radial-gradient(circle at 40% 40%, #33403c, #171d1c); }
-.c6 .tint { background: radial-gradient(circle at 50% 50%, #3a4440, #171d1c); }
-.c7 .tint { background: radial-gradient(circle at 40% 60%, #423b32, #171d1c); }
+.c1 .tint { background: radial-gradient(circle at 30% 30%, #1E282E, #0E1316); }
+.c2 .tint { background: radial-gradient(circle at 60% 40%, #1C252B, #0E1316); }
+.c3 .tint { background: radial-gradient(circle at 40% 60%, #17242A, #0E1316); }
+.c4 .tint { background: radial-gradient(circle at 50% 50%, #1F2930, #0E1316); }
+.c5 .tint { background: radial-gradient(circle at 40% 40%, #15252B, #0E1316); }
+.c6 .tint { background: radial-gradient(circle at 50% 50%, #1D272D, #0E1316); }
+.c7 .tint { background: radial-gradient(circle at 40% 60%, #1A2429, #0E1316); }
 .card .veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 20, 19, 0) 40%, rgba(15, 20, 19, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(9, 12, 14, 0) 40%, rgba(9, 12, 14, 0.94) 100%);
   opacity: 0.75;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -503,7 +516,7 @@
 .card .info h3 {
   font-size: 22px;
   color: var(--cream);
-  font-family: 'Bodoni Moda', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 500;
 }
 .play {
@@ -514,15 +527,15 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 1px solid rgba(234, 232, 218, 0.5);
+  border: 1px solid rgba(1, 168, 181, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: all 0.4s ease;
   pointer-events: none;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(2px);
+  background: rgba(9, 12, 14, 0.55);
+  backdrop-filter: blur(6px);
 }
 .card:hover .play {
   opacity: 1;
@@ -532,7 +545,7 @@
   content: "";
   border-style: solid;
   border-width: 7px 0 7px 11px;
-  border-color: transparent transparent transparent var(--cream);
+  border-color: transparent transparent transparent var(--teal);
   margin-left: 3px;
 }
 .pulse {
@@ -555,21 +568,21 @@
 .s-head h2 {
   font-size: 44px;
   margin-bottom: 14px;
-  font-family: 'Bodoni Moda', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 .s-head p {
-  color: rgba(234, 232, 218, 0.55);
+  color: rgba(244, 247, 248, 0.6);
   font-size: 15px;
   font-family: 'Manrope', sans-serif;
 }
 
-/* Services Grid from Mockup */
+/* Services Grid */
 .services-grid {
   display: flex;
   gap: 2px;
-  background: rgba(234, 232, 218, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 .service {
   flex: 1;
@@ -582,7 +595,7 @@
   transform: translateY(-6px);
 }
 .service .num {
-  font-family: 'Bodoni Moda', serif;
+  font-family: 'Playfair Display', serif;
   font-style: italic;
   color: var(--teal);
   font-size: 14px;
@@ -591,19 +604,19 @@
 .service h3 {
   font-size: 24px;
   margin-bottom: 12px;
-  font-family: 'Bodoni Moda', serif;
+  font-family: 'Playfair Display', serif;
   font-weight: 500;
 }
 .service p {
   font-size: 14px;
-  color: rgba(234, 232, 218, 0.55);
+  color: rgba(244, 247, 248, 0.6);
   margin-bottom: 22px;
   line-height: 1.6;
 }
 .service ul {
   list-style: none;
   font-size: 13px;
-  color: rgba(234, 232, 218, 0.6);
+  color: rgba(244, 247, 248, 0.65);
   line-height: 2;
   padding: 0;
 }
@@ -612,11 +625,13 @@
   color: var(--teal);
 }
 
-/* Breather section from Mockup */
+/* Dark Cinema Breather / About Manifesto */
 .breather {
-  background: var(--cream);
-  color: var(--ink);
-  padding: 130px 56px;
+  background: linear-gradient(180deg, #0D1317 0%, #090C0E 100%);
+  color: var(--cream);
+  padding: 120px 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .breather-inner {
   display: flex;
@@ -625,19 +640,19 @@
   flex-wrap: wrap;
 }
 .breather h2 {
-  font-size: clamp(30px, 3.4vw, 42px);
+  font-size: clamp(30px, 3.4vw, 44px);
   max-width: 560px;
-  color: var(--ink);
+  color: #FFFFFF;
   font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
 }
 .breather p {
-  max-width: 400px;
+  max-width: 460px;
   font-size: 15px;
-  color: rgba(15, 20, 19, 0.7);
-  line-height: 1.75;
+  color: rgba(244, 247, 248, 0.72);
+  line-height: 1.8;
 }
 .quote {
   font-family: 'Playfair Display', Georgia, serif;
@@ -646,13 +661,13 @@
   line-height: 1.55;
   margin: 26px 0;
   border-left: 2px solid var(--teal);
-  padding-left: 18px;
-  color: rgba(15, 20, 19, 0.85);
+  padding-left: 20px;
+  color: rgba(244, 247, 248, 0.9);
 }
 .stats {
   display: flex;
-  gap: 56px;
-  margin-top: 14px;
+  gap: 32px;
+  margin-top: 24px;
 }
 .stat b {
   font-family: 'Playfair Display', Georgia, serif;
@@ -664,10 +679,10 @@
 }
 .stat span {
   font-size: 12px;
-  color: rgba(15, 20, 19, 0.55);
+  color: rgba(244, 247, 248, 0.55);
 }
 
-/* Contact form from Mockup */
+/* Contact form */
 .contact-wrap {
   display: flex;
   gap: 80px;
@@ -677,7 +692,7 @@
   flex: 0 0 340px;
 }
 .contact-copy p {
-  color: rgba(234, 232, 218, 0.55);
+  color: rgba(244, 247, 248, 0.6);
   font-size: 15px;
   line-height: 1.7;
   margin-top: 16px;
@@ -685,7 +700,7 @@
 .contact-info {
   margin-top: 44px;
   font-size: 14px;
-  color: rgba(234, 232, 218, 0.7);
+  color: rgba(244, 247, 248, 0.75);
   line-height: 2.2;
 }
 .contact-info b {
@@ -709,7 +724,7 @@
   display: block;
   font-size: 12px;
   letter-spacing: 0.05em;
-  color: rgba(234, 232, 218, 0.5);
+  color: rgba(244, 247, 248, 0.55);
   margin-bottom: 10px;
   font-family: 'Manrope', sans-serif;
 }
@@ -719,7 +734,7 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(234, 232, 218, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--cream);
   font-family: 'Manrope', sans-serif;
   font-size: 15px;
@@ -734,7 +749,7 @@
 }
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgba(234, 232, 218, 0.3);
+  color: rgba(244, 247, 248, 0.3);
 }
 .submit-btn {
   margin-top: 10px;
@@ -760,19 +775,20 @@
   transform: translateX(6px);
 }
 
-/* FOOTER from Mockup */
+/* FOOTER */
 footer {
-  background: var(--ink-2);
-  padding: 60px 56px;
+  background: #070A0C;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 56px 56px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 24px;
 }
 footer .foot-contact {
   font-size: 13px;
-  color: rgba(234, 232, 218, 0.5);
+  color: rgba(244, 247, 248, 0.55);
   font-family: 'Manrope', sans-serif;
 }
 

@@ -10,21 +10,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // DNA Weddings Cinematic Palette
+        // DNA Weddings Dark Cinema Luxury Palette
         ink: {
-          DEFAULT: '#0F1413',
-          2: '#171D1C',
-          3: '#1D2422',
-          charcoal: '#1F2A32',
+          DEFAULT: '#090C0E',
+          2: '#111619',
+          3: '#182024',
+          charcoal: '#1E272C',
         },
 
         cream: {
-          DEFAULT: '#EAE8DA',
-          50: '#FAF9F4',
-          100: '#EAE8DA',
-          200: '#DFDCCB',
-          300: '#D2CEB9',
-          deep: '#DFDCCB',
+          DEFAULT: '#F4F7F8',
+          50: '#FFFFFF',
+          100: '#F4F7F8',
+          200: '#DCE3E6',
+          300: '#BCC7CC',
+          deep: '#141B1F',
         },
         teal: {
           DEFAULT: '#01A8B5',

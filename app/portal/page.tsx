@@ -44,43 +44,47 @@ export default async function ClientPortalPage() {
 
     if (isExpired) {
       return (
-        <div className="min-h-screen bg-cream text-ink flex flex-col font-sans">
-          <main className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-            <div className="max-w-md w-full bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-xs space-y-6 text-left">
+        <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full bg-[#01A8B5]/10 blur-[140px] pointer-events-none"
+          />
+          <main className="flex-1 flex flex-col items-center justify-center p-6 text-center relative z-10">
+            <div className="max-w-md w-full bg-[#111619]/90 border border-white/10 p-8 sm:p-10 rounded-2xl space-y-6 text-left shadow-2xl backdrop-blur-xl">
               <div className="flex flex-col items-center text-center space-y-4">
-                <Logo size="md" theme="default" />
+                <Logo size="md" theme="on-dark" />
                 <div className="space-y-2 pt-2">
-                  <h1 className="font-serif text-2xl sm:text-3xl text-ink font-normal tracking-tight">
+                  <h1 className="font-serif text-2xl sm:text-3xl text-white font-normal tracking-tight">
                     This gallery has expired — contact us
                   </h1>
-                  <p className="text-xs font-sans text-ink/70 leading-relaxed max-w-sm mx-auto">
+                  <p className="text-xs font-sans text-white/65 leading-relaxed max-w-sm mx-auto">
                     The online delivery window for this wedding collection has concluded and the gallery is currently archived. All photographs and films remain safely preserved in our permanent studio vaults.
                   </p>
                 </div>
               </div>
 
-              <div className="p-4 bg-cream border border-ink/10 rounded-xs text-xs font-sans text-ink/80 space-y-2">
-                <p className="font-medium text-ink">Need to access your collection?</p>
-                <p className="text-ink/65 leading-relaxed">
+              <div className="p-4 bg-[#090C0E] border border-white/10 rounded-xl text-xs font-sans text-white/80 space-y-2">
+                <p className="font-medium text-white">Need to access your collection?</p>
+                <p className="text-white/60 leading-relaxed">
                   To request gallery reactivation, retrieve full-resolution archives, or order heirloom print editions, please reach out directly:
                 </p>
-                <div className="pt-1 font-mono text-[11px] text-teal space-y-1">
-                  <div>studio@everlensweddings.com</div>
-                  <div>+216 29 000 000</div>
+                <div className="pt-1 font-mono text-[11px] text-[#01A8B5] space-y-1">
+                  <div>everlensweddings@gmail.com</div>
+                  <div>+216 26 555 785</div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-ink/10 text-xs font-sans">
+              <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-sans">
                 <Link
                   href="/#contact"
-                  className="text-teal hover:underline font-medium cursor-pointer"
+                  className="text-[#01A8B5] hover:underline font-medium cursor-pointer"
                 >
                   Contact Studio
                 </Link>
                 <form action="/api/auth/client/logout" method="POST">
                   <button
                     type="submit"
-                    className="text-ink/50 hover:text-ink transition-colors cursor-pointer"
+                    className="text-white/50 hover:text-white transition-colors cursor-pointer"
                   >
                     Sign Out
                   </button>

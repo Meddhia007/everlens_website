@@ -8,7 +8,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#0F1413',
+  themeColor: '#090C0E',
 };
 
 export const metadata: Metadata = {
@@ -70,11 +70,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&family=Yellowtail&family=Beau+Rivage&family=Inter:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&family=Yellowtail&family=Beau+Rivage&family=Inter:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#0F1413] text-[#EAE8DA] font-sans min-h-screen antialiased selection:bg-[#01A8B5] selection:text-[#0F1413]">
+      <body className="bg-[#090C0E] text-[#F4F7F8] font-sans min-h-screen antialiased selection:bg-[#01A8B5] selection:text-[#090C0E]">
         <div className="grain" aria-hidden="true" />
         {children}
       </body>

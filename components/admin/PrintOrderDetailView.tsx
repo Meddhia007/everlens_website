@@ -109,7 +109,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
         <div>
           <Link
             href="/admin/prints"
-            className="inline-flex items-center gap-1.5 text-xs text-[#9EABA2] hover:text-white transition-colors font-sans mb-3"
+            className="inline-flex items-center gap-1.5 text-xs text-[#94A3AD] hover:text-white transition-colors font-sans mb-3"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Archival Print Orders</span>
@@ -118,7 +118,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-3">
-                <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F3ED] font-normal tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F7F8] font-normal tracking-tight">
                   {order.coupleNames}
                 </h1>
                 <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-teal/10 text-teal border border-teal/20 font-medium">
@@ -126,16 +126,16 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#9EABA2] mt-2">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#94A3AD] mt-2">
                 <span className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-[#9EABA2]/60" />
+                  <Mail className="w-3.5 h-3.5 text-[#94A3AD]/60" />
                   <span>{order.clientEmail}</span>
                 </span>
                 {order.weddingDate && (
                   <>
                     <span className="text-white/20">•</span>
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#9EABA2]/60" />
+                      <Calendar className="w-3.5 h-3.5 text-[#94A3AD]/60" />
                       <span>{formatEditorialDate(order.weddingDate)}</span>
                     </span>
                   </>
@@ -158,7 +158,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#182220] hover:bg-[#1f2c2a] border border-white/10 text-[#F4F3ED] text-xs font-mono font-medium rounded-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#182024] hover:bg-[#1f2c2a] border border-white/10 text-[#F4F7F8] text-xs font-mono font-medium rounded-xs transition-colors cursor-pointer"
                 title="Download CSV spreadsheet with original camera filenames and retouching notes"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5 text-teal" />
@@ -169,7 +169,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
               <button
                 type="button"
                 onClick={handleExportTxt}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#182220] hover:bg-[#1f2c2a] border border-white/10 text-[#F4F3ED] text-xs font-mono font-medium rounded-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#182024] hover:bg-[#1f2c2a] border border-white/10 text-[#F4F7F8] text-xs font-mono font-medium rounded-xs transition-colors cursor-pointer"
                 title="Download plain text file with one camera filename per line for Lightroom/terminal"
               >
                 <FileText className="w-3.5 h-3.5 text-amber-400" />
@@ -180,7 +180,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
               <button
                 type="button"
                 onClick={handleCopyFilenames}
-                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#182220] hover:bg-[#1f2c2a] border border-white/10 text-[#9EABA2] hover:text-white text-xs font-mono rounded-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#182024] hover:bg-[#1f2c2a] border border-white/10 text-[#94A3AD] hover:text-white text-xs font-mono rounded-xs transition-colors cursor-pointer"
                 title="Copy all original camera filenames to clipboard"
               >
                 {copied ? (
@@ -201,12 +201,12 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
       </div>
 
       {/* Lab Order Summary Notice */}
-      <div className="bg-[#131918] border border-white/[0.08] p-4 rounded-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-sans text-[#9EABA2]">
+      <div className="bg-[#111619] border border-white/[0.08] p-4 rounded-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-sans text-[#94A3AD]">
         <div className="space-y-0.5">
-          <p className="font-medium text-[#F4F3ED]">
+          <p className="font-medium text-[#F4F7F8]">
             Archival Lab Typesetting Queue
           </p>
-          <p className="text-[#9EABA2]">
+          <p className="text-[#94A3AD]">
             {photos.length} master photographs curated by client. {notesCount} item{notesCount === 1 ? ' has' : 's have'} custom retouching instructions.
           </p>
         </div>
@@ -224,10 +224,10 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
         {photos.map((photo, index) => (
           <div
             key={photo._id}
-            className="bg-[#131918] border border-white/[0.08] hover:border-teal/30 rounded-xs overflow-hidden flex flex-col justify-between transition-colors shadow-lg"
+            className="bg-[#111619] border border-white/[0.08] hover:border-teal/30 rounded-xs overflow-hidden flex flex-col justify-between transition-colors shadow-lg"
           >
             {/* Thumbnail */}
-            <div className="relative aspect-[4/3] bg-[#0B0F0E] overflow-hidden border-b border-white/[0.08]">
+            <div className="relative aspect-[4/3] bg-[#090C0E] overflow-hidden border-b border-white/[0.08]">
               {photo.url ? (
                 <img
                   src={photo.url}
@@ -248,7 +248,7 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
               </div>
 
               {/* Category Tag */}
-              <div className="absolute top-2 right-2 px-2 py-0.5 bg-[#131918]/90 text-teal font-mono text-[10px] uppercase rounded-2xs border border-teal/20 backdrop-blur-xs">
+              <div className="absolute top-2 right-2 px-2 py-0.5 bg-[#111619]/90 text-teal font-mono text-[10px] uppercase rounded-2xs border border-teal/20 backdrop-blur-xs">
                 {photo.category.replace(/-/g, ' ')}
               </div>
             </div>
@@ -257,21 +257,21 @@ export const PrintOrderDetailView: React.FC<PrintOrderDetailViewProps> = ({
             <div className="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
               {/* Camera Original Filename (select-all for quick copy) */}
               <div>
-                <span className="text-[10px] font-mono uppercase text-[#9EABA2] block tracking-wider mb-0.5">
+                <span className="text-[10px] font-mono uppercase text-[#94A3AD] block tracking-wider mb-0.5">
                   Original Camera File
                 </span>
-                <span className="font-mono text-xs text-[#F4F3ED] font-semibold select-all break-all">
+                <span className="font-mono text-xs text-[#F4F7F8] font-semibold select-all break-all">
                   {photo.originalFilename}
                 </span>
               </div>
 
               {/* Retouching Note Callout */}
               {photo.printNote ? (
-                <div className="p-3 bg-[#182220] border-l-2 border-amber-400 rounded-2xs space-y-1">
+                <div className="p-3 bg-[#182024] border-l-2 border-amber-400 rounded-2xs space-y-1">
                   <span className="text-[10px] font-mono text-amber-300 uppercase tracking-wider block font-semibold">
                     Client Retouch Note:
                   </span>
-                  <p className="text-xs text-[#F4F3ED] font-sans leading-relaxed">
+                  <p className="text-xs text-[#F4F7F8] font-sans leading-relaxed">
                     &ldquo;{photo.printNote}&rdquo;
                   </p>
                 </div>

@@ -979,14 +979,14 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
           <span>Loading portfolio posts...</span>
         </div>
       ) : filteredPosts.length === 0 ? (
-        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#131918] rounded-xs shadow-xl">
+        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#111619] rounded-xs shadow-xl">
           <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
             <Copy className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+          <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
             No portfolio posts found
           </h3>
-          <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+          <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
             {searchQuery || categoryFilter !== 'all'
               ? 'No portfolio posts match your active search query or category filter.'
               : 'Create Instagram-style multi-photo carousels or cinematic film reels to showcase your work.'}
@@ -999,7 +999,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                   setSearchQuery('');
                   setCategoryFilter('all');
                 }}
-                className="px-3 py-1.5 rounded-xs bg-[#182220] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xs bg-[#182024] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
@@ -1007,7 +1007,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
               <button
                 type="button"
                 onClick={() => openSingleModal()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Carousel Post</span>
@@ -1174,7 +1174,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
             if (e.target === e.currentTarget) setIsEditModalOpen(false);
           }}
         >
-          <div className="bg-[#171D1C] border border-cream/15 rounded-[14px] max-w-2xl w-full max-h-[90vh] flex flex-col justify-between overflow-hidden shadow-2xl text-left text-cream animate-modal-in">
+          <div className="bg-[#111619] border border-cream/15 rounded-[14px] max-w-2xl w-full max-h-[90vh] flex flex-col justify-between overflow-hidden shadow-2xl text-left text-cream animate-modal-in">
             {/* Modal Header */}
             <div className="p-5 border-b border-cream/10 flex items-center justify-between">
               <div>
@@ -1491,7 +1491,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
                                   index: idx,
                                 });
                               }}
-                              className="p-1.5 bg-[#182220] text-teal border border-teal/40 rounded-[8px] hover:scale-110 transition-transform cursor-pointer"
+                              className="p-1.5 bg-[#182024] text-teal border border-teal/40 rounded-[8px] hover:scale-110 transition-transform cursor-pointer"
                               title="Crop to Instagram ratio"
                             >
                               <Scissors className="w-3.5 h-3.5" />
@@ -1566,7 +1566,7 @@ export const PortfolioPostsManager: React.FC<PortfolioPostsManagerProps> = ({
             if (e.target === e.currentTarget) setIsBatchModalOpen(false);
           }}
         >
-          <div className="bg-[#171D1C] border border-cream/15 rounded-[14px] max-w-2xl w-full max-h-[90vh] flex flex-col justify-between overflow-hidden shadow-2xl text-left text-cream animate-modal-in">
+          <div className="bg-[#111619] border border-cream/15 rounded-[14px] max-w-2xl w-full max-h-[90vh] flex flex-col justify-between overflow-hidden shadow-2xl text-left text-cream animate-modal-in">
             {/* Modal Header */}
             <div className="p-5 border-b border-cream/10 flex items-center justify-between">
               <div className="flex items-center gap-3">

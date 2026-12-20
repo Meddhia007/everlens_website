@@ -76,7 +76,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
   return (
     <div className="space-y-4">
       {/* Controls Bar: Search & Status Filters */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#131918] p-3 sm:p-4 rounded-xs border border-white/[0.08] shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#111619] p-3 sm:p-4 rounded-xs border border-white/[0.08] shadow-sm">
         <div className="relative flex-1 max-w-sm">
           <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
           <input
@@ -84,7 +84,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
             placeholder="Filter by couple, email, venue..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#182220] border border-white/10 text-white placeholder:text-white/30 rounded-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+            className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#182024] border border-white/10 text-white placeholder:text-white/30 rounded-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
           />
         </div>
 
@@ -97,8 +97,8 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
               className={clsx(
                 'px-3 py-1 text-xs font-sans rounded-xs transition-colors capitalize cursor-pointer flex items-center gap-1.5',
                 filter === tab
-                  ? 'bg-teal text-[#0B0F0E] font-semibold shadow-xs'
-                  : 'text-[#9EABA2] hover:text-white hover:bg-white/5'
+                  ? 'bg-teal text-[#090C0E] font-semibold shadow-xs'
+                  : 'text-[#94A3AD] hover:text-white hover:bg-white/5'
               )}
             >
               <span>{tab}</span>
@@ -107,7 +107,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                   className={clsx(
                     'px-1.5 py-0.2 rounded-2xs text-[10px] font-mono',
                     filter === tab
-                      ? 'bg-[#0B0F0E]/20 text-[#0B0F0E] font-bold'
+                      ? 'bg-[#090C0E]/20 text-[#090C0E] font-bold'
                       : 'bg-teal/20 text-teal border border-teal/30'
                   )}
                 >
@@ -120,16 +120,16 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
       </div>
 
       {/* Inquiries List / Table */}
-      <div className="border border-white/[0.08] bg-[#131918] rounded-xs overflow-hidden shadow-xl">
+      <div className="border border-white/[0.08] bg-[#111619] rounded-xs overflow-hidden shadow-xl">
         {filteredInquiries.length === 0 ? (
           <div className="py-16 px-6 text-center">
             <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
               <Inbox className="w-6 h-6" />
             </div>
-            <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+            <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
               No inquiries found
             </h3>
-            <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+            <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
               {searchQuery || filter !== 'all'
                 ? 'No client inquiries match your active search query or status filter.'
                 : 'Your inquiry inbox is currently empty. Leads submitted through the contact page will appear here automatically.'}
@@ -141,7 +141,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                   setSearchQuery('');
                   setFilter('all');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-[#182220] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-[#182024] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
               >
                 Reset filters
               </button>
@@ -162,7 +162,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                   className={clsx(
                     'transition-colors',
                     inquiry.isRead
-                      ? 'bg-[#131918] hover:bg-[#18201E]'
+                      ? 'bg-[#111619] hover:bg-[#18201E]'
                       : 'bg-[#161F1D] border-l-2 border-teal hover:bg-[#1a2522]'
                   )}
                 >
@@ -183,7 +183,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
 
                       <div>
                         <div className="flex items-center gap-2.5">
-                          <h3 className="font-serif text-sm font-medium text-[#F4F3ED]">
+                          <h3 className="font-serif text-sm font-medium text-[#F4F7F8]">
                             {inquiry.coupleNames}
                           </h3>
                           {!inquiry.isRead && (
@@ -192,7 +192,7 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                             </span>
                           )}
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#9EABA2] font-sans mt-0.5">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#94A3AD] font-sans mt-0.5">
                           <span>{inquiry.email}</span>
                           {inquiry.eventDate && (
                             <>
@@ -219,10 +219,10 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                     {/* Right side: Package & Actions */}
                     <div className="flex items-center justify-between sm:justify-end gap-4 text-xs">
                       <div className="text-left sm:text-right">
-                        <span className="text-[#F4F3ED] font-medium block">
+                        <span className="text-[#F4F7F8] font-medium block">
                           {inquiry.packageInterest || 'Standard Commission'}
                         </span>
-                        <span className="text-[11px] text-[#9EABA2]/70 font-mono">
+                        <span className="text-[11px] text-[#94A3AD]/70 font-mono">
                           {formattedDate}
                         </span>
                       </div>
@@ -234,14 +234,14 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                         className={clsx(
                           'px-2.5 py-1 rounded-xs border text-xs font-sans transition-colors flex items-center gap-1.5 cursor-pointer',
                           inquiry.isRead
-                            ? 'border-white/10 bg-white/5 text-[#9EABA2] hover:text-white hover:border-white/20'
+                            ? 'border-white/10 bg-white/5 text-[#94A3AD] hover:text-white hover:border-white/20'
                             : 'border-teal/30 bg-teal/10 text-teal hover:bg-teal/20'
                         )}
                         title={inquiry.isRead ? 'Mark as unread' : 'Mark as read'}
                       >
                         {inquiry.isRead ? (
                           <>
-                            <EyeOff className="w-3 h-3 text-[#9EABA2]" />
+                            <EyeOff className="w-3 h-3 text-[#94A3AD]" />
                             <span className="hidden md:inline">Mark unread</span>
                           </>
                         ) : (
@@ -256,11 +256,11 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
 
                   {/* Expanded Detail Panel */}
                   {isExpanded && (
-                    <div className="px-6 pb-6 pt-2 border-t border-white/[0.08] bg-[#0E1413] text-xs font-sans space-y-4">
+                    <div className="px-6 pb-6 pt-2 border-t border-white/[0.08] bg-[#0C1013] text-xs font-sans space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-[#141B1A] border border-white/[0.08] rounded-xs">
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-[#9EABA2] block font-mono mb-0.5">Phone</span>
-                          <span className="text-[#F4F3ED] font-medium font-mono">
+                          <span className="text-[10px] uppercase tracking-wider text-[#94A3AD] block font-mono mb-0.5">Phone</span>
+                          <span className="text-[#F4F7F8] font-medium font-mono">
                             {inquiry.phone ? (
                               <a href={`tel:${inquiry.phone}`} className="hover:text-teal underline">
                                 {inquiry.phone}
@@ -271,15 +271,15 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                           </span>
                         </div>
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-[#9EABA2] block font-mono mb-0.5">Coverage</span>
-                          <span className="text-[#F4F3ED] font-medium">{inquiry.mediaType || '—'}</span>
+                          <span className="text-[10px] uppercase tracking-wider text-[#94A3AD] block font-mono mb-0.5">Coverage</span>
+                          <span className="text-[#F4F7F8] font-medium">{inquiry.mediaType || '—'}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-[#9EABA2] block font-mono mb-0.5">Guest Count</span>
-                          <span className="text-[#F4F3ED] font-medium">{inquiry.guestCount || '—'}</span>
+                          <span className="text-[10px] uppercase tracking-wider text-[#94A3AD] block font-mono mb-0.5">Guest Count</span>
+                          <span className="text-[#F4F7F8] font-medium">{inquiry.guestCount || '—'}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] uppercase tracking-wider text-[#9EABA2] block font-mono mb-0.5">Direct Email</span>
+                          <span className="text-[10px] uppercase tracking-wider text-[#94A3AD] block font-mono mb-0.5">Direct Email</span>
                           <a
                             href={`mailto:${inquiry.email}?subject=DNA%20Weddings%20Availability%20for%20${encodeURIComponent(inquiry.coupleNames)}`}
                             className="text-teal hover:underline font-medium inline-flex items-center gap-1.5"
@@ -295,12 +295,12 @@ export const InquiriesTable: React.FC<InquiriesTableProps> = ({ initialInquiries
                           <span className="text-[10px] uppercase tracking-wider text-teal font-mono font-semibold block">
                             Couple&apos;s Notes &amp; Vision
                           </span>
-                          <p className="text-[#F4F3ED]/90 leading-relaxed whitespace-pre-wrap">
+                          <p className="text-[#F4F7F8]/90 leading-relaxed whitespace-pre-wrap">
                             {inquiry.notes}
                           </p>
                         </div>
                       ) : (
-                        <div className="text-[#9EABA2]/50 italic">No additional notes provided.</div>
+                        <div className="text-[#94A3AD]/50 italic">No additional notes provided.</div>
                       )}
                     </div>
                   )}

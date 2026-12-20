@@ -88,32 +88,37 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[400px] text-center">
-      {/* Centered Card on Cream Canvas */}
-      <div className="bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-[2px]">
+    <div className="w-full max-w-[420px] text-center relative z-10">
+      {/* Centered Glass Card on Obsidian Canvas */}
+      <div className="bg-[#111619]/90 border border-white/[0.09] p-8 sm:p-10 rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-xl relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#01A8B5] to-transparent"
+        />
+
         {/* Logo Lockup */}
         <div className="flex flex-col items-center mb-8">
-          <Logo size="md" theme="default" />
-          <h1 className="font-display text-2xl sm:text-3xl text-ink font-normal mt-6 tracking-tight">
+          <Logo size="md" theme="on-dark" />
+          <h1 className="font-serif text-2xl sm:text-3xl text-white font-medium mt-6 tracking-tight">
             {coupleNames}
           </h1>
-          <p className="font-body text-xs sm:text-small text-ink/70 mt-2">
+          <p className="font-sans text-xs text-white/60 mt-2 leading-relaxed">
             Enter the guest PIN to access the celebration collection.
           </p>
         </div>
 
         {/* Error / Lockout Feedback */}
         {error && (
-          <div className="mb-6 p-3.5 bg-[#FAF0ED] border-l-2 border-terracotta text-ink font-body text-xs sm:text-small text-left flex items-start gap-2.5">
+          <div className="mb-6 p-3.5 bg-red-950/40 border-l-2 border-red-500 text-red-200 font-sans text-xs text-left flex items-start gap-2.5 rounded-r-md">
             {isLockedOut ? (
-              <Clock className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
+              <Clock className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             ) : (
-              <ShieldAlert className="w-4 h-4 text-terracotta shrink-0 mt-0.5" />
+              <ShieldAlert className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             )}
             <div>
               <p className="leading-relaxed">{error}</p>
               {isLockedOut && (
-                <p className="text-[11px] text-ink/60 mt-1 font-mono">
+                <p className="text-[11px] text-white/50 mt-1 font-mono">
                   Rate limit: 5 attempts per 15 minutes.
                 </p>
               )}
@@ -126,7 +131,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
           <div className="space-y-2">
             <label
               htmlFor="guest-pin"
-              className="block font-body text-xs uppercase tracking-wider text-ink/80 font-medium"
+              className="block font-mono text-[11px] uppercase tracking-widest text-white/60 font-medium"
             >
               Guest PIN
             </label>
@@ -142,9 +147,9 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 placeholder="••••"
-                className="w-full bg-cream/70 text-ink text-center tracking-[0.5em] text-xl font-mono border-b border-ink/40 focus:border-ink focus:outline-none py-2.5 px-1 transition-colors rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#090C0E] text-white text-center tracking-[0.5em] text-xl font-mono border border-white/15 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3 transition-all rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
               />
-              <Lock className="w-3.5 h-3.5 text-ink/40 absolute right-2 top-3.5 pointer-events-none" />
+              <Lock className="w-3.5 h-3.5 text-[#01A8B5]/60 absolute right-3.5 top-4 pointer-events-none" />
             </div>
           </div>
 
@@ -154,7 +159,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
               variant="primary"
               size="md"
               disabled={isLoading || isLockedOut}
-              className="w-full justify-center"
+              className="w-full justify-center rounded-full"
             >
               {isLoading
                 ? 'Unlocking Sanctuary...'
@@ -166,7 +171,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
         </form>
       </div>
 
-      <div className="mt-6 text-xs text-ink/40 font-mono tracking-wide">
+      <div className="mt-6 text-xs text-white/35 font-mono tracking-widest uppercase">
         DNA Weddings Archival Gallery Service
       </div>
     </div>

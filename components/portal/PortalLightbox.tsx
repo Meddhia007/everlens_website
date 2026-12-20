@@ -240,7 +240,7 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
               className={clsx(
                 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] text-xs font-medium transition-all cursor-pointer active:scale-[0.97]',
                 isSelected
-                  ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0F1413] font-semibold shadow-xs'
+                  ? 'bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-semibold shadow-xs'
                   : 'border border-white/30 text-white hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30'
               )}
             >

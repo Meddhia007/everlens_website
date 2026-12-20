@@ -106,32 +106,41 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="packs" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-12 relative z-10 bg-[#EAE8DA] text-[#0F1413]">
+    <section
+      id="packs"
+      className="py-20 sm:py-28 lg:py-36 px-4 sm:px-8 lg:px-12 relative z-10 bg-[#0B1013] text-white border-t border-white/[0.07] overflow-hidden"
+    >
       {/* Anchor for backward compatibility with #services */}
       <span id="services" className="-top-24 relative block" />
 
-      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
+      {/* Subtle Ambient Cyan Spotlight */}
+      <div
+        aria-hidden="true"
+        className="absolute top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-[#01A8B5]/10 blur-[150px] pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto space-y-14 sm:space-y-18 relative z-10">
         {/* Section Header */}
         <div className="text-center space-y-4 max-w-3xl mx-auto reveal-on-scroll">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#184841]/10 border border-[#184841]/20 text-[#184841] text-[11px] font-mono tracking-widest uppercase mb-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#246A60] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 text-[#5FD5DF] text-[11px] font-mono tracking-[0.22em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5] shadow-[0_0_8px_#01A8B5] animate-pulse" />
             <span>{t.packs.tag}</span>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0F1413] font-medium tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-medium tracking-tight">
             {t.packs.title}
           </h2>
 
-          <p className="font-script text-2xl sm:text-3xl text-[#246A60] font-normal">
+          <p className="font-script text-2xl sm:text-3xl text-[#01A8B5] font-normal">
             {t.packs.subtitle}
           </p>
 
-          <p className="text-xs sm:text-sm text-[#0F1413]/70 font-sans leading-relaxed max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-white/65 font-sans leading-relaxed max-w-xl mx-auto">
             {t.packs.desc}
           </p>
         </div>
 
-        {/* 4-Packs Cards Grid */}
+        {/* 4-Packs Dark Glassmorphic Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch reveal-stagger">
           {packs.map((pack, idx) => {
             const presetPack = t.packs.preset_packs[idx];
@@ -165,22 +174,22 @@ export const ServicesSection: React.FC = () => {
             return (
               <div
                 key={pack.id || `pack-${idx}`}
-                className={`relative flex flex-col justify-between rounded-[26px] p-6 sm:p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 group select-none ${
+                className={`relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 group select-none backdrop-blur-md ${
                   isBestOffer
-                    ? 'bg-white border-2 border-[#D4A359] shadow-[0_8px_30px_rgba(212,163,89,0.22)] hover:shadow-[0_16px_45px_rgba(212,163,89,0.35)]'
+                    ? 'bg-gradient-to-b from-[#132227] via-[#10181C] to-[#0D1316] border border-[#01A8B5]/80 shadow-[0_12px_45px_-8px_rgba(1,168,181,0.32)] hover:shadow-[0_18px_55px_-6px_rgba(1,168,181,0.48)]'
                     : isSignature
-                    ? 'bg-white border-2 border-[#1E524A]/60 shadow-[0_8px_30px_rgba(30,82,74,0.16)] hover:border-[#1E524A] hover:shadow-[0_14px_38px_rgba(30,82,74,0.24)]'
-                    : 'bg-[#FAF9F5] border-[1.5px] border-[#2A655C]/35 hover:border-[#2A655C] shadow-[0_4px_20px_rgba(20,62,56,0.06)] hover:shadow-[0_12px_32px_rgba(20,62,56,0.16)]'
+                    ? 'bg-gradient-to-b from-[#151D22] to-[#0E1316] border border-white/20 hover:border-[#01A8B5]/60 shadow-[0_12px_36px_rgba(0,0,0,0.45)]'
+                    : 'bg-[#111619]/90 border border-white/[0.08] hover:border-[#01A8B5]/45 shadow-[0_8px_28px_rgba(0,0,0,0.35)]'
                 }`}
               >
-                {/* Floating Badge (e.g. MEILLEURE OFFRE / BEST VALUE) */}
+                {/* Floating Badge */}
                 {displayBadge && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
                     <span
-                      className={`text-[10px] font-sans font-bold tracking-widest uppercase px-4 py-1 rounded-full shadow-md whitespace-nowrap border ${
+                      className={`text-[10px] font-mono font-bold tracking-widest uppercase px-4 py-1 rounded-full shadow-lg whitespace-nowrap border ${
                         isBestOffer
-                          ? 'bg-gradient-to-r from-[#C9974B] via-[#E2B76D] to-[#BA883C] text-white border-[#F3DBA8]'
-                          : 'bg-gradient-to-r from-[#173F39] to-[#2B6D62] text-white border-white/20'
+                          ? 'bg-[#01A8B5] text-[#06090B] border-[#5FD5DF]/50 shadow-[0_6px_20px_rgba(1,168,181,0.5)]'
+                          : 'bg-[#182227] text-[#5FD5DF] border-[#01A8B5]/40'
                       }`}
                     >
                       {displayBadge}
@@ -192,12 +201,12 @@ export const ServicesSection: React.FC = () => {
                   {/* Icon Emblem */}
                   <div className="pt-2 flex justify-center">
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-xs ${
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
                         isBestOffer
-                          ? 'bg-[#FBF6ED] text-[#B8873B] border border-[#D4A359]/30'
+                          ? 'bg-[#01A8B5]/15 text-[#01A8B5] border border-[#01A8B5]/40 shadow-[0_0_24px_rgba(1,168,181,0.2)]'
                           : isSignature
-                          ? 'bg-[#E8F1EF] text-[#1E524A] border border-[#1E524A]/30'
-                          : 'bg-[#EBF3F1] text-[#246A60] border border-[#246A60]/20'
+                          ? 'bg-white/[0.06] text-white border border-white/15 group-hover:border-[#01A8B5]/40 group-hover:text-[#01A8B5]'
+                          : 'bg-white/[0.04] text-[#01A8B5] border border-white/10 group-hover:bg-[#01A8B5]/15'
                       }`}
                     >
                       <IconComponent className="w-6 h-6" />
@@ -205,27 +214,27 @@ export const ServicesSection: React.FC = () => {
                   </div>
 
                   {/* Pack Title & Subtitle */}
-                  <div className="text-center mt-5 space-y-1">
-                    <h3 className="font-serif text-lg sm:text-xl text-[#143E38] font-bold tracking-tight uppercase">
+                  <div className="text-center mt-5 space-y-1.5">
+                    <h3 className="font-serif text-lg sm:text-xl text-white font-semibold tracking-tight uppercase">
                       {displayTitle}
                     </h3>
                     {displaySubtitle && (
-                      <p className="text-xs font-sans text-[#A07A3E] font-medium tracking-wide">
+                      <p className="text-xs font-sans text-[#5FD5DF] font-medium tracking-wide">
                         {displaySubtitle}
                       </p>
                     )}
                   </div>
 
                   {/* Price Tag */}
-                  <div className="mt-4 pt-3 border-t border-[#0F1413]/10 text-center">
-                    <span className="text-xs font-sans tracking-wider uppercase text-[#0F1413]/55 font-medium">
+                  <div className="mt-4 pt-3 border-t border-white/[0.08] text-center">
+                    <span className="text-[11px] font-mono tracking-widest uppercase text-white/50 font-medium">
                       {displayPrice}
                     </span>
                   </div>
 
                   {/* Included Features List */}
-                  <div className="mt-6 space-y-2.5">
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-[#0F1413]/50 font-semibold block">
+                  <div className="mt-6 space-y-2.5 text-left">
+                    <span className="text-[10px] uppercase font-mono tracking-widest text-white/40 font-semibold block">
                       {t.packs.included_label}
                     </span>
                     <ul className="space-y-2">
@@ -240,15 +249,15 @@ export const ServicesSection: React.FC = () => {
                         return (
                           <li
                             key={fIdx}
-                            className="flex items-start gap-2.5 text-xs text-[#0F1413]/85 font-sans leading-relaxed"
+                            className="flex items-start gap-2.5 text-xs text-white/80 font-sans leading-relaxed"
                           >
-                            <span className="mt-0.5 w-4 h-4 rounded-full bg-[#E5F2EF] text-[#246A60] flex items-center justify-center shrink-0">
+                            <span className="mt-0.5 w-4 h-4 rounded-full bg-[#01A8B5]/15 border border-[#01A8B5]/35 text-[#01A8B5] flex items-center justify-center shrink-0">
                               <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                             </span>
                             <span className="flex-1">
                               {feat}
                               {isVideo && (
-                                <Clapperboard className="w-3 h-3 text-[#246A60]/75 inline-block ml-1.5 -mt-0.5" />
+                                <Clapperboard className="w-3 h-3 text-[#01A8B5] inline-block ml-1.5 -mt-0.5" />
                               )}
                             </span>
                           </li>
@@ -259,25 +268,25 @@ export const ServicesSection: React.FC = () => {
 
                   {/* Options List */}
                   {displayOptions.length > 0 ? (
-                    <div className="mt-5 pt-4 border-t border-dashed border-[#0F1413]/15 space-y-2">
-                      <span className="text-[10px] uppercase font-mono tracking-wider text-[#9C7536] font-bold block">
+                    <div className="mt-5 pt-4 border-t border-dashed border-white/10 space-y-2 text-left">
+                      <span className="text-[10px] uppercase font-mono tracking-widest text-[#5FD5DF]/80 font-bold block">
                         {t.packs.options_label}
                       </span>
                       <ul className="space-y-1.5">
                         {displayOptions.map((opt, oIdx) => (
                           <li
                             key={oIdx}
-                            className="flex items-center gap-2 text-[11px] text-[#0F1413]/75 font-sans"
+                            className="flex items-center gap-2 text-[11px] text-white/60 font-sans"
                           >
-                            <span className="text-[#B68943] font-bold text-xs">+</span>
+                            <span className="text-[#01A8B5] font-bold text-xs">+</span>
                             <span>{opt}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                   ) : isSignature ? (
-                    <div className="mt-5 pt-4 border-t border-dashed border-[#0F1413]/15 text-center py-1">
-                      <span className="text-[10px] uppercase font-mono tracking-widest text-[#246A60] font-semibold block">
+                    <div className="mt-5 pt-4 border-t border-dashed border-white/10 text-center py-1">
+                      <span className="text-[10px] uppercase font-mono tracking-widest text-[#01A8B5] font-semibold block">
                         {language === 'fr' ? '★ Formule intégrale tout inclus' : '★ Comprehensive all-inclusive collection'}
                       </span>
                     </div>
@@ -285,14 +294,14 @@ export const ServicesSection: React.FC = () => {
                 </div>
 
                 {/* Bottom Action Button */}
-                <div className="mt-7 pt-4 border-t border-[#0F1413]/10">
+                <div className="mt-7 pt-4 border-t border-white/[0.08]">
                   <button
                     type="button"
                     onClick={() => handleSelectPack(displayTitle)}
-                    className={`btn-shine w-full py-2.5 px-4 rounded-full text-xs font-sans font-semibold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95 ${
+                    className={`btn-shine w-full py-2.5 px-4 rounded-full text-xs font-sans font-bold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
                       isBestOffer
-                        ? 'bg-[#246A60] text-white hover:bg-[#1A524A] shadow-md'
-                        : 'bg-transparent border border-[#246A60]/50 text-[#1A524A] hover:bg-[#246A60] hover:text-white'
+                        ? 'bg-[#01A8B5] text-[#06090B] hover:bg-[#1CC0CD] shadow-[0_8px_24px_-4px_rgba(1,168,181,0.55)]'
+                        : 'bg-white/[0.04] border border-white/15 text-white hover:bg-[#01A8B5] hover:border-[#01A8B5] hover:text-[#06090B]'
                     }`}
                   >
                     <span>{language === 'fr' ? 'Choisir ce pack' : 'Select this collection'}</span>
@@ -304,42 +313,46 @@ export const ServicesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Bottom Banner matching Brochure Notice */}
-        <div className="reveal-on-scroll rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#173F39] via-[#1E524A] to-[#173F39] text-[#FAF8F2] border border-[#2B6D62]/40 text-center space-y-4 shadow-xl">
-          <div className="space-y-1">
-            <h4 className="font-serif text-xl sm:text-2xl text-white font-medium tracking-tight uppercase">
+        {/* Bottom Cinema Reservation Banner */}
+        <div className="reveal-on-scroll relative overflow-hidden rounded-2xl p-7 sm:p-10 bg-gradient-to-r from-[#0E181D] via-[#11242A] to-[#0E181D] border border-[#01A8B5]/35 text-center space-y-5 shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#01A8B5] to-transparent"
+          />
+          <div className="space-y-1.5">
+            <h4 className="font-serif text-xl sm:text-3xl text-white font-medium tracking-tight">
               {language === 'fr' ? 'Réservez Votre Date 2026 Dès Maintenant' : 'Reserve Your 2026 Celebration Date'}
             </h4>
-            <p className="font-script text-xl sm:text-2xl text-[#A7DDD4]">
+            <p className="font-script text-xl sm:text-2xl text-[#01A8B5]">
               {language === 'fr'
                 ? 'Tarifs sur demande · Calendrier exclusif & places limitées'
                 : 'Pricing upon request · Limited calendar & exclusive dates'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <a
               href="tel:+21626555785"
-              className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-sans hover:bg-white/20 transition-all active:scale-95"
+              className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/15 text-white text-xs font-mono hover:border-[#01A8B5]/60 hover:bg-white/[0.1] transition-all active:scale-95"
             >
-              <Phone className="w-3.5 h-3.5 text-[#A7DDD4]" />
+              <Phone className="w-3.5 h-3.5 text-[#01A8B5]" />
               <span>+216 26 555 785</span>
             </a>
             <a
               href="https://wa.me/21626555785"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/40 text-[#D2F9E1] text-xs font-sans hover:bg-[#25D366]/30 transition-all active:scale-95"
+              className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366]/15 border border-[#25D366]/35 text-[#D2F9E1] text-xs font-sans font-medium hover:bg-[#25D366]/25 transition-all active:scale-95"
             >
               <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
               <span>{language === 'fr' ? 'WhatsApp Direct' : 'Direct WhatsApp'}</span>
             </a>
             <a
               href="#contact"
-              className="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#FAF8F2] text-[#173F39] font-bold text-xs font-sans uppercase tracking-wider hover:bg-white transition-all shadow-sm active:scale-95"
+              className="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#01A8B5] hover:bg-[#1CC0CD] text-[#06090B] font-bold text-xs font-sans uppercase tracking-wider transition-all shadow-[0_8px_24px_-4px_rgba(1,168,181,0.6)] active:scale-95"
             >
               <span>{language === 'fr' ? 'Demander un devis' : 'Request a Quote'}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#173F39]" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </a>
           </div>
         </div>

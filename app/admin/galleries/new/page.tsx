@@ -177,7 +177,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F0E] text-[#F4F3ED] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
       <AdminNavbar />
 
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
@@ -185,7 +185,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
         <div>
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-xs text-[#9EABA2] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs text-[#94A3AD] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Galleries</span>
@@ -194,10 +194,10 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
 
         {/* Title */}
         <div className="border-b border-white/[0.08] pb-5">
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F3ED] font-normal tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#F4F7F8] font-normal tracking-tight">
             Create Client Gallery
           </h1>
-          <p className="text-xs text-[#9EABA2] font-sans mt-1">
+          <p className="text-xs text-[#94A3AD] font-sans mt-1">
             Initialize an isolated wedding collection and generate initial authentication credentials.
           </p>
         </div>
@@ -210,7 +210,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
         )}
 
         {/* Form Card */}
-        <div className="bg-[#131918] border border-white/[0.08] rounded-xs p-6 sm:p-8 shadow-xl">
+        <div className="bg-[#111619] border border-white/[0.08] rounded-xs p-6 sm:p-8 shadow-xl">
           <form onSubmit={handleSubmit} className="space-y-8 text-left">
             {/* 1. Couple & Event Metadata */}
             <div className="space-y-4">
@@ -221,7 +221,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Couple Names */}
                 <div className="space-y-1.5">
-                  <label htmlFor="coupleNames" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="coupleNames" className="block text-xs font-medium text-[#94A3AD]">
                     Couple Names <span className="text-teal">*</span>
                   </label>
                   <input
@@ -231,13 +231,13 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     value={coupleNames}
                     onChange={handleCoupleNamesChange}
                     placeholder="e.g. Camille & Antoine"
-                    className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
                 </div>
 
                 {/* Wedding Date */}
                 <div className="space-y-1.5">
-                  <label htmlFor="weddingDate" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="weddingDate" className="block text-xs font-medium text-[#94A3AD]">
                     Wedding Date <span className="text-teal">*</span>
                   </label>
                   <input
@@ -246,13 +246,13 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     required
                     value={weddingDate}
                     onChange={handleWeddingDateChange}
-                    className="w-full bg-[#182220] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full bg-[#182024] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
                 </div>
 
                 {/* Client Email */}
                 <div className="space-y-1.5">
-                  <label htmlFor="clientEmail" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="clientEmail" className="block text-xs font-medium text-[#94A3AD]">
                     Client Email <span className="text-teal">*</span>
                   </label>
                   <input
@@ -262,13 +262,13 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
                     placeholder="client@example.com"
-                    className="w-full bg-[#182220] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
                 </div>
 
                 {/* Expiration Date */}
                 <div className="space-y-1.5">
-                  <label htmlFor="expirationDate" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="expirationDate" className="block text-xs font-medium text-[#94A3AD]">
                     Archive Expiration Date
                   </label>
                   <input
@@ -276,9 +276,9 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     type="date"
                     value={expirationDate}
                     onChange={(e) => setExpirationDate(e.target.value)}
-                    className="w-full bg-[#182220] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full bg-[#182024] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
-                  <p className="text-[11px] text-[#9EABA2]/70 font-sans">
+                  <p className="text-[11px] text-[#94A3AD]/70 font-sans">
                     Defaults to 1 year after wedding date.
                   </p>
                 </div>
@@ -292,7 +292,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               </h2>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-[#9EABA2]">
+                <label className="block text-xs font-medium text-[#94A3AD]">
                   Auto-Generated Gallery Password
                 </label>
                 <div className="flex items-center gap-2">
@@ -302,14 +302,14 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                       type="text"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-[#182220] font-mono text-xs text-white border border-white/10 rounded-xs pl-8 pr-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                      className="w-full bg-[#182024] font-mono text-xs text-white border border-white/10 rounded-xs pl-8 pr-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                     />
                   </div>
 
                   <button
                     type="button"
                     onClick={handleGeneratePassword}
-                    className="px-3 py-2 bg-[#182220] border border-white/10 text-xs font-medium text-[#9EABA2] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 bg-[#182024] border border-white/10 text-xs font-medium text-[#94A3AD] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     title="Generate another password"
                   >
                     <RefreshCw className="w-3.5 h-3.5 text-teal" />
@@ -319,7 +319,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   <button
                     type="button"
                     onClick={handleCopyPassword}
-                    className="px-3 py-2 bg-[#182220] border border-white/10 text-xs font-medium text-[#9EABA2] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-2 bg-[#182024] border border-white/10 text-xs font-medium text-[#94A3AD] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                     title="Copy password"
                   >
                     {copiedPassword ? <Check className="w-3.5 h-3.5 text-teal" /> : <Copy className="w-3.5 h-3.5" />}
@@ -345,11 +345,11 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xs border text-xs transition-colors cursor-pointer ${
                     status === 'draft'
                       ? 'bg-white/10 border-white/30 font-medium text-white shadow-xs'
-                      : 'bg-[#182220] border-white/10 text-[#9EABA2] hover:border-white/20'
+                      : 'bg-[#182024] border-white/10 text-[#94A3AD] hover:border-white/20'
                   }`}
                 >
                   <StatusDot status="draft" />
-                  <span className="text-[11px] text-[#9EABA2]">(Default: Work in progress)</span>
+                  <span className="text-[11px] text-[#94A3AD]">(Default: Work in progress)</span>
                 </button>
 
                 <button
@@ -358,11 +358,11 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xs border text-xs transition-colors cursor-pointer ${
                     status === 'active'
                       ? 'bg-teal/15 border-teal font-medium text-teal shadow-xs'
-                      : 'bg-[#182220] border-white/10 text-[#9EABA2] hover:border-white/20'
+                      : 'bg-[#182024] border-white/10 text-[#94A3AD] hover:border-white/20'
                   }`}
                 >
                   <StatusDot status="active" />
-                  <span className="text-[11px] text-[#9EABA2]">(Client can sign in)</span>
+                  <span className="text-[11px] text-[#94A3AD]">(Client can sign in)</span>
                 </button>
 
                 <button
@@ -371,11 +371,11 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xs border text-xs transition-colors cursor-pointer ${
                     status === 'archived'
                       ? 'bg-amber-400/15 border-amber-400 font-medium text-amber-300 shadow-xs'
-                      : 'bg-[#182220] border-white/10 text-[#9EABA2] hover:border-white/20'
+                      : 'bg-[#182024] border-white/10 text-[#94A3AD] hover:border-white/20'
                   }`}
                 >
                   <StatusDot status="archived" />
-                  <span className="text-[11px] text-[#9EABA2]">(Read-only archive)</span>
+                  <span className="text-[11px] text-[#94A3AD]">(Read-only archive)</span>
                 </button>
               </div>
             </div>
@@ -388,7 +388,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label htmlFor="guestLinkToken" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="guestLinkToken" className="block text-xs font-medium text-[#94A3AD]">
                     Guest Link Token (Slug)
                   </label>
                   <input
@@ -397,13 +397,13 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     value={guestLinkToken}
                     onChange={(e) => setGuestLinkToken(e.target.value)}
                     placeholder="e.g. camille-antoine-a812"
-                    className="w-full bg-[#182220] font-mono text-xs text-white border border-white/10 rounded-xs px-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                    className="w-full bg-[#182024] font-mono text-xs text-white border border-white/10 rounded-xs px-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                   />
-                  <p className="text-[11px] text-[#9EABA2]/70">Used for guest direct URLs.</p>
+                  <p className="text-[11px] text-[#94A3AD]/70">Used for guest direct URLs.</p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="guestPin" className="block text-xs font-medium text-[#9EABA2]">
+                  <label htmlFor="guestPin" className="block text-xs font-medium text-[#94A3AD]">
                     Guest 4-Digit PIN
                   </label>
                   <div className="flex items-center gap-2">
@@ -414,12 +414,12 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                       value={guestPin}
                       onChange={(e) => setGuestPin(e.target.value)}
                       placeholder="e.g. 4829"
-                      className="w-full bg-[#182220] font-mono text-xs text-white border border-white/10 rounded-xs px-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
+                      className="w-full bg-[#182024] font-mono text-xs text-white border border-white/10 rounded-xs px-3 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-all"
                     />
                     <button
                       type="button"
                       onClick={handleGenerateGuestPin}
-                      className="p-2 bg-[#182220] border border-white/10 text-[#9EABA2] hover:text-white hover:border-white/20 rounded-xs transition-colors cursor-pointer"
+                      className="p-2 bg-[#182024] border border-white/10 text-[#94A3AD] hover:text-white hover:border-white/20 rounded-xs transition-colors cursor-pointer"
                       title="Generate new PIN"
                     >
                       <RefreshCw className="w-3.5 h-3.5 text-teal" />
@@ -433,14 +433,14 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
             <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/[0.08]">
               <Link
                 href="/admin"
-                className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white transition-colors"
+                className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? 'Creating Gallery...' : 'Create Gallery'}
               </button>
@@ -451,7 +451,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
         {/* 5. One-Time Password Display Modal */}
         {createdResult && (
           <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[#131918] border border-white/10 rounded-xs max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150 text-left">
+            <div className="bg-[#111619] border border-white/10 rounded-xs max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in zoom-in-95 duration-150 text-left">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-teal">
                   <ShieldCheck className="w-5 h-5 text-teal" />
@@ -459,13 +459,13 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     Gallery Created Successfully
                   </span>
                 </div>
-                <h3 className="font-serif text-2xl text-[#F4F3ED] font-normal">
+                <h3 className="font-serif text-2xl text-[#F4F7F8] font-normal">
                   {createdResult.coupleNames}
                 </h3>
               </div>
 
               {/* Password Highlight Box */}
-              <div className="p-4 bg-[#182220] border border-white/10 rounded-xs space-y-2">
+              <div className="p-4 bg-[#182024] border border-white/10 rounded-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-teal font-medium uppercase tracking-wider">
                     Auto-Generated Password (Shown Once)
@@ -483,7 +483,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                   </button>
                 </div>
 
-                <div className="font-mono text-sm bg-[#0E1413] px-3 py-2 border border-teal/30 rounded-xs text-teal font-semibold select-all">
+                <div className="font-mono text-sm bg-[#0C1013] px-3 py-2 border border-teal/30 rounded-xs text-teal font-semibold select-all">
                   {createdResult.plainPassword}
                 </div>
 
@@ -495,16 +495,16 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               {/* Delivery Details Summary */}
               <div className="space-y-2 text-xs font-sans">
                 <div className="flex justify-between py-1.5 border-b border-white/[0.06]">
-                  <span className="text-[#9EABA2]">Client Email:</span>
-                  <span className="font-mono text-[#F4F3ED] font-medium">{createdResult.clientEmail}</span>
+                  <span className="text-[#94A3AD]">Client Email:</span>
+                  <span className="font-mono text-[#F4F7F8] font-medium">{createdResult.clientEmail}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-white/[0.06]">
-                  <span className="text-[#9EABA2]">Guest Link Token:</span>
-                  <span className="font-mono text-[#F4F3ED]">{createdResult.guestLinkToken || '—'}</span>
+                  <span className="text-[#94A3AD]">Guest Link Token:</span>
+                  <span className="font-mono text-[#F4F7F8]">{createdResult.guestLinkToken || '—'}</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-white/[0.06]">
-                  <span className="text-[#9EABA2]">Guest PIN:</span>
-                  <span className="font-mono text-[#F4F3ED]">{createdResult.guestPin || '—'}</span>
+                  <span className="text-[#94A3AD]">Guest PIN:</span>
+                  <span className="font-mono text-[#F4F7F8]">{createdResult.guestPin || '—'}</span>
                 </div>
               </div>
 
@@ -513,7 +513,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <button
                   type="button"
                   onClick={handleCopyAllCredentials}
-                  className="w-full sm:w-auto px-4 py-2 border border-white/10 bg-[#182220] text-xs font-medium text-[#F4F3ED] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2 border border-white/10 bg-[#182024] text-xs font-medium text-[#F4F7F8] hover:text-white hover:border-white/20 rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   {copiedAll ? <Check className="w-3.5 h-3.5 text-teal" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedAll ? 'All Details Copied!' : 'Copy Delivery Invitation'}</span>
@@ -522,7 +522,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                   <Link
                     href={`/admin/galleries/${createdResult.galleryId}`}
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#0B0F0E] font-sans text-xs font-semibold transition-colors"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold transition-colors"
                   >
                     Go to Gallery
                   </Link>

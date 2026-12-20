@@ -163,16 +163,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
     if (hasError) {
       return (
-        <div className="relative max-w-lg mx-auto p-6 sm:p-8 bg-[#171D1C] border border-[#EAE8DA]/15 rounded-xs text-center space-y-5 shadow-2xl text-[#EAE8DA] animate-hero-content">
+        <div className="relative max-w-lg mx-auto p-6 sm:p-8 bg-[#111619] border border-[#F4F7F8]/15 rounded-xs text-center space-y-5 shadow-2xl text-[#F4F7F8] animate-hero-content">
           <div className="w-12 h-12 mx-auto rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
             <AlertTriangle className="w-6 h-6 stroke-[2]" />
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-[#EAE8DA]">
+            <h3 className="font-serif text-lg sm:text-xl font-medium text-[#F4F7F8]">
               {errorReason.title}
             </h3>
-            <p className="text-xs sm:text-sm font-sans text-[#EAE8DA]/70 leading-relaxed max-w-md mx-auto">
+            <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/70 leading-relaxed max-w-md mx-auto">
               {errorReason.hint}
             </p>
           </div>
@@ -181,14 +181,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#01A8B5] hover:bg-[#EAE8DA] text-[#0F1413] rounded-xs text-xs font-semibold tracking-wide transition-all shadow-md cursor-pointer select-none"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#01A8B5] hover:bg-[#F4F7F8] text-[#090C0E] rounded-xs text-xs font-semibold tracking-wide transition-all shadow-md cursor-pointer select-none"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry Playback</span>
             </button>
           </div>
 
-          <p className="text-[11px] font-sans text-[#EAE8DA]/40 pt-1">
+          <p className="text-[11px] font-sans text-[#F4F7F8]/40 pt-1">
             Tip: For smooth web playback, export videos as H.264 MP4 with &ldquo;Web Optimized / Fast Start&rdquo; enabled.
           </p>
         </div>

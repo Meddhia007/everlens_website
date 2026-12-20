@@ -32,25 +32,29 @@ export default async function GuestPage({ params }: GuestPageProps) {
 
   if (isExpired) {
     return (
-      <main className="min-h-screen bg-cream flex flex-col items-center justify-center p-6 text-center">
-        <div className="max-w-md w-full space-y-5 bg-cream-deep/40 border border-ink/15 p-8 sm:p-10 rounded-xs text-left">
+      <main className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[480px] h-[480px] rounded-full bg-[#01A8B5]/10 blur-[140px] pointer-events-none"
+        />
+        <div className="max-w-md w-full space-y-5 bg-[#111619]/90 border border-white/10 p-8 sm:p-10 rounded-2xl text-left shadow-2xl backdrop-blur-xl relative z-10">
           <div className="flex flex-col items-center text-center space-y-4">
-            <Logo size="md" theme="default" />
+            <Logo size="md" theme="on-dark" />
             <div className="space-y-2 pt-2">
-              <h1 className="font-serif text-2xl sm:text-3xl text-ink font-normal tracking-tight">
+              <h1 className="font-serif text-2xl sm:text-3xl text-white font-normal tracking-tight">
                 This gallery has expired — contact us
               </h1>
-              <p className="text-xs font-sans text-ink/70 leading-relaxed max-w-sm mx-auto">
+              <p className="text-xs font-sans text-white/65 leading-relaxed max-w-sm mx-auto">
                 The online celebration sharing period for this wedding collection has concluded and the collection is safely archived. If you are a guest looking to view these moments, please contact the couple or our studio.
               </p>
             </div>
           </div>
-          <div className="pt-2 border-t border-ink/10 text-center">
+          <div className="pt-3 border-t border-white/10 text-center">
             <a
-              href="mailto:studio@everlensweddings.com"
-              className="text-xs font-sans text-teal hover:underline font-medium"
+              href="mailto:everlensweddings@gmail.com"
+              className="text-xs font-mono text-[#01A8B5] hover:underline font-medium"
             >
-              Contact Studio: studio@everlensweddings.com
+              Contact Studio: everlensweddings@gmail.com
             </a>
           </div>
         </div>
@@ -88,7 +92,11 @@ export default async function GuestPage({ params }: GuestPageProps) {
         : 0;
 
       return (
-        <main className="min-h-screen bg-cream flex flex-col items-center justify-center p-4 sm:p-6">
+        <main className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-[#01A8B5]/12 blur-[140px] pointer-events-none"
+          />
           <GuestPinEntry
             token={token}
             coupleNames={gallery.coupleNames}

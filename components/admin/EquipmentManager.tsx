@@ -229,7 +229,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               className={`px-3 py-1.5 text-xs font-sans rounded-xs capitalize transition-all cursor-pointer ${
                 filter === cat
                   ? 'bg-teal/15 text-teal border border-teal/40 font-medium shadow-[0_0_15px_rgba(1, 168, 181,0.15)]'
-                  : 'bg-[#131918] text-[#9EABA2] hover:text-white hover:bg-[#171E1D] border border-white/[0.08]'
+                  : 'bg-[#111619] text-[#94A3AD] hover:text-white hover:bg-[#171E1D] border border-white/[0.08]'
               }`}
             >
               {cat}
@@ -241,7 +241,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
         <button
           type="button"
           onClick={openAddModal}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)]"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all shadow-[0_0_20px_rgba(1, 168, 181,0.25)] hover:shadow-[0_0_25px_rgba(1, 168, 181,0.4)]"
         >
           <Plus className="w-4 h-4" />
           <span>Add Equipment</span>
@@ -250,14 +250,14 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
 
       {/* Grid of Equipment Cards or Designed Empty State */}
       {filteredItems.length === 0 ? (
-        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#131918] rounded-xs shadow-xl">
+        <div className="py-16 px-6 text-center border border-white/[0.08] bg-[#111619] rounded-xs shadow-xl">
           <div className="w-12 h-12 rounded-full bg-teal/10 border border-teal/20 text-teal flex items-center justify-center mx-auto mb-3">
             <Camera className="w-6 h-6" />
           </div>
-          <h3 className="font-serif text-lg text-[#F4F3ED] font-normal mb-1">
+          <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
             No equipment units found
           </h3>
-          <p className="text-xs text-[#9EABA2] max-w-sm mx-auto mb-4 font-sans">
+          <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
             {filter !== 'all'
               ? `No production hardware currently registered under the "${filter}" category.`
               : 'No studio equipment currently added to the backstage registry.'}
@@ -267,7 +267,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               <button
                 type="button"
                 onClick={() => setFilter('all')}
-                className="px-3 py-1.5 rounded-xs bg-[#182220] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-xs bg-[#182024] hover:bg-[#1E2B28] text-teal border border-teal/30 text-xs font-mono transition-colors cursor-pointer"
               >
                 Show all categories
               </button>
@@ -275,7 +275,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               <button
                 type="button"
                 onClick={openAddModal}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#0B0F0E] font-sans text-xs font-medium transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add First Equipment</span>
@@ -293,7 +293,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               key={item._id}
               className={`p-5 rounded-sm border transition-all shadow-[0_4px_20px_rgba(0,0,0,0.35)] group ${
                 item.active
-                  ? 'bg-[#131918] border-white/[0.08] hover:border-teal/35 hover:bg-[#161E1D]'
+                  ? 'bg-[#111619] border-white/[0.08] hover:border-teal/35 hover:bg-[#161D21]'
                   : 'bg-[#0E1312] border-white/[0.04] opacity-60'
               }`}
             >
@@ -309,12 +309,12 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                         {item.name}
                       </h3>
                       {!item.active && (
-                        <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-white/10 text-[#9EABA2] rounded-full">
+                        <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-white/10 text-[#94A3AD] rounded-full">
                           Hidden
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-[#9EABA2] font-sans mt-0.5">{item.role}</p>
+                    <p className="text-xs text-[#94A3AD] font-sans mt-0.5">{item.role}</p>
                   </div>
                 </div>
 
@@ -327,7 +327,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                   <button
                     type="button"
                     onClick={() => openEditModal(item)}
-                    className="p-1.5 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
+                    className="p-1.5 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
                     title="Edit equipment"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -336,7 +336,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     type="button"
                     onClick={() => setItemToDelete({ id: item._id, name: item.name })}
                     disabled={deletingId === item._id}
-                    className="p-1.5 text-[#9EABA2]/60 hover:text-red-400 rounded-[8px] hover:bg-red-950/25 transition-colors cursor-pointer"
+                    className="p-1.5 text-[#94A3AD]/60 hover:text-red-400 rounded-[8px] hover:bg-red-950/25 transition-colors cursor-pointer"
                     title="Delete equipment"
                   >
                     {deletingId === item._id ? (
@@ -355,7 +355,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     <Star className="w-3 h-3" />
                     <span>Features ({item.keyFeatures?.length || 0})</span>
                   </div>
-                  <p className="text-[11px] text-[#9EABA2] line-clamp-2">
+                  <p className="text-[11px] text-[#94A3AD] line-clamp-2">
                     {item.keyFeatures?.join(' · ') || 'None specified'}
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     <Sliders className="w-3 h-3" />
                     <span>Specs ({item.specs?.length || 0})</span>
                   </div>
-                  <p className="text-[11px] text-[#9EABA2] line-clamp-2">
+                  <p className="text-[11px] text-[#94A3AD] line-clamp-2">
                     {item.specs?.map((s) => `${s.label}: ${s.value}`).join(' · ') || 'None'}
                   </p>
                 </div>
@@ -373,12 +373,12 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
 
               {/* Featured In Tags */}
               {item.featuredIn && item.featuredIn.length > 0 && (
-                <div className="mt-3 pt-2.5 border-t border-white/[0.05] flex items-center gap-1.5 flex-wrap text-[10px] font-sans text-[#9EABA2]">
+                <div className="mt-3 pt-2.5 border-t border-white/[0.05] flex items-center gap-1.5 flex-wrap text-[10px] font-sans text-[#94A3AD]">
                   <Bookmark className="w-3 h-3 text-teal" />
                   {item.featuredIn.map((work) => (
                     <span
                       key={work}
-                      className="px-2 py-0.5 rounded-full bg-[#182220] border border-white/[0.08] text-[#9EABA2]"
+                      className="px-2 py-0.5 rounded-full bg-[#182024] border border-white/[0.08] text-[#94A3AD]"
                     >
                       {work}
                     </span>
@@ -394,9 +394,9 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
       {/* Add / Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-[#131918] max-w-2xl w-full rounded-[14px] border border-white/10 shadow-[0_10px_50px_rgba(0,0,0,0.8)] overflow-hidden max-h-[90vh] flex flex-col animate-modal-in">
+          <div className="bg-[#111619] max-w-2xl w-full rounded-[14px] border border-white/10 shadow-[0_10px_50px_rgba(0,0,0,0.8)] overflow-hidden max-h-[90vh] flex flex-col animate-modal-in">
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#0F1413] flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-white/[0.08] bg-[#090C0E] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-teal">Production Hardware</span>
                 <h2 className="font-serif text-lg text-white font-medium">
@@ -406,7 +406,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-[#9EABA2] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
+                className="p-1.5 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -423,7 +423,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               {/* Row 1: Name & Category */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Equipment Name *
                   </label>
                   <input
@@ -432,12 +432,12 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     placeholder="e.g. Sony FX3"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Category *
                   </label>
                   <input
@@ -446,7 +446,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     placeholder="cameras, lenses, aerial..."
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                   />
                 </div>
               </div>
@@ -454,7 +454,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               {/* Row 2: Role & Badge */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Role / Subtitle *
                   </label>
                   <input
@@ -463,12 +463,12 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     placeholder="e.g. Full-Frame Cinema Camera"
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Badge
                   </label>
                   <input
@@ -476,7 +476,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     placeholder="e.g. 4K 120p, 61MP RAW"
                     value={formData.badge}
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                   />
                 </div>
               </div>
@@ -484,32 +484,32 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
               {/* Row 3: Icon, Order & Active */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Icon
                   </label>
                   <select
                     value={formData.icon}
                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white focus:outline-none focus:border-teal transition-colors"
                   >
-                    <option value="Camera" className="bg-[#131918]">Camera</option>
-                    <option value="Video" className="bg-[#131918]">Video</option>
-                    <option value="Sparkles" className="bg-[#131918]">Sparkles</option>
-                    <option value="Compass" className="bg-[#131918]">Compass (Drone)</option>
-                    <option value="Sliders" className="bg-[#131918]">Sliders</option>
-                    <option value="Film" className="bg-[#131918]">Film</option>
+                    <option value="Camera" className="bg-[#111619]">Camera</option>
+                    <option value="Video" className="bg-[#111619]">Video</option>
+                    <option value="Sparkles" className="bg-[#111619]">Sparkles</option>
+                    <option value="Compass" className="bg-[#111619]">Compass (Drone)</option>
+                    <option value="Sliders" className="bg-[#111619]">Sliders</option>
+                    <option value="Film" className="bg-[#111619]">Film</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={formData.order}
                     onChange={(e) => setFormData({ ...formData, order: Number(e.target.value) })}
-                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white focus:outline-none focus:border-teal transition-colors"
+                    className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white focus:outline-none focus:border-teal transition-colors"
                   />
                 </div>
 
@@ -519,7 +519,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                     id="equipmentActive"
                     checked={formData.active}
                     onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                    className="rounded-xs bg-[#182220] border-white/20 text-teal focus:ring-teal"
+                    className="rounded-xs bg-[#182024] border-white/20 text-teal focus:ring-teal"
                   />
                   <label htmlFor="equipmentActive" className="text-xs font-sans text-white cursor-pointer">
                     Active (Visible on site)
@@ -529,7 +529,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
 
               {/* Key Features */}
               <div>
-                <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                   Key Features (One feature per line)
                 </label>
                 <textarea
@@ -537,14 +537,14 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                   placeholder="Full-Frame 12.1MP Sensor&#10;15+ Stops Dynamic Range&#10;Dual Base ISO (800 / 12,800)"
                   value={formData.keyFeaturesText}
                   onChange={(e) => setFormData({ ...formData, keyFeaturesText: e.target.value })}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                 />
               </div>
 
               {/* Technical Specs Key-Value Rows */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-sans font-medium text-[#9EABA2]">
+                  <label className="block text-xs font-sans font-medium text-[#94A3AD]">
                     Technical Specifications
                   </label>
                   <button
@@ -564,19 +564,19 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                         placeholder="Label (e.g. Sensor)"
                         value={spec.label}
                         onChange={(e) => handleSpecChange(idx, 'label', e.target.value)}
-                        className="flex-1 text-xs font-sans px-3 py-1.5 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal"
+                        className="flex-1 text-xs font-sans px-3 py-1.5 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal"
                       />
                       <input
                         type="text"
                         placeholder="Value (e.g. 35mm Full-Frame CMOS)"
                         value={spec.value}
                         onChange={(e) => handleSpecChange(idx, 'value', e.target.value)}
-                        className="flex-1 text-xs font-sans px-3 py-1.5 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal"
+                        className="flex-1 text-xs font-sans px-3 py-1.5 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal"
                       />
                       <button
                         type="button"
                         onClick={() => removeSpecRow(idx)}
-                        className="p-1.5 text-[#9EABA2] hover:text-red-400 rounded-xs hover:bg-red-950/20 transition-colors"
+                        className="p-1.5 text-[#94A3AD] hover:text-red-400 rounded-xs hover:bg-red-950/20 transition-colors"
                         title="Remove spec"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -588,7 +588,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
 
               {/* Featured In Tags */}
               <div>
-                <label className="block text-xs font-sans font-medium text-[#9EABA2] mb-1">
+                <label className="block text-xs font-sans font-medium text-[#94A3AD] mb-1">
                   Featured In Weddings (Comma-separated)
                 </label>
                 <input
@@ -596,7 +596,7 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                   placeholder="Sarah & Youssef, The Sunset Vows, Leila & Amine"
                   value={formData.featuredInText}
                   onChange={(e) => setFormData({ ...formData, featuredInText: e.target.value })}
-                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182220] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
+                  className="w-full text-xs font-sans px-3 py-2 rounded-xs border border-white/10 bg-[#182024] text-white placeholder:text-white/30 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal transition-colors"
                 />
               </div>
 
@@ -605,14 +605,14 @@ export const EquipmentManager: React.FC<EquipmentManagerProps> = ({ initialEquip
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-sans text-[#9EABA2] hover:text-white transition-colors"
+                  className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#0B0F0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
                 >
                   {isSaving ? (
                     <>

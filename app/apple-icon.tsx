@@ -12,7 +12,7 @@ export default function AppleIcon() {
       <div
         style={{
           fontSize: 64,
-          background: '#0F1413',
+          background: '#090C0E',
           width: '100%',
           height: '100%',
           display: 'flex',

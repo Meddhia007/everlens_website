@@ -158,40 +158,48 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-cream text-ink font-sans pb-24">
-      {/* Top Quiet Guest Navigation */}
-      <nav className="border-b border-ink/10 py-4 px-6 sm:px-10 flex items-center justify-between">
-        <Logo size="sm" theme="default" />
-        <div className="text-xs font-mono text-ink/50 uppercase tracking-widest">
-          Guest Access
+    <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] font-sans pb-24 relative overflow-x-hidden">
+      {/* Subtle Ambient Top Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[280px] rounded-full bg-[#01A8B5]/10 blur-[140px] pointer-events-none"
+      />
+
+      {/* Top Frosted Glass Guest Navigation */}
+      <nav className="sticky top-0 z-30 bg-[#090C0E]/85 backdrop-blur-xl border-b border-white/[0.08] py-4 px-5 sm:px-10 flex items-center justify-between">
+        <Logo size="sm" theme="on-dark" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[10px] font-mono text-[#5FD5DF] uppercase tracking-[0.2em]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
+          <span>Guest Access</span>
         </div>
       </nav>
 
       {/* Main Content Container */}
-      <main className="max-w-7xl mx-auto p-6 sm:p-10 space-y-10 text-left">
+      <main className="max-w-7xl mx-auto p-5 sm:p-10 space-y-10 text-left relative z-10">
         {/* Header Section */}
-        <header className="space-y-4 border-b border-ink/10 pb-8">
+        <header className="space-y-5 border-b border-white/[0.08] pb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-widest text-teal font-medium font-sans">
-                Wedding Gallery
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#01A8B5] font-mono font-semibold">
+                <span className="w-5 h-[1.5px] bg-[#01A8B5]" />
+                <span>Wedding Gallery</span>
               </span>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-ink tracking-tight">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-white tracking-tight">
                 {coupleNames}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs font-sans text-ink/60 pt-0.5">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-sans text-white/60 pt-0.5">
                 {weddingDate && (
                   <>
                     <span>{formatEditorialDate(weddingDate)}</span>
-                    <span>•</span>
+                    <span className="text-[#01A8B5]">•</span>
                   </>
                 )}
                 <span>{photoCount} Photographs</span>
                 {filmCount > 0 && (
                   <>
-                    <span>•</span>
+                    <span className="text-[#01A8B5]">•</span>
                     <span>{filmCount} Cinematic {filmCount === 1 ? 'Film' : 'Films'}</span>
                   </>
                 )}
@@ -206,9 +214,9 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
                   setShowBatchAlert(true);
                   setTimeout(() => setShowBatchAlert(false), 6000);
                 }}
-                className="flex items-center gap-2 px-4 py-2 border border-ink/20 rounded-xs text-xs font-medium text-ink hover:border-ink/50 hover:bg-cream-deep/40 transition-colors cursor-pointer select-none"
+                className="btn-shine flex items-center gap-2 px-5 py-2.5 bg-[#111619] border border-white/15 hover:border-[#01A8B5]/60 hover:bg-[#152024] rounded-full text-xs font-medium text-white transition-all cursor-pointer select-none shadow-sm"
               >
-                <Download className="w-3.5 h-3.5 text-teal" />
+                <Download className="w-3.5 h-3.5 text-[#01A8B5]" />
                 <span>Download Album (ZIP)</span>
               </button>
             </div>
@@ -216,13 +224,13 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
 
           {/* Calm Batch Download Notice */}
           {showBatchAlert && (
-            <div className="p-4 bg-cream-deep/80 border border-ink/15 rounded-xs flex items-start gap-3 text-xs font-sans text-ink/80 animate-hero-content">
-              <Clock className="w-4 h-4 text-teal shrink-0 mt-0.5" />
+            <div className="p-4 bg-[#111619] border border-[#01A8B5]/30 rounded-xl flex items-start gap-3 text-xs font-sans text-white/80 animate-hero-content shadow-lg">
+              <Clock className="w-4 h-4 text-[#01A8B5] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-medium text-ink">
+                <p className="font-medium text-white">
                   Master Archive Generation
                 </p>
-                <p className="text-ink/65 leading-relaxed">
+                <p className="text-white/60 leading-relaxed">
                   Full-collection archive packaging is being prepared. You can view, stream films, and download individual full-resolution master photographs at any time by opening any photo in the gallery.
                 </p>
               </div>
@@ -237,13 +245,13 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
             onSelectTab={setActiveCategoryTab}
             counts={tabCounts}
             tabs={guestTabs}
-            theme="light"
+            theme="dark"
           />
 
           {/* Secondary Type / Format Filter Pills (only when multiple celebrations and films exist) */}
           {hasMultipleCelebrations && filmCount > 0 && (
             <div className="flex items-center gap-2 pt-1 flex-wrap">
-              <span className="text-[11px] font-sans text-ink/50 uppercase tracking-wider mr-1">
+              <span className="text-[11px] font-mono text-white/45 uppercase tracking-wider mr-1">
                 Format:
               </span>
               {[
@@ -255,10 +263,10 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
                   key={btn.id}
                   type="button"
                   onClick={() => setMediaTypeFilter(btn.id as any)}
-                  className={`px-3 py-1 rounded-full text-xs font-sans transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-sans transition-all cursor-pointer ${
                     mediaTypeFilter === btn.id
-                      ? 'bg-ink text-cream font-medium shadow-xs'
-                      : 'bg-cream-deep/60 hover:bg-cream-deep text-ink/75 border border-ink/10'
+                      ? 'bg-[#01A8B5] text-[#06090B] font-semibold shadow-[0_6px_18px_-4px_rgba(1,168,181,0.5)]'
+                      : 'bg-[#111619] hover:bg-[#182024] text-white/70 border border-white/10'
                   }`}
                 >
                   {btn.label}

@@ -19,7 +19,7 @@ export const LockedPrintSummary: React.FC<LockedPrintSummaryProps> = ({
   return (
     <div id="prints" className="space-y-8 text-left animate-hero-content scroll-mt-24">
       {/* Redesigned Lock Banner matching Page 6 mockup */}
-      <div className="p-6 rounded-xs border border-teal/30 flex flex-col md:flex-row md:items-center justify-between gap-4" style={{ background: '#162925' }}>
+      <div className="p-6 rounded-xs border border-teal/30 flex flex-col md:flex-row md:items-center justify-between gap-4" style={{ background: '#0E1A1E' }}>
         <div className="flex items-start gap-4">
           <div className="w-9 h-9 rounded-full bg-teal/15 border border-teal/40 flex items-center justify-center text-teal shrink-0 mt-0.5">
             <Lock className="w-4 h-4 text-teal" />
@@ -79,7 +79,7 @@ export const LockedPrintSummary: React.FC<LockedPrintSummaryProps> = ({
               className="group bg-ink-2 border border-cream/15 rounded-xs overflow-hidden flex flex-col justify-between"
             >
               {/* Photo Display */}
-              <div className="relative aspect-[4/5] bg-gradient-to-br from-[#2b332f] to-[#171d1c] overflow-hidden">
+              <div className="relative aspect-[4/5] bg-gradient-to-br from-[#2b332f] to-[#111619] overflow-hidden">
                 {item.url ? (
                   <img
                     src={item.url}
