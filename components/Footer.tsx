@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col items-center md:items-start gap-3">
             <Link href="/" className="inline-flex items-center select-none leading-none group">
               <img
-                src="/logo.png"
+                src="/dna-logo.png"
                 alt="DNA Weddings"
                 className="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />

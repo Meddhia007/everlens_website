@@ -27,7 +27,7 @@ export const Logo: React.FC<LogoProps> = ({
 
   const selectedHeight = sizeMap[size];
 
-  const logoSrc = theme === 'default' ? '/logo-dark.png' : '/logo.png';
+  const logoSrc = theme === 'default' ? '/dna-logo-dark.png' : '/dna-logo.png';
 
   const content = (
     <div

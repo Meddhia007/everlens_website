@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
           {/* Brand Logo Lockup */}
           <Link href="/" className="select-none leading-none group flex items-center">
             <img
-              src="/logo.png"
+              src="/dna-logo.png"
               alt="DNA Weddings"
               className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
@@ -121,7 +121,7 @@ export const Navbar: React.FC = () => {
           <div className="px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] flex items-center justify-between border-b border-white/10">
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="leading-none group flex items-center">
               <img
-                src="/logo.png"
+                src="/dna-logo.png"
                 alt="DNA Weddings"
                 className="h-9 w-auto object-contain"
               />

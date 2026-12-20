@@ -105,7 +105,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
               className="text-left group cursor-pointer focus:outline-none inline-flex items-center"
             >
               <img
-                src="/logo.png"
+                src="/dna-logo.png"
                 alt="DNA Weddings"
                 className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
@@ -196,7 +196,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             className="text-left cursor-pointer flex items-center gap-3"
           >
             <img
-              src="/logo.png"
+              src="/dna-logo.png"
               alt="DNA Weddings"
               className="h-8 w-auto object-contain"
             />
