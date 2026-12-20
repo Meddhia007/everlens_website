@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'DNA Weddings | Archival Wedding Photography & Cinematography',
+    default: 'DNA Weddings | Wedding Photography & Cinematography',
     template: '%s | DNA Weddings',
   },
   description:
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     'Carthage Wedding',
     'Sidi Bou Said Wedding',
     'Destination Wedding Photographer',
-    'Archival Wedding Collection',
+    'Wedding Collection',
   ],
   authors: [{ name: 'DNA Weddings' }],
   creator: 'DNA Weddings',
   publisher: 'DNA Weddings',
   openGraph: {
-    title: 'DNA Weddings | Archival Wedding Photography & Cinematography',
+    title: 'DNA Weddings | Wedding Photography & Cinematography',
     description:
       'Modern editorial wedding photography and cinematic film commissions. Documented like art, preserved for generations.',
     url: siteUrl,
@@ -42,17 +42,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DNA Weddings | Archival Wedding Photography & Cinematography',
+    title: 'DNA Weddings | Wedding Photography & Cinematography',
     description:
       'Modern editorial wedding photography and cinematic film commissions. Documented like art, preserved for generations.',
   },
   icons: {
     icon: [
-      { url: '/favicon.svg?v=dna', type: 'image/svg+xml' },
-      { url: '/icon?v=dna', type: 'image/png', sizes: '32x32' },
+      { url: '/dna-favicon.png?v=2', type: 'image/png', sizes: '256x256' },
     ],
+    shortcut: '/dna-favicon.png?v=2',
     apple: [
-      { url: '/apple-icon?v=dna', type: 'image/png', sizes: '180x180' },
+      { url: '/dna-apple-icon.png?v=2', type: 'image/png', sizes: '180x180' },
     ],
   },
 

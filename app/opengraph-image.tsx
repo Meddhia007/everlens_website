@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'DNA Weddings | Archival Wedding Photography & Cinematography';
+export const alt = 'DNA Weddings | Wedding Photography & Cinematography';
 export const size = {
   width: 1200,
   height: 630,
@@ -56,7 +56,7 @@ export default function Image() {
                 fontFamily: 'sans-serif',
               }}
             >
-              Archival Wedding Studio • Carthage & Worldwide
+              Wedding Studio • Toute la Tunisie
             </div>
           </div>
 
@@ -122,7 +122,7 @@ export default function Image() {
                 lineHeight: 1.4,
               }}
             >
-              Archival Wedding Photography & Cinematography
+              Wedding Photography & Cinematography
             </div>
 
             <div
