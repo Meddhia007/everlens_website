@@ -8,6 +8,11 @@ import { DownloadRequestsPanel, ClientDownloadRequest } from './DownloadRequests
 import { PortalHomeView, ProductionStage } from './PortalHomeView';
 import { PortalVideosView } from './PortalVideosView';
 import { PortalAlbumView } from './PortalAlbumView';
+import {
+  PortalContractPackView,
+  PortalPackData,
+  PortalContractFile,
+} from './PortalContractPackView';
 import { PhotoCommentModal } from './PhotoCommentModal';
 import { usePortalContext } from './PortalContext';
 import { extractClientGalleryCategories, formatCategoryLabel } from '@/lib/categories';
@@ -19,6 +24,8 @@ interface PortalSanctuaryViewProps {
   photoLimit?: number;
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
+  selectedPack?: PortalPackData | null;
+  contractFiles?: PortalContractFile[];
   initialMedia: PortalMediaItem[];
   initialLocked?: boolean;
   initialSubmittedAt?: string | null;
@@ -32,6 +39,8 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
   photoLimit = 50,
   productionStage = 'files_uploaded',
   stageHistory = [],
+  selectedPack = null,
+  contractFiles = [],
   initialMedia,
   initialLocked = false,
   initialSubmittedAt = null,
@@ -345,6 +354,8 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
           maxAlbumCap={maxAlbumCap}
           productionStage={productionStage}
           stageHistory={stageHistory}
+          selectedPack={selectedPack}
+          contractCount={contractFiles.length}
           clientCategories={allClientCategories}
           onSelectCategory={(catSlug) => {
             setSelectedPhotoCategory(catSlug);
@@ -353,6 +364,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
           onViewPhotos={() => navigateToSection('photos')}
           onWatchVideos={() => navigateToSection('videos')}
           onViewAlbum={() => navigateToSection('album')}
+          onViewContract={() => navigateToSection('contract')}
         />
       )}
 
@@ -457,7 +469,17 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
         />
       )}
 
-      {/* ================= 5. DOWNLOADS VIEW ================= */}
+      {/* ================= 5. PACK & CONTRACT VIEW ================= */}
+      {activeSection === 'contract' && (
+        <PortalContractPackView
+          coupleNames={coupleNames}
+          selectedPack={selectedPack}
+          contractFiles={contractFiles}
+          photoLimit={maxAlbumCap}
+        />
+      )}
+
+      {/* ================= 6. DOWNLOADS VIEW ================= */}
       {activeSection === 'downloads' && (
         <DownloadRequestsPanel
           requests={downloadRequests}

@@ -8,6 +8,8 @@ import { Button } from '@/components/Button';
 import { StatusDot } from '@/components/admin/StatusDot';
 import { BulkUploader } from '@/components/admin/BulkUploader';
 import { MediaGrid, MediaItemData } from '@/components/admin/MediaGrid';
+import { ClientPackSelector, ClientPackData } from '@/components/admin/ClientPackSelector';
+import { ContractManager, ContractFileItem } from '@/components/admin/ContractManager';
 import { GalleryStatus, ProductionStage } from '@/models/Gallery';
 import { formatEditorialDate } from '@/lib/date';
 import {
@@ -34,6 +36,8 @@ import {
   Clock,
   Mail,
   Sparkles,
+  FileText,
+  Package,
 } from 'lucide-react';
 
 interface GalleryDetail {
@@ -45,6 +49,8 @@ interface GalleryDetail {
   photoLimit: number;
   productionStage: ProductionStage;
   stageHistory?: Array<{ stage: ProductionStage; reachedAt: string }>;
+  selectedPack?: ClientPackData | null;
+  contractFiles?: ContractFileItem[];
   expirationDate?: string;
   guestPin?: string;
   guestLinkToken?: string;
@@ -64,6 +70,7 @@ export default function GalleryDetailPage() {
   const [mediaItems, setMediaItems] = useState<MediaItemData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isSavingPack, setIsSavingPack] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -76,6 +83,8 @@ export default function GalleryDetailPage() {
   const [photoLimit, setPhotoLimit] = useState<number>(50);
   const [productionStage, setProductionStage] = useState<ProductionStage>('files_uploaded');
   const [isUpdatingStage, setIsUpdatingStage] = useState(false);
+  const [selectedPack, setSelectedPack] = useState<ClientPackData | null>(null);
+  const [contractFiles, setContractFiles] = useState<ContractFileItem[]>([]);
   const [expirationDate, setExpirationDate] = useState('');
   const [guestPin, setGuestPin] = useState('');
   const [guestLinkToken, setGuestLinkToken] = useState('');
@@ -121,6 +130,8 @@ export default function GalleryDetailPage() {
         setStatus(g.status);
         setPhotoLimit(g.photoLimit ?? 50);
         setProductionStage(g.productionStage || 'files_uploaded');
+        setSelectedPack(g.selectedPack || null);
+        setContractFiles(Array.isArray(g.contractFiles) ? g.contractFiles : []);
         setExpirationDate(g.expirationDate ? g.expirationDate.split('T')[0] : '');
         setGuestPin(g.guestPin || '');
         setGuestLinkToken(g.guestLinkToken || '');
@@ -275,6 +286,36 @@ export default function GalleryDetailPage() {
     }
   };
 
+  // Dedicated Save Pack button handler
+  const handleSavePack = async () => {
+    setError(null);
+    setSuccessMsg(null);
+    setIsSavingPack(true);
+    try {
+      const res = await fetch(`/api/admin/galleries/${galleryId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          selectedPack: selectedPack ?? null,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Failed to save client wedding pack.');
+        setIsSavingPack(false);
+        return;
+      }
+      setGallery((prev) => (prev ? { ...prev, ...data.gallery } : null));
+      setSelectedPack(data.gallery.selectedPack || null);
+      setSuccessMsg('Client wedding pack updated and visible in the client portal.');
+      setIsSavingPack(false);
+      setTimeout(() => setSuccessMsg(null), 4000);
+    } catch {
+      setError('Network error saving client pack.');
+      setIsSavingPack(false);
+    }
+  };
+
   // Submit Changes
   const handleSaveChanges = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -293,6 +334,7 @@ export default function GalleryDetailPage() {
           status,
           photoLimit,
           productionStage,
+          selectedPack: selectedPack ?? null,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -454,7 +496,19 @@ export default function GalleryDetailPage() {
                 <span className="text-white/20">•</span>
                 <span>Wedding Date: {formatEditorialDate(gallery.weddingDate)}</span>
                 <span className="text-white/20">•</span>
-                <span className="text-teal font-medium">Bespoke Collection</span>
+                <span className="text-teal font-medium inline-flex items-center gap-1">
+                  <Package className="w-3.5 h-3.5" />
+                  {selectedPack?.title
+                    ? `${selectedPack.title}${selectedPack.type === 'custom' ? ' (Personalized)' : ''}`
+                    : 'No Pack Assigned'}
+                </span>
+                <span className="text-white/20">•</span>
+                <span className={`inline-flex items-center gap-1 ${contractFiles.length > 0 ? 'text-teal font-medium' : 'text-[#94A3AD]/70'}`}>
+                  <FileText className="w-3.5 h-3.5" />
+                  {contractFiles.length > 0
+                    ? `${contractFiles.length} Contract ${contractFiles.length === 1 ? 'File' : 'Files'}`
+                    : 'No Contract Uploaded'}
+                </span>
               </div>
             </div>
 
@@ -692,6 +746,67 @@ export default function GalleryDetailPage() {
             <span>
               <strong>Photos Ready</strong>, <strong>Film Ready</strong>, and <strong>Delivered</strong> milestones automatically send an email to <code className="text-teal">{gallery.clientEmail}</code> via Resend. Earlier editing stages update the client portal silently.
             </span>
+          </div>
+        </div>
+
+        {/* WEDDING PACK & CLIENT CONTRACT SECTION */}
+        <div className="bg-[#111619] border border-white/[0.08] rounded-xs p-6 sm:p-7 shadow-xl space-y-8 text-left">
+          {/* 1. Chosen / Personalized Wedding Pack */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Package className="w-3.5 h-3.5 text-teal" />
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-teal font-semibold">
+                    Chosen Pack / Personalized Pack
+                  </h2>
+                </div>
+                <p className="text-xs text-[#94A3AD] font-sans">
+                  Assign one of your studio wedding packs or define a custom pack. Visible to both studio admins and the couple in their portal.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSavePack}
+                disabled={isSavingPack}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold transition-colors shadow-xs disabled:opacity-50 cursor-pointer self-start sm:self-auto shrink-0"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>{isSavingPack ? 'Saving Pack...' : 'Save Pack'}</span>
+              </button>
+            </div>
+
+            <ClientPackSelector value={selectedPack} onChange={setSelectedPack} />
+          </div>
+
+          {/* 2. Client Contract (PDF or Images) */}
+          <div className="space-y-4 pt-6 border-t border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <FileText className="w-3.5 h-3.5 text-teal" />
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-teal font-semibold">
+                    Client Contract (PDF &amp; Images)
+                  </h2>
+                </div>
+                <p className="text-xs text-[#94A3AD] font-sans">
+                  Upload the signed wedding contract as a PDF or photographed/scanned image pages. Immediately viewable &amp; downloadable by both admin and client.
+                </p>
+              </div>
+              <span className="text-[11px] font-mono text-[#94A3AD] shrink-0">
+                {contractFiles.length} {contractFiles.length === 1 ? 'document' : 'documents'} attached
+              </span>
+            </div>
+
+            <ContractManager
+              galleryId={galleryId}
+              contractFiles={contractFiles}
+              onChange={(nextFiles) => {
+                setContractFiles(nextFiles);
+                setGallery((prev) => (prev ? { ...prev, contractFiles: nextFiles } : null));
+              }}
+            />
           </div>
         </div>
 

@@ -59,6 +59,8 @@ export async function GET(request: NextRequest) {
       photoLimit: g.photoLimit ?? 50,
       productionStage: g.productionStage || 'files_uploaded',
       stageHistory: g.stageHistory || [],
+      selectedPack: g.selectedPack || undefined,
+      contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
       mediaCount: mediaCountMap.get(g._id.toString()) || 0,
       printCount: printMap.get(g._id.toString())?.count || 0,
       printLocked: printMap.get(g._id.toString())?.locked || false,
@@ -72,6 +74,33 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+function sanitizeClientPack(raw: any) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const title = sanitizeString(raw.title, 160);
+  if (!title) return undefined;
+  const type: 'standard' | 'custom' = raw.type === 'custom' ? 'custom' : 'standard';
+  const packId = sanitizeString(raw.packId, 64) || undefined;
+  const subtitle = sanitizeString(raw.subtitle, 160);
+  const price = sanitizeString(raw.price, 80);
+  const notes = sanitizeString(raw.notes, 1000);
+  const features: string[] = Array.isArray(raw.features)
+    ? raw.features
+        .map((f: any) => sanitizeString(f, 200))
+        .filter(Boolean)
+        .slice(0, 40)
+    : [];
+
+  return {
+    type,
+    packId,
+    title,
+    subtitle,
+    price,
+    features,
+    notes,
+  };
 }
 
 // POST: Create a new gallery
@@ -90,6 +119,7 @@ export async function POST(request: NextRequest) {
       status = 'draft',
       photoLimit,
       productionStage = 'files_uploaded',
+      selectedPack,
       expirationDate,
       password,
       guestPin,
@@ -102,6 +132,7 @@ export async function POST(request: NextRequest) {
     const cleanGuestPin = sanitizeString(guestPin, 10);
     const cleanGuestLinkToken = sanitizeString(guestLinkToken, 100);
     const cleanPassword = sanitizeString(password, 100);
+    const cleanSelectedPack = sanitizeClientPack(selectedPack);
 
     const parsedPhotoLimit =
       typeof photoLimit === 'number' && photoLimit > 0
@@ -164,6 +195,8 @@ export async function POST(request: NextRequest) {
       photoLimit: parsedPhotoLimit,
       productionStage: initialStage,
       stageHistory: [{ stage: initialStage, reachedAt: new Date() }],
+      selectedPack: cleanSelectedPack,
+      contractFiles: [],
       expirationDate: calculatedExpiry,
       guestPin: assignedGuestPin,
       guestLinkToken: assignedGuestToken,
@@ -181,6 +214,8 @@ export async function POST(request: NextRequest) {
           photoLimit: gallery.photoLimit || 50,
           productionStage: gallery.productionStage || 'files_uploaded',
           stageHistory: gallery.stageHistory || [],
+          selectedPack: gallery.selectedPack || undefined,
+          contractFiles: [],
           expirationDate: gallery.expirationDate,
           guestPin: gallery.guestPin,
           guestLinkToken: gallery.guestLinkToken,

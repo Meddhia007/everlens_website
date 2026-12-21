@@ -33,7 +33,9 @@ export default async function ClientPortalPage() {
 
     // Fetch Gallery metadata
     const gallery = await Gallery.findById(session.galleryId)
-      .select('coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory')
+      .select(
+        'coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory selectedPack contractFiles'
+      )
       .lean();
 
     // Restrict access if gallery is archived or past expirationDate
@@ -174,6 +176,32 @@ export default async function ClientPortalPage() {
       completedAt: req.completedAt ? new Date(req.completedAt).toISOString() : undefined,
     }));
 
+    const selectedPack = gallery?.selectedPack
+      ? {
+          type: gallery.selectedPack.type === 'custom' ? ('custom' as const) : ('standard' as const),
+          packId: gallery.selectedPack.packId || undefined,
+          title: gallery.selectedPack.title,
+          subtitle: gallery.selectedPack.subtitle || '',
+          price: gallery.selectedPack.price || '',
+          features: Array.isArray(gallery.selectedPack.features) ? gallery.selectedPack.features : [],
+          notes: gallery.selectedPack.notes || '',
+        }
+      : null;
+
+    const contractFiles = (gallery?.contractFiles || []).map((f: any) => {
+      const fileId = f._id ? f._id.toString() : '';
+      return {
+        _id: fileId,
+        filename: f.filename,
+        contentType: f.contentType,
+        fileType: f.fileType === 'pdf' ? ('pdf' as const) : ('image' as const),
+        size: f.size,
+        uploadedAt: f.uploadedAt ? new Date(f.uploadedAt).toISOString() : new Date().toISOString(),
+        viewUrl: `/api/portal/contract/${fileId}`,
+        downloadUrl: `/api/portal/contract/${fileId}?download=1`,
+      };
+    });
+
     return (
       <PortalSanctuaryView
         coupleNames={session.coupleNames}
@@ -184,6 +212,8 @@ export default async function ClientPortalPage() {
           stage: h.stage,
           reachedAt: h.reachedAt ? new Date(h.reachedAt).toISOString() : new Date().toISOString(),
         }))}
+        selectedPack={selectedPack}
+        contractFiles={contractFiles}
         initialMedia={mediaList}
         initialLocked={isPrintLocked}
         initialSubmittedAt={printSubmittedAt}
@@ -202,6 +232,8 @@ export default async function ClientPortalPage() {
       photoLimit={50}
       productionStage="files_uploaded"
       stageHistory={[]}
+      selectedPack={null}
+      contractFiles={[]}
       initialMedia={mediaList}
       initialLocked={isPrintLocked}
       initialSubmittedAt={printSubmittedAt}

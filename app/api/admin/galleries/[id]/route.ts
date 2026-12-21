@@ -7,10 +7,56 @@ import { verifyAdminToken, hashPassword, ADMIN_COOKIE_NAME } from '@/lib/auth';
 import { sanitizeEmail, sanitizeString, sanitizeObjectId } from '@/lib/security-sanitize';
 import mongoose from 'mongoose';
 
+import { deleteObjectFromR2 } from '@/lib/r2';
+
 async function authenticateAdmin(request: NextRequest) {
   const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
   if (!token) return null;
   return verifyAdminToken(token);
+}
+
+function sanitizeClientPack(raw: any) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const title = sanitizeString(raw.title, 160);
+  if (!title) return undefined;
+  const type: 'standard' | 'custom' = raw.type === 'custom' ? 'custom' : 'standard';
+  const packId = sanitizeString(raw.packId, 64) || undefined;
+  const subtitle = sanitizeString(raw.subtitle, 160);
+  const price = sanitizeString(raw.price, 80);
+  const notes = sanitizeString(raw.notes, 1000);
+  const features: string[] = Array.isArray(raw.features)
+    ? raw.features
+        .map((f: any) => sanitizeString(f, 200))
+        .filter(Boolean)
+        .slice(0, 40)
+    : [];
+
+  return {
+    type,
+    packId,
+    title,
+    subtitle,
+    price,
+    features,
+    notes,
+  };
+}
+
+function serializeContractFiles(galleryId: string, files: any[] = []) {
+  return (files || []).map((f: any) => {
+    const fileId = f._id ? f._id.toString() : '';
+    return {
+      _id: fileId,
+      r2Key: f.r2Key,
+      filename: f.filename,
+      contentType: f.contentType,
+      fileType: f.fileType,
+      size: f.size,
+      uploadedAt: f.uploadedAt ? new Date(f.uploadedAt).toISOString() : new Date().toISOString(),
+      viewUrl: `/api/admin/galleries/${galleryId}/contract/${fileId}`,
+      downloadUrl: `/api/admin/galleries/${galleryId}/contract/${fileId}?download=1`,
+    };
+  });
 }
 
 // GET: Fetch single gallery details
@@ -50,6 +96,8 @@ export async function GET(
         photoLimit: gallery.photoLimit ?? 50,
         productionStage: gallery.productionStage || 'files_uploaded',
         stageHistory: gallery.stageHistory || [],
+        selectedPack: gallery.selectedPack || null,
+        contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         mediaCount,
         printCount: printSelection?.mediaItemIds?.length || 0,
         printLocked: printSelection?.locked || false,
@@ -89,6 +137,7 @@ export async function PATCH(
       status,
       photoLimit,
       productionStage,
+      selectedPack,
       expirationDate,
       guestPin,
       guestLinkToken,
@@ -134,6 +183,15 @@ export async function PATCH(
     }
     if (guestPin !== undefined) gallery.guestPin = sanitizeString(guestPin, 10) || undefined;
     if (guestLinkToken !== undefined) gallery.guestLinkToken = sanitizeString(guestLinkToken, 100) || undefined;
+
+    if (selectedPack !== undefined) {
+      if (selectedPack === null) {
+        gallery.selectedPack = undefined;
+      } else {
+        const cleaned = sanitizeClientPack(selectedPack);
+        gallery.selectedPack = cleaned;
+      }
+    }
 
     if (photoLimit !== undefined) {
       const parsedLimit = parseInt(photoLimit, 10);
@@ -202,6 +260,8 @@ export async function PATCH(
         photoLimit: gallery.photoLimit || 50,
         productionStage: gallery.productionStage || 'files_uploaded',
         stageHistory: gallery.stageHistory || [],
+        selectedPack: gallery.selectedPack || null,
+        contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         expirationDate: gallery.expirationDate,
         guestPin: gallery.guestPin,
         guestLinkToken: gallery.guestLinkToken,
@@ -239,6 +299,13 @@ export async function DELETE(
     const deleted = await Gallery.findByIdAndDelete(cleanId);
     if (!deleted) {
       return NextResponse.json({ error: 'Gallery not found' }, { status: 404 });
+    }
+
+    // Best-effort cleanup of contract files stored in R2
+    if (Array.isArray(deleted.contractFiles) && deleted.contractFiles.length > 0) {
+      await Promise.allSettled(
+        deleted.contractFiles.map((f) => deleteObjectFromR2(f.r2Key))
+      );
     }
 
     // Cascade delete associated items

@@ -16,6 +16,28 @@ export interface IStageHistoryItem {
   reachedAt: Date;
 }
 
+export type ClientPackType = 'standard' | 'custom';
+
+export interface IClientPack {
+  type: ClientPackType;
+  packId?: string;
+  title: string;
+  subtitle?: string;
+  price?: string;
+  features: string[];
+  notes?: string;
+}
+
+export interface IContractFile {
+  _id?: mongoose.Types.ObjectId;
+  r2Key: string;
+  filename: string;
+  contentType: string;
+  fileType: 'pdf' | 'image';
+  size?: number;
+  uploadedAt: Date;
+}
+
 export interface IGallery extends Document {
   coupleNames: string;
   weddingDate: Date;
@@ -25,6 +47,8 @@ export interface IGallery extends Document {
   photoLimit: number;
   productionStage: ProductionStage;
   stageHistory: IStageHistoryItem[];
+  selectedPack?: IClientPack;
+  contractFiles?: IContractFile[];
   expirationDate?: Date;
   guestPin?: string;
   guestLinkToken?: string;
@@ -33,6 +57,75 @@ export interface IGallery extends Document {
   createdAt: Date;
   updatedAt: Date;
 }
+
+const ClientPackSchema = new Schema<IClientPack>(
+  {
+    type: {
+      type: String,
+      enum: ['standard', 'custom'],
+      default: 'standard',
+    },
+    packId: {
+      type: String,
+      trim: true,
+    },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    subtitle: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    price: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    features: {
+      type: [String],
+      default: [],
+    },
+    notes: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+  },
+  { _id: false }
+);
+
+const ContractFileSchema = new Schema<IContractFile>({
+  r2Key: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  filename: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  contentType: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  fileType: {
+    type: String,
+    enum: ['pdf', 'image'],
+    required: true,
+  },
+  size: {
+    type: Number,
+  },
+  uploadedAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
 
 const GallerySchema = new Schema<IGallery>(
   {
@@ -93,6 +186,14 @@ const GallerySchema = new Schema<IGallery>(
         },
       },
     ],
+    selectedPack: {
+      type: ClientPackSchema,
+      default: undefined,
+    },
+    contractFiles: {
+      type: [ContractFileSchema],
+      default: [],
+    },
     expirationDate: {
       type: Date,
     },

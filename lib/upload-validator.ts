@@ -153,3 +153,83 @@ export function validateUploadMetadata(
 
   return { valid: true, type };
 }
+
+export const MAX_CONTRACT_BYTES = 25 * 1024 * 1024; // 25MB per contract document
+export const ALLOWED_CONTRACT_IMAGE_EXTENSIONS = new Set([
+  'jpg',
+  'jpeg',
+  'png',
+  'webp',
+  'heic',
+  'heif',
+]);
+
+export function validateContractMetadata(
+  filename: string,
+  fileSizeBytes?: number
+): { valid: boolean; fileType?: 'pdf' | 'image'; contentType?: string; error?: string } {
+  const ext = path.extname(filename).replace(/^\./, '').toLowerCase();
+
+  if (ext === 'pdf') {
+    if (typeof fileSizeBytes === 'number' && fileSizeBytes > MAX_CONTRACT_BYTES) {
+      return { valid: false, error: 'Contract PDF exceeds the 25MB size limit.' };
+    }
+    return { valid: true, fileType: 'pdf', contentType: 'application/pdf' };
+  }
+
+  if (ALLOWED_CONTRACT_IMAGE_EXTENSIONS.has(ext)) {
+    if (typeof fileSizeBytes === 'number' && fileSizeBytes > MAX_CONTRACT_BYTES) {
+      return { valid: false, error: 'Contract image exceeds the 25MB size limit.' };
+    }
+    const mimeMap: Record<string, string> = {
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      png: 'image/png',
+      webp: 'image/webp',
+      heic: 'image/heic',
+      heif: 'image/heif',
+    };
+    return { valid: true, fileType: 'image', contentType: mimeMap[ext] || 'image/jpeg' };
+  }
+
+  return {
+    valid: false,
+    error: `Unsupported contract file format (.${ext || 'unknown'}). Please upload a PDF or image (JPG, PNG, WebP, HEIC).`,
+  };
+}
+
+export function validateContractMagicBytes(buffer: Buffer): {
+  valid: boolean;
+  fileType?: 'pdf' | 'image';
+  mimeType?: string;
+  error?: string;
+} {
+  if (!buffer || buffer.length < 5) {
+    return { valid: false, error: 'Contract file is empty or corrupt.' };
+  }
+
+  // PDF signature: %PDF- (25 50 44 46 2D)
+  if (
+    buffer[0] === 0x25 &&
+    buffer[1] === 0x50 &&
+    buffer[2] === 0x44 &&
+    buffer[3] === 0x46 &&
+    buffer[4] === 0x2d
+  ) {
+    return { valid: true, fileType: 'pdf', mimeType: 'application/pdf' };
+  }
+
+  const imgCheck = validateMagicBytes(buffer);
+  if (imgCheck.valid && imgCheck.type === 'photo') {
+    return {
+      valid: true,
+      fileType: 'image',
+      mimeType: imgCheck.mimeType || 'image/jpeg',
+    };
+  }
+
+  return {
+    valid: false,
+    error: 'Invalid contract file. Only PDF documents and image files (JPG, PNG, WebP, HEIC) are allowed.',
+  };
+}

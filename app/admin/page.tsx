@@ -153,6 +153,15 @@ export default async function AdminDashboardPage() {
       weddingDate: g.weddingDate ? new Date(g.weddingDate).toISOString() : '',
       clientEmail: g.clientEmail,
       status: g.status,
+      photoLimit: g.photoLimit ?? 50,
+      selectedPack: g.selectedPack
+        ? {
+            type: g.selectedPack.type,
+            title: g.selectedPack.title,
+            price: g.selectedPack.price,
+          }
+        : null,
+      contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
       expirationDate: g.expirationDate ? new Date(g.expirationDate).toISOString() : undefined,
       guestPin: g.guestPin,
       guestLinkToken: g.guestLinkToken,

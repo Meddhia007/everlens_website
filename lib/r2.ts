@@ -409,6 +409,106 @@ export async function getPresignedDownloadUrl(
 }
 
 /**
+ * Streams an object directly from Cloudflare R2 (or local mock filesystem).
+ * Ideal for serving private documents (e.g. client contracts) behind authenticated API routes.
+ */
+export async function getObjectStreamFromR2(
+  key: string
+): Promise<{ stream: ReadableStream<Uint8Array>; contentType?: string; contentLength?: number } | null> {
+  const cleanKey = key.replace(/^\/+/, '');
+  if (isMockR2) {
+    const localUploadPath = path.join(process.cwd(), 'public', 'uploads', cleanKey);
+    const directPath = path.join(process.cwd(), 'public', cleanKey);
+    const targetPath = fs.existsSync(localUploadPath)
+      ? localUploadPath
+      : fs.existsSync(directPath)
+      ? directPath
+      : null;
+
+    if (!targetPath) return null;
+
+    try {
+      const stat = fs.statSync(targetPath);
+      const { Readable } = await import('stream');
+      const nodeStream = fs.createReadStream(targetPath);
+      return {
+        stream: Readable.toWeb(nodeStream) as unknown as ReadableStream<Uint8Array>,
+        contentLength: stat.size,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  const bucket = getR2BucketName();
+  try {
+    const command = new GetObjectCommand({
+      Bucket: bucket,
+      Key: cleanKey,
+    });
+    const res = await r2Client.send(command);
+    if (!res.Body) return null;
+
+    let webStream: ReadableStream<Uint8Array>;
+    if (typeof (res.Body as any).transformToWebStream === 'function') {
+      webStream = (res.Body as any).transformToWebStream();
+    } else {
+      const bytes = await (res.Body as any).transformToByteArray();
+      webStream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(bytes);
+          controller.close();
+        },
+      });
+    }
+
+    return {
+      stream: webStream,
+      contentType: res.ContentType,
+      contentLength: res.ContentLength,
+    };
+  } catch (err: any) {
+    console.warn(`[R2] getObjectStreamFromR2 failed for key "${cleanKey}":`, err?.message);
+    return null;
+  }
+}
+
+/**
+ * Generates a strictly private, time-limited signed GET URL directly against R2 (never using public domain).
+ */
+export async function getPrivateSignedUrl(
+  key: string,
+  expiresInSeconds: number = 900,
+  options?: { downloadFilename?: string; contentType?: string; inline?: boolean }
+): Promise<string> {
+  const cleanKey = key.replace(/^\/+/, '');
+  if (isMockR2) {
+    return `/uploads/${cleanKey}`;
+  }
+
+  const bucket = getR2BucketName();
+  const safeName = options?.downloadFilename?.replace(/"/g, '');
+  const disposition = options?.inline
+    ? safeName
+      ? `inline; filename="${safeName}"`
+      : 'inline'
+    : safeName
+    ? `attachment; filename="${safeName}"`
+    : undefined;
+
+  const command = new GetObjectCommand({
+    Bucket: bucket,
+    Key: cleanKey,
+    ResponseContentDisposition: disposition,
+    ResponseContentType: options?.contentType,
+  });
+
+  return getSignedUrl(r2Client, command, {
+    expiresIn: expiresInSeconds,
+  });
+}
+
+/**
  * Deletes an object directly from Cloudflare R2.
  */
 export async function deleteObjectFromR2(key: string): Promise<void> {

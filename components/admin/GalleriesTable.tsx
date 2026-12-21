@@ -14,6 +14,8 @@ import {
   Calendar,
   Layers,
   Sparkles,
+  Package,
+  FileText,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 
@@ -23,6 +25,13 @@ export interface GalleryListItem {
   weddingDate: string;
   clientEmail: string;
   status: GalleryStatus;
+  photoLimit?: number;
+  selectedPack?: {
+    type: 'standard' | 'custom';
+    title: string;
+    price?: string;
+  } | null;
+  contractCount?: number;
   expirationDate?: string;
   guestPin?: string;
   guestLinkToken?: string;
@@ -280,14 +289,32 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     key={gallery._id}
                     className="hover:bg-[#18201E] transition-colors group"
                   >
-                    {/* Couple Names */}
+                    {/* Couple Names + Pack & Contract Badges */}
                     <td className="py-3.5 px-4 font-medium text-white">
                       <Link
                         href={`/admin/galleries/${gallery._id}`}
-                        className="hover:text-teal transition-colors underline-offset-2 hover:underline"
+                        className="hover:text-teal transition-colors underline-offset-2 hover:underline block"
                       >
                         {gallery.coupleNames}
                       </Link>
+                      {(gallery.selectedPack?.title || (gallery.contractCount ?? 0) > 0) && (
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                          {gallery.selectedPack?.title && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-teal/10 border border-teal/25 text-[10px] font-mono text-teal">
+                              <Package className="w-2.5 h-2.5" />
+                              <span>{gallery.selectedPack.title}</span>
+                            </span>
+                          )}
+                          {(gallery.contractCount ?? 0) > 0 && (
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-white/5 border border-white/10 text-[10px] font-mono text-[#94A3AD]">
+                              <FileText className="w-2.5 h-2.5 text-teal" />
+                              <span>
+                                {gallery.contractCount} {gallery.contractCount === 1 ? 'contract' : 'contracts'}
+                              </span>
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </td>
 
                     {/* Wedding Date */}
@@ -324,10 +351,10 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                           className="text-teal hover:underline font-medium"
                           title="View submitted print order"
                         >
-                          {gallery.printCount}/50 prints
+                          {gallery.printCount}/{gallery.photoLimit || 50} prints
                         </Link>
                       ) : (
-                        <span className="text-[#94A3AD]/40">0/50 prints</span>
+                        <span className="text-[#94A3AD]/40">0/{gallery.photoLimit || 50} prints</span>
                       )}
                     </td>
 

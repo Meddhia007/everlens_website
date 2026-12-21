@@ -11,6 +11,7 @@ import {
   Download,
   LogOut,
   ExternalLink,
+  FileText,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { PortalProvider, usePortalContext, PortalSection } from '@/components/portal/PortalContext';
@@ -67,6 +68,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
   const navItems: {
     id: PortalSection;
     label: string;
+    mobileLabel?: string;
     icon: React.ReactNode;
     badge?: number;
   }[] = [
@@ -79,6 +81,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
       icon: <BookOpen className="w-4 h-4" />,
       badge: albumCount > 0 ? albumCount : undefined,
     },
+    { id: 'contract', label: 'Pack & Contract', mobileLabel: 'Contract', icon: <FileText className="w-4 h-4" /> },
     { id: 'downloads', label: 'Downloads', icon: <Download className="w-4 h-4" /> },
   ];
 
@@ -260,7 +263,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
                   isActive ? 'font-semibold text-[#01A8B5]' : 'font-normal'
                 )}
               >
-                {item.label}
+                {item.mobileLabel || item.label}
               </span>
             </button>
           );

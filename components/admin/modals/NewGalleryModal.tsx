@@ -4,6 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { StatusDot } from '@/components/admin/StatusDot';
+import { ClientPackSelector, ClientPackData } from '@/components/admin/ClientPackSelector';
+import { uploadContractFilesToGallery } from '@/components/admin/ContractManager';
 import { GalleryStatus } from '@/models/Gallery';
 import {
   X,
@@ -18,6 +20,9 @@ import {
   Mail,
   User,
   ExternalLink,
+  Package,
+  FileText,
+  UploadCloud,
 } from 'lucide-react';
 
 interface NewGalleryModalProps {
@@ -41,6 +46,8 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
   const [photoLimit, setPhotoLimit] = useState<number>(50);
   const [status, setStatus] = useState<GalleryStatus>('draft');
   const [expirationDate, setExpirationDate] = useState('');
+  const [selectedPack, setSelectedPack] = useState<ClientPackData | null>(null);
+  const [pendingContractFiles, setPendingContractFiles] = useState<File[]>([]);
 
   // Guest settings
   const [guestPin, setGuestPin] = useState('');
@@ -91,6 +98,8 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
     if (isOpen) {
       handleGeneratePassword();
       handleGenerateGuestPin();
+      setSelectedPack(null);
+      setPendingContractFiles([]);
       setError(null);
       setCreatedResult(null);
     }
@@ -161,6 +170,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
           password,
           photoLimit,
           status,
+          selectedPack: selectedPack || undefined,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -173,6 +183,17 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
         setError(data.error || 'Failed to create gallery.');
         setIsSubmitting(false);
         return;
+      }
+
+      // Upload any queued contract documents (PDF or images)
+      if (pendingContractFiles.length > 0 && data.gallery?._id) {
+        const { errors } = await uploadContractFilesToGallery(
+          data.gallery._id,
+          pendingContractFiles
+        );
+        if (errors.length > 0) {
+          setError(`Gallery created, but some contract files failed: ${errors.join(' · ')}`);
+        }
       }
 
       setCreatedResult({
@@ -420,6 +441,69 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     </span>
                   </div>
                 </div>
+              </div>
+
+              {/* Chosen Pack / Personalized Pack */}
+              <div className="space-y-2.5 pt-2 border-t border-white/[0.06]">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3AD]">
+                  <Package className="w-3.5 h-3.5 text-teal" />
+                  <span>Chosen Pack / Personalized Pack (Optional)</span>
+                </label>
+                <ClientPackSelector
+                  value={selectedPack}
+                  onChange={setSelectedPack}
+                  compact
+                />
+              </div>
+
+              {/* Attach Client Contract (PDF or Images) */}
+              <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+                <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3AD]">
+                  <FileText className="w-3.5 h-3.5 text-teal" />
+                  <span>Client Contract — PDF or Images (Optional)</span>
+                </label>
+                <label className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#182024] hover:bg-[#1E272B] border border-dashed border-white/15 hover:border-teal/50 rounded-[8px] cursor-pointer transition-colors">
+                  <div className="flex items-center gap-2.5 text-xs text-[#94A3AD]">
+                    <UploadCloud className="w-4 h-4 text-teal shrink-0" />
+                    <span>Select contract PDF or image pages (JPG, PNG, WebP)</span>
+                  </div>
+                  <span className="text-[11px] font-mono text-teal shrink-0">Browse</span>
+                  <input
+                    type="file"
+                    multiple
+                    accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    className="hidden"
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files || []);
+                      if (files.length > 0) {
+                        setPendingContractFiles((prev) => [...prev, ...files]);
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {pendingContractFiles.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {pendingContractFiles.map((file, idx) => (
+                      <span
+                        key={`${file.name}-${idx}`}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[#182024] border border-teal/30 text-[11px] text-white"
+                      >
+                        <FileText className="w-3 h-3 text-teal shrink-0" />
+                        <span className="max-w-[180px] truncate">{file.name}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingContractFiles((prev) => prev.filter((_, i) => i !== idx))
+                          }
+                          className="text-[#94A3AD] hover:text-red-400 cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Password Generator */}

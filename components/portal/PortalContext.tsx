@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
-export type PortalSection = 'home' | 'photos' | 'videos' | 'album' | 'downloads';
+export type PortalSection = 'home' | 'photos' | 'videos' | 'album' | 'downloads' | 'contract';
 
 interface PortalContextType {
   activeSection: PortalSection;
@@ -49,6 +49,8 @@ export const PortalProvider: React.FC<{
         setActiveSection('album');
       } else if (target === 'downloads' || target === 'download') {
         setActiveSection('downloads');
+      } else if (target === 'contract' || target === 'pack' || target === 'package') {
+        setActiveSection('contract');
       } else if (target === 'home' || target === 'overview') {
         setActiveSection('home');
       }

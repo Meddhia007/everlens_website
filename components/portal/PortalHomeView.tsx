@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Image as ImageIcon, PlayCircle, BookOpen, ArrowRight, Check } from 'lucide-react';
+import { Image as ImageIcon, PlayCircle, BookOpen, ArrowRight, Check, Package, FileText, Sparkles } from 'lucide-react';
 import { formatEditorialDate } from '@/lib/date';
+import { PortalPackData } from './PortalContractPackView';
 
 import { GalleryCategoryMeta } from '@/lib/categories';
 
@@ -69,11 +70,14 @@ interface PortalHomeViewProps {
   maxAlbumCap?: number;
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
+  selectedPack?: PortalPackData | null;
+  contractCount?: number;
   clientCategories?: GalleryCategoryMeta[];
   onSelectCategory?: (categorySlug: string) => void;
   onViewPhotos: () => void;
   onWatchVideos: () => void;
   onViewAlbum: () => void;
+  onViewContract: () => void;
 }
 
 export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
@@ -86,11 +90,14 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
   maxAlbumCap = 50,
   productionStage = 'files_uploaded',
   stageHistory = [],
+  selectedPack = null,
+  contractCount = 0,
   clientCategories = [],
   onSelectCategory,
   onViewPhotos,
   onWatchVideos,
   onViewAlbum,
+  onViewContract,
 }) => {
   const fallbackHero =
     'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80';
@@ -397,6 +404,54 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
             <span>View Album</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </div>
+        </div>
+      </div>
+
+      {/* 5. Your Wedding Pack & Studio Contract Card */}
+      <div
+        onClick={onViewContract}
+        className="group bg-[#111619] border border-[#F4F7F8]/10 hover:border-[#01A8B5]/45 rounded-xs p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all duration-300 cursor-pointer shadow-sm"
+      >
+        <div className="flex items-start gap-4">
+          <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 flex items-center justify-center text-[#01A8B5] shrink-0 group-hover:scale-105 transition-transform">
+            {selectedPack?.type === 'custom' ? (
+              <Sparkles className="w-5 h-5" />
+            ) : (
+              <Package className="w-5 h-5" />
+            )}
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
+                {selectedPack?.type === 'custom' ? 'Personalized Pack' : 'Your Wedding Pack'}
+              </span>
+              {selectedPack?.price && (
+                <span className="px-2 py-0.5 rounded-full bg-[#182024] border border-[#01A8B5]/30 text-[11px] font-mono text-[#01A8B5]">
+                  {selectedPack.price}
+                </span>
+              )}
+            </div>
+            <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">
+              {selectedPack?.title || 'Package & Studio Contract'}
+            </h3>
+            <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 flex flex-wrap items-center gap-x-3 gap-y-1">
+              {selectedPack?.subtitle && <span>{selectedPack.subtitle}</span>}
+              {selectedPack?.features && selectedPack.features.length > 0 && (
+                <span>{selectedPack.features.length} included services</span>
+              )}
+              <span className="inline-flex items-center gap-1 text-[#01A8B5]">
+                <FileText className="w-3.5 h-3.5" />
+                {contractCount > 0
+                  ? `${contractCount} contract ${contractCount === 1 ? 'document' : 'documents'} available`
+                  : 'View pack & contract details'}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xs bg-[#182024] group-hover:bg-[#01A8B5] border border-[#01A8B5]/35 text-xs font-semibold text-[#F4F7F8] group-hover:text-[#090C0E] transition-colors self-start md:self-auto shrink-0">
+          <span>View Pack &amp; Contract</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
         </div>
       </div>
     </div>

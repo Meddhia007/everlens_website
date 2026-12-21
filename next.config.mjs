@@ -46,6 +46,24 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: '/api/portal/contract/:fileId*',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+        ],
+      },
+      {
+        source: '/api/admin/galleries/:id/contract/:fileId*',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+        ],
+      },
     ];
   },
   async redirects() {
