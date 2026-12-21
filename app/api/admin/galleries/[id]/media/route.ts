@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectToDatabase } from '@/lib/mongodb';
 import { MediaItem } from '@/models/MediaItem';
-import { getPresignedDownloadUrl } from '@/lib/r2';
+import { PrintSelection } from '@/models/PrintSelection';
+import { PhotoComment } from '@/models/PhotoComment';
+import { getPresignedDownloadUrl, deleteObjectFromR2 } from '@/lib/r2';
 import { verifyAdminToken, ADMIN_COOKIE_NAME } from '@/lib/auth';
 import { validateUploadMetadata } from '@/lib/upload-validator';
 import mongoose from 'mongoose';
@@ -10,6 +12,10 @@ async function authenticateAdmin(request: NextRequest) {
   const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
   if (!token) return null;
   return verifyAdminToken(token);
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 // GET: List all media items for this gallery with presigned preview URLs
@@ -112,7 +118,9 @@ export async function POST(
       );
     }
 
-    const metadataValidation = validateUploadMetadata(originalFilename);
+    const cleanFilename = String(originalFilename).trim();
+
+    const metadataValidation = validateUploadMetadata(cleanFilename);
     if (!metadataValidation.valid) {
       return NextResponse.json(
         { error: metadataValidation.error || 'Invalid file format.' },
@@ -129,9 +137,30 @@ export async function POST(
 
     await connectToDatabase();
 
+    // Prevent duplicate filenames within this exact client gallery
+    const duplicateExists = await MediaItem.exists({
+      galleryId,
+      originalFilename: { $regex: new RegExp(`^${escapeRegex(cleanFilename)}$`, 'i') },
+    });
+
+    if (duplicateExists) {
+      // Best-effort cleanup of newly uploaded duplicate object from R2
+      deleteObjectFromR2(r2Key.trim()).catch(() => {});
+      if (thumbnailR2Key) {
+        deleteObjectFromR2(String(thumbnailR2Key).trim()).catch(() => {});
+      }
+      return NextResponse.json(
+        {
+          error: `"${cleanFilename}" is already uploaded in this client gallery.`,
+          duplicate: true,
+        },
+        { status: 409 }
+      );
+    }
+
     const mediaItem = await MediaItem.create({
       galleryId,
-      originalFilename: originalFilename.trim(),
+      originalFilename: cleanFilename,
       r2Key: r2Key.trim(),
       thumbnailR2Key: thumbnailR2Key ? thumbnailR2Key.trim() : undefined,
       previewR2Key: previewR2Key ? previewR2Key.trim() : undefined,
@@ -178,6 +207,90 @@ export async function POST(
     console.error('Failed to create media item:', error);
     return NextResponse.json(
       { error: error?.message || 'Failed to record media item' },
+      { status: 500 }
+    );
+  }
+}
+
+// DELETE: Bulk delete multiple media items belonging to this gallery
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const admin = await authenticateAdmin(request);
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized studio access' }, { status: 401 });
+    }
+
+    const galleryId = id;
+    if (!mongoose.Types.ObjectId.isValid(galleryId)) {
+      return NextResponse.json({ error: 'Invalid gallery ID' }, { status: 400 });
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const rawIds: unknown[] = Array.isArray(body.mediaIds) ? body.mediaIds : [];
+    const validIds = rawIds
+      .filter((mid): mid is string => typeof mid === 'string' && mongoose.Types.ObjectId.isValid(mid));
+
+    if (validIds.length === 0) {
+      return NextResponse.json(
+        { error: 'Please select at least one media item to delete.' },
+        { status: 400 }
+      );
+    }
+
+    await connectToDatabase();
+
+    // Fetch only items that belong strictly to this gallery
+    const itemsToDelete = await MediaItem.find({
+      _id: { $in: validIds },
+      galleryId,
+    })
+      .select('_id r2Key thumbnailR2Key previewR2Key')
+      .lean();
+
+    if (itemsToDelete.length === 0) {
+      return NextResponse.json({ error: 'No matching media items found.' }, { status: 404 });
+    }
+
+    const confirmedIds = itemsToDelete.map((item) => item._id.toString());
+
+    // Collect all R2 keys to delete (best-effort)
+    const r2Keys: string[] = [];
+    itemsToDelete.forEach((item) => {
+      if (item.r2Key) r2Keys.push(item.r2Key);
+      if (item.thumbnailR2Key) r2Keys.push(item.thumbnailR2Key);
+      if (item.previewR2Key) r2Keys.push(item.previewR2Key);
+    });
+
+    // Delete R2 objects in parallel chunks of 15 to avoid overwhelming sockets
+    const chunkSize = 15;
+    for (let i = 0; i < r2Keys.length; i += chunkSize) {
+      const chunk = r2Keys.slice(i, i + chunkSize);
+      await Promise.allSettled(chunk.map((key) => deleteObjectFromR2(key)));
+    }
+
+    // Remove records from MongoDB and cascade clean print selections & photo comments
+    await Promise.all([
+      MediaItem.deleteMany({ _id: { $in: confirmedIds }, galleryId }),
+      PrintSelection.updateMany(
+        { galleryId },
+        { $pull: { mediaItemIds: { $in: confirmedIds } } }
+      ),
+      PhotoComment.deleteMany({ mediaItemId: { $in: confirmedIds }, galleryId }),
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      deletedIds: confirmedIds,
+      deletedCount: confirmedIds.length,
+    });
+  } catch (error: any) {
+    console.error('Failed to bulk delete media items:', error);
+    return NextResponse.json(
+      { error: error?.message || 'Failed to delete selected media items' },
       { status: 500 }
     );
   }

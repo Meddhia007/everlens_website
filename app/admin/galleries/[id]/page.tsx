@@ -425,6 +425,14 @@ export default function GalleryDetailPage() {
     );
   };
 
+  const handleMediaBulkDeleted = (deletedIds: string[]) => {
+    const idSet = new Set(deletedIds);
+    setMediaItems((prev) => prev.filter((item) => !idSet.has(item._id)));
+    setGallery((prev) =>
+      prev ? { ...prev, mediaCount: Math.max(0, (prev.mediaCount || deletedIds.length) - deletedIds.length) } : null
+    );
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
@@ -1191,6 +1199,7 @@ export default function GalleryDetailPage() {
           {/* Bulk Uploader Component */}
           <BulkUploader
             galleryId={galleryId}
+            existingFilenames={mediaItems.map((m) => m.originalFilename)}
             onUploadComplete={handleMediaUploaded}
           />
 
@@ -1206,9 +1215,11 @@ export default function GalleryDetailPage() {
             </div>
 
             <MediaGrid
+              galleryId={galleryId}
               items={mediaItems}
               onItemUpdated={handleMediaUpdated}
               onItemDeleted={handleMediaDeleted}
+              onItemsDeleted={handleMediaBulkDeleted}
             />
           </div>
         </section>

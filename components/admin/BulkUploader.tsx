@@ -23,13 +23,14 @@ export interface UploadQueueItem {
   type: 'photo' | 'video';
   category: string;
   progress: number;
-  status: 'queued' | 'requesting_url' | 'uploading' | 'saving' | 'completed' | 'error';
+  status: 'queued' | 'requesting_url' | 'uploading' | 'saving' | 'completed' | 'duplicate' | 'error';
   errorMessage?: string;
   xhr?: XMLHttpRequest;
 }
 
 interface BulkUploaderProps {
   galleryId: string;
+  existingFilenames?: string[];
   onUploadComplete?: (newMediaItem: any) => void;
 }
 
@@ -44,6 +45,7 @@ function formatBytes(bytes: number, decimals = 1) {
 
 export const BulkUploader: React.FC<BulkUploaderProps> = ({
   galleryId,
+  existingFilenames = [],
   onUploadComplete,
 }) => {
   const [queue, setQueue] = useState<UploadQueueItem[]>([]);
@@ -170,13 +172,29 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           body: JSON.stringify({
             filename: item.name,
             contentType: item.file.type,
-            size: item.size,
+            fileSize: item.size,
           }),
         });
 
         const presignData = await presignRes.json();
 
         if (!presignRes.ok) {
+          if (presignRes.status === 409 || presignData.duplicate) {
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      status: 'duplicate',
+                      progress: 0,
+                      errorMessage:
+                        presignData.error || 'Already uploaded in this client gallery — skipped.',
+                    }
+                  : q
+              )
+            );
+            return;
+          }
           throw new Error(presignData.error || 'Failed to get presigned upload URL from studio server.');
         }
 
@@ -233,6 +251,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     filename: `${item.name.replace(/\.[^/.]+$/, '')}.thumb.jpg`,
                     contentType: 'image/jpeg',
                     fileSize: thumbBlob.size,
+                    isThumbnail: true,
                   }),
                 });
                 if (thumbPresignRes.ok) {
@@ -274,6 +293,22 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
             const saveData = await saveRes.json();
 
             if (!saveRes.ok) {
+              if (saveRes.status === 409 || saveData.duplicate) {
+                setQueue((prev) =>
+                  prev.map((q) =>
+                    q.id === item.id
+                      ? {
+                          ...q,
+                          status: 'duplicate',
+                          progress: 0,
+                          errorMessage:
+                            saveData.error || 'Already uploaded in this client gallery — skipped.',
+                        }
+                      : q
+                  )
+                );
+                return;
+              }
               throw new Error(saveData.error || 'Failed to register media item in database.');
             }
 
@@ -348,26 +383,58 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
       xhr.setRequestHeader('Content-Type', effectiveContentType);
       xhr.send(item.file);
     },
-    [galleryId, onUploadComplete]
+    [galleryId, targetCategory, onUploadComplete]
   );
 
-  // Add files to queue and start uploading
+  // Add files to queue and start uploading (skipping duplicates already in this exact gallery)
   const handleAddFiles = (files: FileList | File[]) => {
-    const newItems: UploadQueueItem[] = Array.from(files).map((file) => ({
-      id: `${file.name}-${file.size}-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      file,
-      name: file.name,
-      size: file.size,
-      type: detectMediaType(file),
-      category: targetCategory,
-      progress: 0,
-      status: 'queued',
-    }));
+    const knownNames = new Set<string>(
+      existingFilenames.map((name) => name.trim().toLowerCase())
+    );
+    queue.forEach((q) => {
+      if (
+        q.status === 'queued' ||
+        q.status === 'requesting_url' ||
+        q.status === 'uploading' ||
+        q.status === 'saving'
+      ) {
+        knownNames.add(q.name.trim().toLowerCase());
+      }
+    });
+
+    const newItems: UploadQueueItem[] = [];
+    const toUpload: UploadQueueItem[] = [];
+
+    Array.from(files).forEach((file) => {
+      const normalized = file.name.trim().toLowerCase();
+      const baseItem: UploadQueueItem = {
+        id: `${file.name}-${file.size}-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        file,
+        name: file.name,
+        size: file.size,
+        type: detectMediaType(file),
+        category: targetCategory,
+        progress: 0,
+        status: 'queued',
+      };
+
+      if (knownNames.has(normalized)) {
+        newItems.push({
+          ...baseItem,
+          status: 'duplicate',
+          errorMessage: 'Already uploaded in this client gallery — duplicate skipped.',
+        });
+      } else {
+        knownNames.add(normalized);
+        newItems.push(baseItem);
+        toUpload.push(baseItem);
+      }
+    });
 
     setQueue((prev) => [...newItems, ...prev]);
 
-    // Start uploads concurrently
-    newItems.forEach((item) => {
+    // Start non-duplicate uploads concurrently
+    toUpload.forEach((item) => {
       startFileUpload(item);
     });
   };
@@ -417,8 +484,13 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
     setQueue((prev) => prev.filter((q) => q.status !== 'completed'));
   };
 
+  const handleClearDuplicates = () => {
+    setQueue((prev) => prev.filter((q) => q.status !== 'duplicate'));
+  };
+
   const activeCount = queue.filter((q) => q.status === 'uploading' || q.status === 'requesting_url').length;
   const completedCount = queue.filter((q) => q.status === 'completed').length;
+  const duplicateCount = queue.filter((q) => q.status === 'duplicate').length;
   const errorCount = queue.filter((q) => q.status === 'error').length;
 
   return (
@@ -448,7 +520,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           <span className="text-teal font-semibold">
             {formatCategoryLabel(targetCategory, availableCategories)}
           </span>
-          .
+          . Duplicate filenames in this gallery are automatically skipped.
         </p>
       </div>
 
@@ -498,14 +570,19 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
       {queue.length > 0 && (
         <div className="bg-[#111619] border border-white/[0.08] rounded-xs p-4 sm:p-5 space-y-3 shadow-xl">
           {/* Queue Header */}
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 text-xs font-sans">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5 text-xs font-sans">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="font-medium text-[#F4F7F8]">
                 Upload Queue ({queue.length})
               </span>
               {activeCount > 0 && (
                 <span className="text-[11px] text-teal font-mono">
                   {activeCount} uploading...
+                </span>
+              )}
+              {duplicateCount > 0 && (
+                <span className="text-[11px] text-amber-300 font-mono">
+                  {duplicateCount} {duplicateCount === 1 ? 'duplicate skipped' : 'duplicates skipped'}
                 </span>
               )}
               {errorCount > 0 && (
@@ -515,15 +592,26 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
               )}
             </div>
 
-            {completedCount > 0 && (
-              <button
-                type="button"
-                onClick={handleClearCompleted}
-                className="text-[11px] text-[#94A3AD] hover:text-white underline cursor-pointer"
-              >
-                Clear completed ({completedCount})
-              </button>
-            )}
+            <div className="flex items-center gap-3">
+              {duplicateCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearDuplicates}
+                  className="text-[11px] text-amber-300/80 hover:text-amber-200 underline cursor-pointer"
+                >
+                  Clear skipped ({duplicateCount})
+                </button>
+              )}
+              {completedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={handleClearCompleted}
+                  className="text-[11px] text-[#94A3AD] hover:text-white underline cursor-pointer"
+                >
+                  Clear completed ({completedCount})
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Queue Items */}
@@ -531,7 +619,11 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
             {queue.map((item) => (
               <div
                 key={item.id}
-                className="p-2.5 bg-[#182024] border border-white/10 rounded-xs space-y-1.5 text-xs font-sans"
+                className={`p-2.5 border rounded-xs space-y-1.5 text-xs font-sans ${
+                  item.status === 'duplicate'
+                    ? 'bg-amber-500/5 border-amber-500/30'
+                    : 'bg-[#182024] border-white/10'
+                }`}
               >
                 {/* File Info Row */}
                 <div className="flex items-center justify-between gap-3">
@@ -579,6 +671,13 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                       </span>
                     )}
 
+                    {item.status === 'duplicate' && (
+                      <span className="text-[10px] text-amber-300 flex items-center gap-1 font-medium">
+                        <AlertCircle className="w-3.5 h-3.5 text-amber-300" />
+                        <span>Already Uploaded</span>
+                      </span>
+                    )}
+
                     {item.status === 'error' && (
                       <div className="flex items-center gap-1.5">
                         <span className="text-[10px] text-red-400 flex items-center gap-1" title={item.errorMessage}>
@@ -609,7 +708,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                 </div>
 
                 {/* Progress Bar */}
-                {item.status !== 'completed' && (
+                {item.status !== 'completed' && item.status !== 'duplicate' && (
                   <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden">
                     <div
                       className={`h-1 transition-all duration-150 rounded-full ${
@@ -620,7 +719,12 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                   </div>
                 )}
 
-                {/* Error message detail if failed */}
+                {/* Duplicate or Error message detail */}
+                {item.status === 'duplicate' && item.errorMessage && (
+                  <p className="text-[10px] text-amber-300/90 font-sans leading-tight">
+                    {item.errorMessage}
+                  </p>
+                )}
                 {item.status === 'error' && item.errorMessage && (
                   <p className="text-[10px] text-red-400 font-sans leading-tight">
                     {item.errorMessage}
