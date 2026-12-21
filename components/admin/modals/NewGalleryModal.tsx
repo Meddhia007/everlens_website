@@ -4,7 +4,11 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { StatusDot } from '@/components/admin/StatusDot';
-import { ClientPackSelector, ClientPackData } from '@/components/admin/ClientPackSelector';
+import {
+  ClientPackSelector,
+  ClientPackData,
+  ClientPaymentData,
+} from '@/components/admin/ClientPackSelector';
 import { uploadContractFilesToGallery } from '@/components/admin/ContractManager';
 import { GalleryStatus } from '@/models/Gallery';
 import {
@@ -47,6 +51,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
   const [status, setStatus] = useState<GalleryStatus>('draft');
   const [expirationDate, setExpirationDate] = useState('');
   const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
+  const [payment, setPayment] = useState<ClientPaymentData | null>(null);
   const [pendingContractFiles, setPendingContractFiles] = useState<File[]>([]);
 
   // Guest settings
@@ -99,6 +104,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
       handleGeneratePassword();
       handleGenerateGuestPin();
       setSelectedPacks([]);
+      setPayment(null);
       setPendingContractFiles([]);
       setError(null);
       setCreatedResult(null);
@@ -171,6 +177,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
           photoLimit,
           status,
           selectedPacks: selectedPacks.length > 0 ? selectedPacks : undefined,
+          payment: payment || undefined,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -452,6 +459,8 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <ClientPackSelector
                   value={selectedPacks}
                   onChange={setSelectedPacks}
+                  payment={payment}
+                  onPaymentChange={setPayment}
                   compact
                 />
               </div>

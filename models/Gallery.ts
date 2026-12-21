@@ -39,6 +39,12 @@ export interface IContractFile {
   uploadedAt: Date;
 }
 
+export interface IClientPayment {
+  finalPrice?: number;
+  advancePaid?: number;
+  currency?: string;
+}
+
 export interface IGallery extends Document {
   coupleNames: string;
   weddingDate: Date;
@@ -50,6 +56,7 @@ export interface IGallery extends Document {
   stageHistory: IStageHistoryItem[];
   selectedPack?: IClientPack;
   selectedPacks?: IClientPack[];
+  payment?: IClientPayment;
   contractFiles?: IContractFile[];
   expirationDate?: Date;
   guestPin?: string;
@@ -59,6 +66,25 @@ export interface IGallery extends Document {
   createdAt: Date;
   updatedAt: Date;
 }
+
+const ClientPaymentSchema = new Schema<IClientPayment>(
+  {
+    finalPrice: {
+      type: Number,
+      min: 0,
+    },
+    advancePaid: {
+      type: Number,
+      min: 0,
+    },
+    currency: {
+      type: String,
+      default: 'DT',
+      trim: true,
+    },
+  },
+  { _id: false }
+);
 
 const ClientPackSchema = new Schema<IClientPack>(
   {
@@ -200,6 +226,10 @@ const GallerySchema = new Schema<IGallery>(
     selectedPacks: {
       type: [ClientPackSchema],
       default: [],
+    },
+    payment: {
+      type: ClientPaymentSchema,
+      default: undefined,
     },
     contractFiles: {
       type: [ContractFileSchema],

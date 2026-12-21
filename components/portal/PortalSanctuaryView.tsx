@@ -11,6 +11,7 @@ import { PortalAlbumView } from './PortalAlbumView';
 import {
   PortalContractPackView,
   PortalPackData,
+  PortalPaymentData,
   PortalContractFile,
 } from './PortalContractPackView';
 import { PhotoCommentModal } from './PhotoCommentModal';
@@ -25,6 +26,7 @@ interface PortalSanctuaryViewProps {
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
   selectedPacks?: PortalPackData[];
+  payment?: PortalPaymentData | null;
   contractFiles?: PortalContractFile[];
   initialMedia: PortalMediaItem[];
   initialLocked?: boolean;
@@ -40,6 +42,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
   productionStage = 'files_uploaded',
   stageHistory = [],
   selectedPacks = [],
+  payment = null,
   contractFiles = [],
   initialMedia,
   initialLocked = false,
@@ -355,6 +358,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
           productionStage={productionStage}
           stageHistory={stageHistory}
           selectedPacks={selectedPacks}
+          payment={payment}
           contractCount={contractFiles.length}
           clientCategories={allClientCategories}
           onSelectCategory={(catSlug) => {
@@ -474,6 +478,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
         <PortalContractPackView
           coupleNames={coupleNames}
           selectedPacks={selectedPacks}
+          payment={payment}
           contractFiles={contractFiles}
           photoLimit={maxAlbumCap}
         />

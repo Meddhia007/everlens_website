@@ -67,8 +67,14 @@ export default async function AdminGalleriesPage() {
         type: p.type,
         eventLabel: p.eventLabel || '',
         title: p.title,
-        price: p.price || '',
       })),
+      payment: g.payment
+        ? {
+            finalPrice: g.payment.finalPrice,
+            advancePaid: g.payment.advancePaid,
+            currency: g.payment.currency || 'DT',
+          }
+        : null,
       contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
       expirationDate: g.expirationDate ? new Date(g.expirationDate).toISOString() : undefined,
       guestPin: g.guestPin,

@@ -8,7 +8,12 @@ import { Button } from '@/components/Button';
 import { StatusDot } from '@/components/admin/StatusDot';
 import { BulkUploader } from '@/components/admin/BulkUploader';
 import { MediaGrid, MediaItemData } from '@/components/admin/MediaGrid';
-import { ClientPackSelector, ClientPackData } from '@/components/admin/ClientPackSelector';
+import {
+  ClientPackSelector,
+  ClientPackData,
+  ClientPaymentData,
+  formatMoney,
+} from '@/components/admin/ClientPackSelector';
 import { ContractManager, ContractFileItem } from '@/components/admin/ContractManager';
 import { GalleryStatus, ProductionStage } from '@/models/Gallery';
 import { formatEditorialDate } from '@/lib/date';
@@ -38,6 +43,7 @@ import {
   Sparkles,
   FileText,
   Package,
+  Wallet,
 } from 'lucide-react';
 
 interface GalleryDetail {
@@ -51,6 +57,7 @@ interface GalleryDetail {
   stageHistory?: Array<{ stage: ProductionStage; reachedAt: string }>;
   selectedPack?: ClientPackData | null;
   selectedPacks?: ClientPackData[];
+  payment?: ClientPaymentData | null;
   contractFiles?: ContractFileItem[];
   expirationDate?: string;
   guestPin?: string;
@@ -85,6 +92,7 @@ export default function GalleryDetailPage() {
   const [productionStage, setProductionStage] = useState<ProductionStage>('files_uploaded');
   const [isUpdatingStage, setIsUpdatingStage] = useState(false);
   const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
+  const [payment, setPayment] = useState<ClientPaymentData | null>(null);
   const [contractFiles, setContractFiles] = useState<ContractFileItem[]>([]);
   const [expirationDate, setExpirationDate] = useState('');
   const [guestPin, setGuestPin] = useState('');
@@ -138,6 +146,7 @@ export default function GalleryDetailPage() {
             ? [g.selectedPack]
             : [];
         setSelectedPacks(hydratedPacks);
+        setPayment(g.payment || null);
         setContractFiles(Array.isArray(g.contractFiles) ? g.contractFiles : []);
         setExpirationDate(g.expirationDate ? g.expirationDate.split('T')[0] : '');
         setGuestPin(g.guestPin || '');
@@ -293,7 +302,7 @@ export default function GalleryDetailPage() {
     }
   };
 
-  // Dedicated Save Pack button handler
+  // Dedicated Save Pack & Payment button handler
   const handleSavePack = async () => {
     setError(null);
     setSuccessMsg(null);
@@ -304,21 +313,23 @@ export default function GalleryDetailPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           selectedPacks,
+          payment: payment ?? null,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Failed to save client wedding packs.');
+        setError(data.error || 'Failed to save client packs and payment.');
         setIsSavingPack(false);
         return;
       }
       setGallery((prev) => (prev ? { ...prev, ...data.gallery } : null));
       setSelectedPacks(Array.isArray(data.gallery.selectedPacks) ? data.gallery.selectedPacks : []);
-      setSuccessMsg('Client wedding pack(s) updated and visible in the client portal.');
+      setPayment(data.gallery.payment || null);
+      setSuccessMsg('Client pack(s) and payment updated and visible in the client portal.');
       setIsSavingPack(false);
       setTimeout(() => setSuccessMsg(null), 4000);
     } catch {
-      setError('Network error saving client packs.');
+      setError('Network error saving client packs and payment.');
       setIsSavingPack(false);
     }
   };
@@ -342,6 +353,7 @@ export default function GalleryDetailPage() {
           photoLimit,
           productionStage,
           selectedPacks,
+          payment: payment ?? null,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -520,6 +532,23 @@ export default function GalleryDetailPage() {
                     ? `${contractFiles.length} Contract ${contractFiles.length === 1 ? 'File' : 'Files'}`
                     : 'No Contract Uploaded'}
                 </span>
+                {payment && (payment.finalPrice !== undefined || payment.advancePaid !== undefined) && (() => {
+                  const curr = payment.currency || 'DT';
+                  const rem = Math.max(0, (payment.finalPrice ?? 0) - (payment.advancePaid ?? 0));
+                  const paid = typeof payment.finalPrice === 'number' && payment.finalPrice > 0 && rem === 0;
+                  return (
+                    <>
+                      <span className="text-white/20">•</span>
+                      <span className={`inline-flex items-center gap-1 font-mono ${paid ? 'text-teal font-medium' : 'text-amber-300 font-medium'}`}>
+                        <Wallet className="w-3.5 h-3.5" />
+                        <span>
+                          {payment.finalPrice !== undefined ? formatMoney(payment.finalPrice, curr) : ''}
+                          {paid ? ' · Soldé' : ` · Reste: ${formatMoney(rem, curr)}`}
+                        </span>
+                      </span>
+                    </>
+                  );
+                })()}
               </div>
             </div>
 
@@ -784,11 +813,16 @@ export default function GalleryDetailPage() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold transition-colors shadow-xs disabled:opacity-50 cursor-pointer self-start sm:self-auto shrink-0"
               >
                 <Save className="w-3.5 h-3.5" />
-                <span>{isSavingPack ? 'Saving Packs...' : 'Save Packs'}</span>
+                <span>{isSavingPack ? 'Saving...' : 'Save Packs & Payment'}</span>
               </button>
             </div>
 
-            <ClientPackSelector value={selectedPacks} onChange={setSelectedPacks} />
+            <ClientPackSelector
+              value={selectedPacks}
+              onChange={setSelectedPacks}
+              payment={payment}
+              onPaymentChange={setPayment}
+            />
           </div>
 
           {/* 2. Client Contract (PDF or Images) */}

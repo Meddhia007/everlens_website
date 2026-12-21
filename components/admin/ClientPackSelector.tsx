@@ -13,6 +13,8 @@ import {
   ChevronDown,
   ChevronUp,
   Calendar,
+  Wallet,
+  CheckCircle2,
 } from 'lucide-react';
 
 export interface ClientPackData {
@@ -21,9 +23,14 @@ export interface ClientPackData {
   eventLabel?: string;
   title: string;
   subtitle?: string;
-  price?: string;
   features: string[];
   notes?: string;
+}
+
+export interface ClientPaymentData {
+  finalPrice?: number;
+  advancePaid?: number;
+  currency?: string;
 }
 
 interface StudioPack {
@@ -47,15 +54,24 @@ const EVENT_PRESETS = [
   'Shooting',
 ];
 
+export function formatMoney(amount?: number, currency: string = 'DT'): string {
+  if (amount === undefined || amount === null || isNaN(amount)) return `0 ${currency}`;
+  return `${amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} ${currency}`;
+}
+
 interface ClientPackSelectorProps {
   value: ClientPackData[];
   onChange: (packs: ClientPackData[]) => void;
+  payment?: ClientPaymentData | null;
+  onPaymentChange?: (payment: ClientPaymentData | null) => void;
   compact?: boolean;
 }
 
 export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
   value,
   onChange,
+  payment,
+  onPaymentChange,
   compact = false,
 }) => {
   const [studioPacks, setStudioPacks] = useState<StudioPack[]>([]);
@@ -96,7 +112,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
           eventLabel: '',
           title: first.title,
           subtitle: first.subtitle || '',
-          price: first.price || '',
           features: [...(first.features || [])],
           notes: '',
         }
@@ -105,7 +120,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
           eventLabel: '',
           title: 'PACK BASIC',
           subtitle: '',
-          price: '',
           features: [],
           notes: '',
         };
@@ -120,7 +134,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
       eventLabel: '',
       title: 'Pack Personnalisé',
       subtitle: 'Sur mesure',
-      price: '',
       features: [],
       notes: '',
     };
@@ -165,7 +178,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
           packId: first.id,
           title: first.title,
           subtitle: first.subtitle || '',
-          price: current.price || first.price || '',
           features: [...(first.features || [])],
         });
       } else {
@@ -184,13 +196,11 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
   const handleSelectStudioPack = (index: number, packId: string) => {
     const found = studioPacks.find((p) => p.id === packId);
     if (!found) return;
-    const current = packs[index];
     updatePackAt(index, {
       type: 'standard',
       packId: found.id,
       title: found.title,
       subtitle: found.subtitle || '',
-      price: found.price || current?.price || '',
       features: [...(found.features || [])],
     });
   };
@@ -222,6 +232,30 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
         ? current.features.filter((f) => f !== optionText)
         : [...current.features, optionText],
     });
+  };
+
+  // Payment calculations
+  const currency = payment?.currency || 'DT';
+  const finalPrice = payment?.finalPrice;
+  const advancePaid = payment?.advancePaid;
+  const hasAnyPrice = finalPrice !== undefined || advancePaid !== undefined;
+  const remainingAmount = Math.max(0, (finalPrice ?? 0) - (advancePaid ?? 0));
+  const isFullyPaid =
+    typeof finalPrice === 'number' && finalPrice > 0 && remainingAmount === 0;
+
+  const updatePaymentField = (patch: Partial<ClientPaymentData>) => {
+    if (!onPaymentChange) return;
+    const next: ClientPaymentData = {
+      currency,
+      finalPrice,
+      advancePaid,
+      ...patch,
+    };
+    if (next.finalPrice === undefined && next.advancePaid === undefined) {
+      onPaymentChange(null);
+    } else {
+      onPaymentChange(next);
+    }
   };
 
   return (
@@ -304,11 +338,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
                     {pack.type === 'custom' && (
                       <span className="px-1.5 py-0.5 rounded-xs bg-white/5 border border-white/10 text-[10px] font-mono text-[#94A3AD] shrink-0">
                         Personalized
-                      </span>
-                    )}
-                    {pack.price && (
-                      <span className="text-[11px] font-mono text-[#94A3AD] hidden sm:inline shrink-0">
-                        · {pack.price}
                       </span>
                     )}
                   </button>
@@ -428,46 +457,31 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
                       </div>
                     </div>
 
-                    {/* Standard Pack Fields */}
+                    {/* Standard Pack Fields (no individual price) */}
                     {pack.type === 'standard' ? (
                       <>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div className="space-y-1.5">
-                            <label className="block text-xs font-medium text-[#94A3AD]">
-                              Select Studio Pack
-                            </label>
-                            {isLoadingPacks ? (
-                              <div className="h-9 bg-[#0C1013] border border-white/10 rounded-xs animate-pulse" />
-                            ) : (
-                              <select
-                                value={selectedStudioPack?.id || ''}
-                                onChange={(e) => handleSelectStudioPack(idx, e.target.value)}
-                                className="w-full bg-[#0C1013] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal cursor-pointer"
-                              >
-                                {!selectedStudioPack && (
-                                  <option value="">{pack.title || 'Choose a pack...'}</option>
-                                )}
-                                {studioPacks.map((sp) => (
-                                  <option key={sp.id} value={sp.id}>
-                                    {sp.title} {sp.subtitle ? `— ${sp.subtitle}` : ''}
-                                  </option>
-                                ))}
-                              </select>
-                            )}
-                          </div>
-
-                          <div className="space-y-1.5">
-                            <label className="block text-xs font-medium text-[#94A3AD]">
-                              Agreed Price / Tariff (Optional)
-                            </label>
-                            <input
-                              type="text"
-                              value={pack.price || ''}
-                              onChange={(e) => updatePackAt(idx, { price: e.target.value })}
-                              placeholder="e.g. 2 500 DT"
-                              className="w-full bg-[#0C1013] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal"
-                            />
-                          </div>
+                        <div className="space-y-1.5">
+                          <label className="block text-xs font-medium text-[#94A3AD]">
+                            Select Studio Pack
+                          </label>
+                          {isLoadingPacks ? (
+                            <div className="h-9 bg-[#0C1013] border border-white/10 rounded-xs animate-pulse" />
+                          ) : (
+                            <select
+                              value={selectedStudioPack?.id || ''}
+                              onChange={(e) => handleSelectStudioPack(idx, e.target.value)}
+                              className="w-full bg-[#0C1013] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal cursor-pointer"
+                            >
+                              {!selectedStudioPack && (
+                                <option value="">{pack.title || 'Choose a pack...'}</option>
+                              )}
+                              {studioPacks.map((sp) => (
+                                <option key={sp.id} value={sp.id}>
+                                  {sp.title} {sp.subtitle ? `— ${sp.subtitle}` : ''}
+                                </option>
+                              ))}
+                            </select>
+                          )}
                         </div>
 
                         {/* Quick Add-ons */}
@@ -506,8 +520,8 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
                           )}
                       </>
                     ) : (
-                      /* Custom Pack Fields */
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      /* Custom Pack Fields (no individual price) */
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <label className="block text-xs font-medium text-[#94A3AD]">
                             Custom Pack Name <span className="text-teal">*</span>
@@ -530,19 +544,6 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
                             value={pack.subtitle || ''}
                             onChange={(e) => updatePackAt(idx, { subtitle: e.target.value })}
                             placeholder="e.g. Soirée Complète"
-                            className="w-full bg-[#0C1013] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal"
-                          />
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <label className="block text-xs font-medium text-[#94A3AD]">
-                            Agreed Price (Optional)
-                          </label>
-                          <input
-                            type="text"
-                            value={pack.price || ''}
-                            onChange={(e) => updatePackAt(idx, { price: e.target.value })}
-                            placeholder="e.g. 3 200 DT"
                             className="w-full bg-[#0C1013] text-white placeholder:text-white/30 border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal"
                           />
                         </div>
@@ -618,6 +619,118 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Unified Final Price, Avance & Reste à Payer Box */}
+      {onPaymentChange && (
+        <div
+          className={`${
+            compact ? 'p-3.5' : 'p-4 sm:p-5'
+          } bg-[#141B1F] border border-teal/25 rounded-xs space-y-4`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
+            <div className="flex items-center gap-2">
+              <Wallet className="w-4 h-4 text-teal" />
+              <span className="text-xs font-mono uppercase tracking-wider text-teal font-semibold">
+                Prix Final &amp; Paiement
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {isFullyPaid && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal/15 border border-teal/40 text-[10px] font-mono text-teal font-semibold">
+                  <CheckCircle2 className="w-3 h-3" />
+                  <span>Soldé</span>
+                </span>
+              )}
+              <select
+                value={currency}
+                onChange={(e) => updatePaymentField({ currency: e.target.value })}
+                aria-label="Currency"
+                className="bg-[#0C1013] border border-white/10 rounded-xs px-2 py-1 text-[11px] font-mono text-white focus:outline-none focus:border-teal cursor-pointer"
+              >
+                <option value="DT">DT</option>
+                <option value="€">€ (EUR)</option>
+                <option value="$">$ (USD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            {/* Prix Final */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-[#94A3AD]">
+                Prix Final ({currency})
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={finalPrice ?? ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    updatePaymentField({
+                      finalPrice: val === '' ? undefined : Math.max(0, Number(val)),
+                    });
+                  }}
+                  placeholder="e.g. 4500"
+                  className="w-full bg-[#0C1013] text-white font-mono text-xs placeholder:text-white/25 border border-white/10 rounded-xs pl-3 pr-10 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#94A3AD] pointer-events-none">
+                  {currency}
+                </span>
+              </div>
+            </div>
+
+            {/* Avance */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-[#94A3AD]">
+                Avance ({currency})
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  min={0}
+                  step="any"
+                  value={advancePaid ?? ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    updatePaymentField({
+                      advancePaid: val === '' ? undefined : Math.max(0, Number(val)),
+                    });
+                  }}
+                  placeholder="e.g. 1500"
+                  className="w-full bg-[#0C1013] text-white font-mono text-xs placeholder:text-white/25 border border-white/10 rounded-xs pl-3 pr-10 py-2 focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                />
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono text-[#94A3AD] pointer-events-none">
+                  {currency}
+                </span>
+              </div>
+            </div>
+
+            {/* Reste à Payer (Auto-calculated) */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-[#94A3AD]">
+                Reste à Payer
+              </label>
+              <div
+                className={`w-full px-3 py-2 rounded-xs border font-mono text-xs font-semibold flex items-center justify-between ${
+                  isFullyPaid
+                    ? 'bg-teal/15 border-teal/40 text-teal'
+                    : hasAnyPrice
+                    ? 'bg-amber-500/10 border-amber-500/35 text-amber-300'
+                    : 'bg-[#0C1013]/70 border-white/10 text-[#94A3AD]/60'
+                }`}
+              >
+                <span>
+                  {hasAnyPrice ? formatMoney(remainingAmount, currency) : `— ${currency}`}
+                </span>
+                {isFullyPaid && <CheckCircle2 className="w-3.5 h-3.5 text-teal shrink-0" />}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

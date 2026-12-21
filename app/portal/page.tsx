@@ -34,7 +34,7 @@ export default async function ClientPortalPage() {
     // Fetch Gallery metadata
     const gallery = await Gallery.findById(session.galleryId)
       .select(
-        'coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory selectedPack selectedPacks contractFiles'
+        'coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory selectedPack selectedPacks payment contractFiles'
       )
       .lean();
 
@@ -189,10 +189,17 @@ export default async function ClientPortalPage() {
       eventLabel: p.eventLabel || '',
       title: p.title,
       subtitle: p.subtitle || '',
-      price: p.price || '',
       features: Array.isArray(p.features) ? p.features : [],
       notes: p.notes || '',
     }));
+
+    const payment = gallery?.payment
+      ? {
+          finalPrice: gallery.payment.finalPrice,
+          advancePaid: gallery.payment.advancePaid,
+          currency: gallery.payment.currency || 'DT',
+        }
+      : null;
 
     const contractFiles = (gallery?.contractFiles || []).map((f: any) => {
       const fileId = f._id ? f._id.toString() : '';
@@ -219,6 +226,7 @@ export default async function ClientPortalPage() {
           reachedAt: h.reachedAt ? new Date(h.reachedAt).toISOString() : new Date().toISOString(),
         }))}
         selectedPacks={selectedPacks}
+        payment={payment}
         contractFiles={contractFiles}
         initialMedia={mediaList}
         initialLocked={isPrintLocked}
@@ -239,6 +247,7 @@ export default async function ClientPortalPage() {
       productionStage="files_uploaded"
       stageHistory={[]}
       selectedPacks={[]}
+      payment={null}
       contractFiles={[]}
       initialMedia={mediaList}
       initialLocked={isPrintLocked}

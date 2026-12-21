@@ -52,6 +52,38 @@ function sanitizeClientPacks(rawList: any) {
     .slice(0, 20);
 }
 
+function sanitizeClientPayment(raw: any) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const parsedFinal =
+    raw.finalPrice === '' || raw.finalPrice === null || raw.finalPrice === undefined
+      ? undefined
+      : Number(raw.finalPrice);
+  const parsedAdvance =
+    raw.advancePaid === '' || raw.advancePaid === null || raw.advancePaid === undefined
+      ? undefined
+      : Number(raw.advancePaid);
+
+  const finalPrice =
+    typeof parsedFinal === 'number' && !isNaN(parsedFinal) && parsedFinal >= 0
+      ? Math.round(parsedFinal * 100) / 100
+      : undefined;
+  const advancePaid =
+    typeof parsedAdvance === 'number' && !isNaN(parsedAdvance) && parsedAdvance >= 0
+      ? Math.round(parsedAdvance * 100) / 100
+      : undefined;
+
+  if (finalPrice === undefined && advancePaid === undefined) {
+    return undefined;
+  }
+
+  const currency = sanitizeString(raw.currency, 12) || 'DT';
+  return {
+    finalPrice,
+    advancePaid,
+    currency,
+  };
+}
+
 function serializeContractFiles(galleryId: string, files: any[] = []) {
   return (files || []).map((f: any) => {
     const fileId = f._id ? f._id.toString() : '';
@@ -115,6 +147,7 @@ export async function GET(
         stageHistory: gallery.stageHistory || [],
         selectedPack: normalizedPacks[0] || null,
         selectedPacks: normalizedPacks,
+        payment: gallery.payment || null,
         contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         mediaCount,
         printCount: printSelection?.mediaItemIds?.length || 0,
@@ -157,6 +190,7 @@ export async function PATCH(
       productionStage,
       selectedPack,
       selectedPacks,
+      payment,
       expirationDate,
       guestPin,
       guestLinkToken,
@@ -216,6 +250,10 @@ export async function PATCH(
         gallery.selectedPack = cleaned;
         gallery.selectedPacks = cleaned ? [cleaned] : [];
       }
+    }
+
+    if (payment !== undefined) {
+      gallery.payment = payment === null ? undefined : sanitizeClientPayment(payment);
     }
 
     if (photoLimit !== undefined) {
@@ -294,6 +332,7 @@ export async function PATCH(
         stageHistory: gallery.stageHistory || [],
         selectedPack: savedPacks[0] || null,
         selectedPacks: savedPacks,
+        payment: gallery.payment || null,
         contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         expirationDate: gallery.expirationDate,
         guestPin: gallery.guestPin,

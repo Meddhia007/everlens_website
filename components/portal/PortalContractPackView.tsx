@@ -16,6 +16,8 @@ import {
   BookOpen,
   ShieldCheck,
   Calendar,
+  Wallet,
+  CheckCircle2,
 } from 'lucide-react';
 
 export interface PortalPackData {
@@ -24,9 +26,14 @@ export interface PortalPackData {
   eventLabel?: string;
   title: string;
   subtitle?: string;
-  price?: string;
   features: string[];
   notes?: string;
+}
+
+export interface PortalPaymentData {
+  finalPrice?: number;
+  advancePaid?: number;
+  currency?: string;
 }
 
 export interface PortalContractFile {
@@ -43,6 +50,7 @@ export interface PortalContractFile {
 interface PortalContractPackViewProps {
   coupleNames: string;
   selectedPacks: PortalPackData[];
+  payment?: PortalPaymentData | null;
   contractFiles: PortalContractFile[];
   photoLimit: number;
 }
@@ -54,15 +62,32 @@ function formatBytes(bytes?: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+function formatAmount(amount?: number, currency: string = 'DT'): string {
+  if (amount === undefined || amount === null || isNaN(amount)) return `0 ${currency}`;
+  return `${amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} ${currency}`;
+}
+
 export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
   coupleNames,
   selectedPacks,
+  payment = null,
   contractFiles,
   photoLimit,
 }) => {
   const [previewFile, setPreviewFile] = useState<PortalContractFile | null>(null);
   const imageFiles = contractFiles.filter((f) => f.fileType === 'image');
   const packs = Array.isArray(selectedPacks) ? selectedPacks : [];
+
+  const hasPayment =
+    payment && (payment.finalPrice !== undefined || payment.advancePaid !== undefined);
+  const currency = payment?.currency || 'DT';
+  const finalPrice = payment?.finalPrice ?? 0;
+  const advancePaid = payment?.advancePaid ?? 0;
+  const remainingAmount = Math.max(0, finalPrice - advancePaid);
+  const isFullyPaid =
+    typeof payment?.finalPrice === 'number' && payment.finalPrice > 0 && remainingAmount === 0;
+  const paidPercent =
+    finalPrice > 0 ? Math.min(100, Math.round((advancePaid / finalPrice) * 100)) : 0;
 
   const handleNavigateImage = (dir: -1 | 1) => {
     if (!previewFile || previewFile.fileType !== 'image' || imageFiles.length < 2) return;
@@ -84,7 +109,7 @@ export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
             Pack &amp; Contract
           </h2>
           <p className="text-sm font-sans text-[#F4F7F8]/60">
-            Your selected wedding package details and signed studio agreement for {coupleNames}.
+            Your selected wedding package details, payment summary, and signed studio contract for {coupleNames}.
           </p>
         </div>
 
@@ -169,17 +194,6 @@ export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
                     )}
                   </div>
                 </div>
-
-                {pack.price && (
-                  <div className="px-4 py-2 rounded-xs bg-[#182024] border border-[#01A8B5]/30 text-left sm:text-right shrink-0">
-                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F4F7F8]/50">
-                      Agreed Package
-                    </span>
-                    <span className="font-serif text-lg text-[#01A8B5] font-medium">
-                      {pack.price}
-                    </span>
-                  </div>
-                )}
               </div>
 
               {/* Included Deliverables */}
@@ -219,6 +233,98 @@ export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
               )}
             </div>
           ))}
+        </div>
+      )}
+
+      {/* 1b. UNIFIED PAYMENT SUMMARY (Prix Final / Avance / Reste à Payer) */}
+      {hasPayment && (
+        <div className="bg-[#111619] border border-[#01A8B5]/25 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F4F7F8]/10 pb-5">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-[#01A8B5]">
+                <Wallet className="w-4 h-4" />
+                <span className="text-[11px] font-sans tracking-[0.2em] uppercase font-semibold">
+                  Paiement &amp; Solde
+                </span>
+              </div>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium tracking-tight">
+                Récapitulatif Financier
+              </h3>
+            </div>
+
+            {isFullyPaid ? (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#01A8B5]/15 border border-[#01A8B5]/40 text-xs font-semibold text-[#01A8B5] self-start sm:self-auto shrink-0">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Soldé</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/35 text-xs font-medium text-amber-300 self-start sm:self-auto shrink-0">
+                <span>Reste à payer: {formatAmount(remainingAmount, currency)}</span>
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Prix Final */}
+            <div className="p-5 rounded-xs bg-[#182024] border border-[#F4F7F8]/10 space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#F4F7F8]/55">
+                Prix Final
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium">
+                {formatAmount(finalPrice, currency)}
+              </p>
+            </div>
+
+            {/* Avance */}
+            <div className="p-5 rounded-xs bg-[#182024] border border-[#01A8B5]/25 space-y-1">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#01A8B5]">
+                Avance Payée
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl text-[#01A8B5] font-medium">
+                {formatAmount(advancePaid, currency)}
+              </p>
+            </div>
+
+            {/* Reste à Payer */}
+            <div
+              className={`p-5 rounded-xs border space-y-1 ${
+                isFullyPaid
+                  ? 'bg-[#01A8B5]/10 border-[#01A8B5]/40'
+                  : 'bg-amber-500/10 border-amber-500/35'
+              }`}
+            >
+              <span
+                className={`text-[11px] font-mono uppercase tracking-wider ${
+                  isFullyPaid ? 'text-[#01A8B5]' : 'text-amber-300'
+                }`}
+              >
+                Reste à Payer
+              </span>
+              <p
+                className={`font-serif text-2xl sm:text-3xl font-medium ${
+                  isFullyPaid ? 'text-[#01A8B5]' : 'text-amber-200'
+                }`}
+              >
+                {formatAmount(remainingAmount, currency)}
+              </p>
+            </div>
+          </div>
+
+          {/* Payment Progress Bar */}
+          {finalPrice > 0 && (
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between text-xs font-mono text-[#F4F7F8]/60">
+                <span>Progression du paiement</span>
+                <span className="text-[#01A8B5] font-semibold">{paidPercent}%</span>
+              </div>
+              <div className="w-full h-2 rounded-full bg-[#182024] overflow-hidden border border-[#F4F7F8]/[0.06]">
+                <div
+                  className="h-full bg-[#01A8B5] transition-all duration-500 rounded-full"
+                  style={{ width: `${paidPercent}%` }}
+                />
+              </div>
+            </div>
+          )}
         </div>
       )}
 

@@ -6,7 +6,11 @@ import { useRouter } from 'next/navigation';
 import { AdminNavbar } from '@/components/admin/AdminNavbar';
 import { Button } from '@/components/Button';
 import { StatusDot } from '@/components/admin/StatusDot';
-import { ClientPackSelector, ClientPackData } from '@/components/admin/ClientPackSelector';
+import {
+  ClientPackSelector,
+  ClientPackData,
+  ClientPaymentData,
+} from '@/components/admin/ClientPackSelector';
 import { uploadContractFilesToGallery } from '@/components/admin/ContractManager';
 import { GalleryStatus } from '@/models/Gallery';
 import {
@@ -37,6 +41,7 @@ export default function CreateGalleryPage() {
   const [status, setStatus] = useState<GalleryStatus>('draft');
   const [expirationDate, setExpirationDate] = useState('');
   const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
+  const [payment, setPayment] = useState<ClientPaymentData | null>(null);
   const [pendingContractFiles, setPendingContractFiles] = useState<File[]>([]);
 
   // Guest settings
@@ -139,6 +144,7 @@ export default function CreateGalleryPage() {
           photoLimit,
           status,
           selectedPacks: selectedPacks.length > 0 ? selectedPacks : undefined,
+          payment: payment || undefined,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -335,7 +341,12 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <span>Wedding Pack(s) &amp; Client Contract (Optional)</span>
               </h2>
 
-              <ClientPackSelector value={selectedPacks} onChange={setSelectedPacks} />
+              <ClientPackSelector
+                value={selectedPacks}
+                onChange={setSelectedPacks}
+                payment={payment}
+                onPaymentChange={setPayment}
+              />
 
               <div className="space-y-2 pt-2">
                 <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3AD]">

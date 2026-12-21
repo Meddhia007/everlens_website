@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Image as ImageIcon, PlayCircle, BookOpen, ArrowRight, Check, Package, FileText, Sparkles } from 'lucide-react';
+import { Image as ImageIcon, PlayCircle, BookOpen, ArrowRight, Check, Package, FileText, Sparkles, Wallet } from 'lucide-react';
 import { formatEditorialDate } from '@/lib/date';
-import { PortalPackData } from './PortalContractPackView';
+import { PortalPackData, PortalPaymentData } from './PortalContractPackView';
 
 import { GalleryCategoryMeta } from '@/lib/categories';
 
@@ -71,6 +71,7 @@ interface PortalHomeViewProps {
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
   selectedPacks?: PortalPackData[];
+  payment?: PortalPaymentData | null;
   contractCount?: number;
   clientCategories?: GalleryCategoryMeta[];
   onSelectCategory?: (categorySlug: string) => void;
@@ -91,6 +92,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
   productionStage = 'files_uploaded',
   stageHistory = [],
   selectedPacks = [],
+  payment = null,
   contractCount = 0,
   clientCategories = [],
   onSelectCategory,
@@ -429,11 +431,28 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                   ? 'Personalized Pack'
                   : 'Your Wedding Pack'}
               </span>
-              {selectedPacks.length === 1 && selectedPacks[0]?.price && (
-                <span className="px-2 py-0.5 rounded-full bg-[#182024] border border-[#01A8B5]/30 text-[11px] font-mono text-[#01A8B5]">
-                  {selectedPacks[0].price}
-                </span>
-              )}
+              {payment && (payment.finalPrice !== undefined || payment.advancePaid !== undefined) && (() => {
+                const curr = payment.currency || 'DT';
+                const rem = Math.max(0, (payment.finalPrice ?? 0) - (payment.advancePaid ?? 0));
+                const paid = typeof payment.finalPrice === 'number' && payment.finalPrice > 0 && rem === 0;
+                return (
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-mono ${
+                      paid
+                        ? 'bg-[#01A8B5]/15 border-[#01A8B5]/40 text-[#01A8B5]'
+                        : 'bg-amber-500/10 border-amber-500/35 text-amber-300'
+                    }`}
+                  >
+                    <Wallet className="w-3 h-3" />
+                    <span>
+                      {payment.finalPrice !== undefined
+                        ? `${payment.finalPrice.toLocaleString('fr-FR')} ${curr}`
+                        : ''}
+                      {paid ? ' · Soldé' : ` · Reste: ${rem.toLocaleString('fr-FR')} ${curr}`}
+                    </span>
+                  </span>
+                );
+              })()}
             </div>
 
             <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">
@@ -457,7 +476,6 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
                     {p.eventLabel && (
                       <span className="text-[#F4F7F8]/60">· {p.eventLabel}</span>
                     )}
-                    {p.price && <span className="font-mono text-[#F4F7F8]/50">({p.price})</span>}
                   </span>
                 ))}
               </div>

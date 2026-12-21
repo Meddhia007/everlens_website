@@ -68,6 +68,7 @@ export async function GET(request: NextRequest) {
         stageHistory: g.stageHistory || [],
         selectedPack: packs[0] || undefined,
         selectedPacks: packs,
+        payment: g.payment || undefined,
         contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
         mediaCount: mediaCountMap.get(g._id.toString()) || 0,
         printCount: printMap.get(g._id.toString())?.count || 0,
@@ -93,7 +94,6 @@ function sanitizeClientPack(raw: any) {
   const packId = sanitizeString(raw.packId, 64) || undefined;
   const eventLabel = sanitizeString(raw.eventLabel, 100);
   const subtitle = sanitizeString(raw.subtitle, 160);
-  const price = sanitizeString(raw.price, 80);
   const notes = sanitizeString(raw.notes, 1000);
   const features: string[] = Array.isArray(raw.features)
     ? raw.features
@@ -108,7 +108,7 @@ function sanitizeClientPack(raw: any) {
     eventLabel,
     title,
     subtitle,
-    price,
+    price: '',
     features,
     notes,
   };
@@ -123,6 +123,38 @@ function sanitizeClientPacks(rawList: any, fallbackSingle?: any) {
   }
   const single = sanitizeClientPack(fallbackSingle);
   return single ? [single] : [];
+}
+
+function sanitizeClientPayment(raw: any) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const parsedFinal =
+    raw.finalPrice === '' || raw.finalPrice === null || raw.finalPrice === undefined
+      ? undefined
+      : Number(raw.finalPrice);
+  const parsedAdvance =
+    raw.advancePaid === '' || raw.advancePaid === null || raw.advancePaid === undefined
+      ? undefined
+      : Number(raw.advancePaid);
+
+  const finalPrice =
+    typeof parsedFinal === 'number' && !isNaN(parsedFinal) && parsedFinal >= 0
+      ? Math.round(parsedFinal * 100) / 100
+      : undefined;
+  const advancePaid =
+    typeof parsedAdvance === 'number' && !isNaN(parsedAdvance) && parsedAdvance >= 0
+      ? Math.round(parsedAdvance * 100) / 100
+      : undefined;
+
+  if (finalPrice === undefined && advancePaid === undefined) {
+    return undefined;
+  }
+
+  const currency = sanitizeString(raw.currency, 12) || 'DT';
+  return {
+    finalPrice,
+    advancePaid,
+    currency,
+  };
 }
 
 // POST: Create a new gallery
@@ -143,6 +175,7 @@ export async function POST(request: NextRequest) {
       productionStage = 'files_uploaded',
       selectedPack,
       selectedPacks,
+      payment,
       expirationDate,
       password,
       guestPin,
@@ -156,6 +189,7 @@ export async function POST(request: NextRequest) {
     const cleanGuestLinkToken = sanitizeString(guestLinkToken, 100);
     const cleanPassword = sanitizeString(password, 100);
     const cleanSelectedPacks = sanitizeClientPacks(selectedPacks, selectedPack);
+    const cleanPayment = sanitizeClientPayment(payment);
 
     const parsedPhotoLimit =
       typeof photoLimit === 'number' && photoLimit > 0
@@ -220,6 +254,7 @@ export async function POST(request: NextRequest) {
       stageHistory: [{ stage: initialStage, reachedAt: new Date() }],
       selectedPack: cleanSelectedPacks[0] || undefined,
       selectedPacks: cleanSelectedPacks,
+      payment: cleanPayment,
       contractFiles: [],
       expirationDate: calculatedExpiry,
       guestPin: assignedGuestPin,
@@ -240,6 +275,7 @@ export async function POST(request: NextRequest) {
           stageHistory: gallery.stageHistory || [],
           selectedPack: cleanSelectedPacks[0] || undefined,
           selectedPacks: cleanSelectedPacks,
+          payment: gallery.payment || undefined,
           contractFiles: [],
           expirationDate: gallery.expirationDate,
           guestPin: gallery.guestPin,
