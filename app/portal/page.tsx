@@ -34,7 +34,7 @@ export default async function ClientPortalPage() {
     // Fetch Gallery metadata
     const gallery = await Gallery.findById(session.galleryId)
       .select(
-        'coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory selectedPack contractFiles'
+        'coupleNames weddingDate status expirationDate photoLimit productionStage stageHistory selectedPack selectedPacks contractFiles'
       )
       .lean();
 
@@ -176,17 +176,23 @@ export default async function ClientPortalPage() {
       completedAt: req.completedAt ? new Date(req.completedAt).toISOString() : undefined,
     }));
 
-    const selectedPack = gallery?.selectedPack
-      ? {
-          type: gallery.selectedPack.type === 'custom' ? ('custom' as const) : ('standard' as const),
-          packId: gallery.selectedPack.packId || undefined,
-          title: gallery.selectedPack.title,
-          subtitle: gallery.selectedPack.subtitle || '',
-          price: gallery.selectedPack.price || '',
-          features: Array.isArray(gallery.selectedPack.features) ? gallery.selectedPack.features : [],
-          notes: gallery.selectedPack.notes || '',
-        }
-      : null;
+    const rawPacks =
+      Array.isArray(gallery?.selectedPacks) && gallery.selectedPacks.length > 0
+        ? gallery.selectedPacks
+        : gallery?.selectedPack
+        ? [gallery.selectedPack]
+        : [];
+
+    const selectedPacks = rawPacks.map((p: any) => ({
+      type: p.type === 'custom' ? ('custom' as const) : ('standard' as const),
+      packId: p.packId || undefined,
+      eventLabel: p.eventLabel || '',
+      title: p.title,
+      subtitle: p.subtitle || '',
+      price: p.price || '',
+      features: Array.isArray(p.features) ? p.features : [],
+      notes: p.notes || '',
+    }));
 
     const contractFiles = (gallery?.contractFiles || []).map((f: any) => {
       const fileId = f._id ? f._id.toString() : '';
@@ -212,7 +218,7 @@ export default async function ClientPortalPage() {
           stage: h.stage,
           reachedAt: h.reachedAt ? new Date(h.reachedAt).toISOString() : new Date().toISOString(),
         }))}
-        selectedPack={selectedPack}
+        selectedPacks={selectedPacks}
         contractFiles={contractFiles}
         initialMedia={mediaList}
         initialLocked={isPrintLocked}
@@ -232,7 +238,7 @@ export default async function ClientPortalPage() {
       photoLimit={50}
       productionStage="files_uploaded"
       stageHistory={[]}
-      selectedPack={null}
+      selectedPacks={[]}
       contractFiles={[]}
       initialMedia={mediaList}
       initialLocked={isPrintLocked}

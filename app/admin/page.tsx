@@ -154,13 +154,17 @@ export default async function AdminDashboardPage() {
       clientEmail: g.clientEmail,
       status: g.status,
       photoLimit: g.photoLimit ?? 50,
-      selectedPack: g.selectedPack
-        ? {
-            type: g.selectedPack.type,
-            title: g.selectedPack.title,
-            price: g.selectedPack.price,
-          }
-        : null,
+      selectedPacks: (Array.isArray(g.selectedPacks) && g.selectedPacks.length > 0
+        ? g.selectedPacks
+        : g.selectedPack
+        ? [g.selectedPack]
+        : []
+      ).map((p: any) => ({
+        type: p.type,
+        eventLabel: p.eventLabel || '',
+        title: p.title,
+        price: p.price || '',
+      })),
       contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
       expirationDate: g.expirationDate ? new Date(g.expirationDate).toISOString() : undefined,
       guestPin: g.guestPin,

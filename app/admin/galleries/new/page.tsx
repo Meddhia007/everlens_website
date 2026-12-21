@@ -36,7 +36,7 @@ export default function CreateGalleryPage() {
   const [photoLimit, setPhotoLimit] = useState<number>(50);
   const [status, setStatus] = useState<GalleryStatus>('draft');
   const [expirationDate, setExpirationDate] = useState('');
-  const [selectedPack, setSelectedPack] = useState<ClientPackData | null>(null);
+  const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
   const [pendingContractFiles, setPendingContractFiles] = useState<File[]>([]);
 
   // Guest settings
@@ -138,7 +138,7 @@ export default function CreateGalleryPage() {
           password,
           photoLimit,
           status,
-          selectedPack: selectedPack || undefined,
+          selectedPacks: selectedPacks.length > 0 ? selectedPacks : undefined,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -328,14 +328,14 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               </div>
             </div>
 
-            {/* 1b. Chosen Pack / Personalized Pack & Contract */}
+            {/* 1b. Chosen Pack(s) / Personalized Pack & Contract */}
             <div className="space-y-4">
               <h2 className="text-xs font-mono uppercase tracking-wider text-teal font-semibold border-b border-white/[0.08] pb-2 flex items-center gap-1.5">
                 <Package className="w-3.5 h-3.5" />
-                <span>Wedding Pack &amp; Client Contract (Optional)</span>
+                <span>Wedding Pack(s) &amp; Client Contract (Optional)</span>
               </h2>
 
-              <ClientPackSelector value={selectedPack} onChange={setSelectedPack} />
+              <ClientPackSelector value={selectedPacks} onChange={setSelectedPacks} />
 
               <div className="space-y-2 pt-2">
                 <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3AD]">

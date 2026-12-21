@@ -28,9 +28,16 @@ export interface GalleryListItem {
   photoLimit?: number;
   selectedPack?: {
     type: 'standard' | 'custom';
+    eventLabel?: string;
     title: string;
     price?: string;
   } | null;
+  selectedPacks?: Array<{
+    type: 'standard' | 'custom';
+    eventLabel?: string;
+    title: string;
+    price?: string;
+  }>;
   contractCount?: number;
   expirationDate?: string;
   guestPin?: string;
@@ -297,24 +304,42 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                       >
                         {gallery.coupleNames}
                       </Link>
-                      {(gallery.selectedPack?.title || (gallery.contractCount ?? 0) > 0) && (
-                        <div className="flex flex-wrap items-center gap-1.5 mt-1">
-                          {gallery.selectedPack?.title && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-teal/10 border border-teal/25 text-[10px] font-mono text-teal">
-                              <Package className="w-2.5 h-2.5" />
-                              <span>{gallery.selectedPack.title}</span>
-                            </span>
-                          )}
-                          {(gallery.contractCount ?? 0) > 0 && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-white/5 border border-white/10 text-[10px] font-mono text-[#94A3AD]">
-                              <FileText className="w-2.5 h-2.5 text-teal" />
-                              <span>
-                                {gallery.contractCount} {gallery.contractCount === 1 ? 'contract' : 'contracts'}
+                      {(() => {
+                        const rowPacks =
+                          gallery.selectedPacks && gallery.selectedPacks.length > 0
+                            ? gallery.selectedPacks
+                            : gallery.selectedPack
+                            ? [gallery.selectedPack]
+                            : [];
+                        if (rowPacks.length === 0 && (gallery.contractCount ?? 0) === 0) {
+                          return null;
+                        }
+                        return (
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                            {rowPacks.map((pack, pIdx) => (
+                              <span
+                                key={`${pack.title}-${pIdx}`}
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-teal/10 border border-teal/25 text-[10px] font-mono text-teal"
+                              >
+                                <Package className="w-2.5 h-2.5" />
+                                <span>
+                                  {pack.title}
+                                  {pack.eventLabel ? ` · ${pack.eventLabel}` : ''}
+                                </span>
                               </span>
-                            </span>
-                          )}
-                        </div>
-                      )}
+                            ))}
+                            {(gallery.contractCount ?? 0) > 0 && (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs bg-white/5 border border-white/10 text-[10px] font-mono text-[#94A3AD]">
+                                <FileText className="w-2.5 h-2.5 text-teal" />
+                                <span>
+                                  {gallery.contractCount}{' '}
+                                  {gallery.contractCount === 1 ? 'contract' : 'contracts'}
+                                </span>
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </td>
 
                     {/* Wedding Date */}

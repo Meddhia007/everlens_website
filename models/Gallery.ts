@@ -21,6 +21,7 @@ export type ClientPackType = 'standard' | 'custom';
 export interface IClientPack {
   type: ClientPackType;
   packId?: string;
+  eventLabel?: string;
   title: string;
   subtitle?: string;
   price?: string;
@@ -48,6 +49,7 @@ export interface IGallery extends Document {
   productionStage: ProductionStage;
   stageHistory: IStageHistoryItem[];
   selectedPack?: IClientPack;
+  selectedPacks?: IClientPack[];
   contractFiles?: IContractFile[];
   expirationDate?: Date;
   guestPin?: string;
@@ -67,6 +69,11 @@ const ClientPackSchema = new Schema<IClientPack>(
     },
     packId: {
       type: String,
+      trim: true,
+    },
+    eventLabel: {
+      type: String,
+      default: '',
       trim: true,
     },
     title: {
@@ -189,6 +196,10 @@ const GallerySchema = new Schema<IGallery>(
     selectedPack: {
       type: ClientPackSchema,
       default: undefined,
+    },
+    selectedPacks: {
+      type: [ClientPackSchema],
+      default: [],
     },
     contractFiles: {
       type: [ContractFileSchema],

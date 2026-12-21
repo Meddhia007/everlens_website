@@ -15,11 +15,13 @@ import {
   ChevronRight,
   BookOpen,
   ShieldCheck,
+  Calendar,
 } from 'lucide-react';
 
 export interface PortalPackData {
   type: 'standard' | 'custom';
   packId?: string;
+  eventLabel?: string;
   title: string;
   subtitle?: string;
   price?: string;
@@ -40,7 +42,7 @@ export interface PortalContractFile {
 
 interface PortalContractPackViewProps {
   coupleNames: string;
-  selectedPack?: PortalPackData | null;
+  selectedPacks: PortalPackData[];
   contractFiles: PortalContractFile[];
   photoLimit: number;
 }
@@ -54,12 +56,13 @@ function formatBytes(bytes?: number): string {
 
 export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
   coupleNames,
-  selectedPack,
+  selectedPacks,
   contractFiles,
   photoLimit,
 }) => {
   const [previewFile, setPreviewFile] = useState<PortalContractFile | null>(null);
   const imageFiles = contractFiles.filter((f) => f.fileType === 'image');
+  const packs = Array.isArray(selectedPacks) ? selectedPacks : [];
 
   const handleNavigateImage = (dir: -1 | 1) => {
     if (!previewFile || previewFile.fileType !== 'image' || imageFiles.length < 2) return;
@@ -72,115 +75,152 @@ export const PortalContractPackView: React.FC<PortalContractPackViewProps> = ({
   return (
     <section className="space-y-10 animate-hero-content text-left">
       {/* Section Header */}
-      <div className="space-y-1.5 border-b border-[#F4F7F8]/10 pb-6">
-        <p className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
-          Booking Summary &amp; Documents
-        </p>
-        <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F7F8] font-medium tracking-tight">
-          Pack &amp; Contract
-        </h2>
-        <p className="text-sm font-sans text-[#F4F7F8]/60">
-          Your selected wedding package details and signed studio agreement for {coupleNames}.
-        </p>
-      </div>
-
-      {/* 1. CHOSEN / PERSONALIZED PACK CARD */}
-      <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#F4F7F8]/10 pb-5">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 text-[11px] font-sans uppercase tracking-wider text-[#01A8B5] font-semibold">
-              {selectedPack?.type === 'custom' ? (
-                <>
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Personalized Pack</span>
-                </>
-              ) : (
-                <>
-                  <Package className="w-3.5 h-3.5" />
-                  <span>Chosen Wedding Pack</span>
-                </>
-              )}
-            </div>
-
-            {selectedPack ? (
-              <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium tracking-tight">
-                  {selectedPack.title}
-                </h3>
-                {selectedPack.subtitle && (
-                  <p className="text-sm font-sans text-[#F4F7F8]/65 mt-0.5">
-                    {selectedPack.subtitle}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div>
-                <h3 className="font-serif text-2xl text-[#F4F7F8] font-medium">
-                  Wedding Package Details
-                </h3>
-                <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/55 mt-1">
-                  Your package details will appear here once finalized by DNA Weddings.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
-            {selectedPack?.price && (
-              <div className="px-4 py-2 rounded-xs bg-[#182024] border border-[#01A8B5]/30 text-right">
-                <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F4F7F8]/50">
-                  Agreed Package
-                </span>
-                <span className="font-serif text-lg text-[#01A8B5] font-medium">
-                  {selectedPack.price}
-                </span>
-              </div>
-            )}
-
-            <div className="inline-flex items-center gap-1.5 text-xs font-sans text-[#F4F7F8]/65">
-              <BookOpen className="w-3.5 h-3.5 text-[#01A8B5]" />
-              <span>Album Selection Limit:</span>
-              <strong className="text-[#F4F7F8]">{photoLimit} photos</strong>
-            </div>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#F4F7F8]/10 pb-6">
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
+            Booking Summary &amp; Documents
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#F4F7F8] font-medium tracking-tight">
+            Pack &amp; Contract
+          </h2>
+          <p className="text-sm font-sans text-[#F4F7F8]/60">
+            Your selected wedding package details and signed studio agreement for {coupleNames}.
+          </p>
         </div>
 
-        {/* Included Deliverables */}
-        {selectedPack && selectedPack.features && selectedPack.features.length > 0 && (
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-[#01A8B5]">
-              Included in Your Pack
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {selectedPack.features.map((feature, idx) => (
-                <div
-                  key={`${feature}-${idx}`}
-                  className="flex items-start gap-2.5 p-3 rounded-xs bg-[#182024]/70 border border-[#F4F7F8]/[0.06]"
-                >
-                  <div className="w-5 h-5 rounded-full bg-[#01A8B5]/15 border border-[#01A8B5]/30 flex items-center justify-center text-[#01A8B5] shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 stroke-[2.5]" />
-                  </div>
-                  <span className="text-sm font-sans text-[#F4F7F8]/90 leading-snug">
-                    {feature}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Custom Pack Notes */}
-        {selectedPack?.notes && (
-          <div className="p-4 rounded-xs bg-[#182024]/50 border-l-2 border-[#01A8B5] space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#01A8B5]">
-              Studio Notes &amp; Details
-            </span>
-            <p className="text-sm font-sans text-[#F4F7F8]/80 whitespace-pre-line leading-relaxed">
-              {selectedPack.notes}
-            </p>
-          </div>
-        )}
+        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xs bg-[#111619] border border-[#F4F7F8]/10 text-xs font-sans text-[#F4F7F8]/70 self-start sm:self-auto shrink-0">
+          <BookOpen className="w-3.5 h-3.5 text-[#01A8B5]" />
+          <span>Album Selection Limit:</span>
+          <strong className="text-[#F4F7F8]">{photoLimit} photos</strong>
+        </div>
       </div>
+
+      {/* 1. CHOSEN / PERSONALIZED PACK(S) */}
+      {packs.length === 0 ? (
+        <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-3 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 text-[11px] font-sans uppercase tracking-wider text-[#01A8B5] font-semibold">
+            <Package className="w-3.5 h-3.5" />
+            <span>Wedding Package</span>
+          </div>
+          <h3 className="font-serif text-2xl text-[#F4F7F8] font-medium">
+            Wedding Package Details
+          </h3>
+          <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/55">
+            Your package details will appear here once finalized by DNA Weddings.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          {packs.length > 1 && (
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#01A8B5]">
+                {packs.length} Booked Wedding Packs
+              </span>
+              <span className="text-xs font-sans text-[#F4F7F8]/55">
+                Multi-night / Multi-celebration coverage
+              </span>
+            </div>
+          )}
+
+          {packs.map((pack, packIdx) => (
+            <div
+              key={`${pack.title}-${packIdx}`}
+              className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#F4F7F8]/10 pb-5">
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/30 text-[11px] font-sans uppercase tracking-wider text-[#01A8B5] font-semibold">
+                      {pack.type === 'custom' ? (
+                        <>
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>Personalized Pack</span>
+                        </>
+                      ) : (
+                        <>
+                          <Package className="w-3.5 h-3.5" />
+                          <span>Chosen Wedding Pack</span>
+                        </>
+                      )}
+                    </div>
+
+                    {pack.eventLabel && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#182024] border border-[#F4F7F8]/15 text-[11px] font-sans uppercase tracking-wider text-[#F4F7F8] font-medium">
+                        <Calendar className="w-3 h-3 text-[#01A8B5]" />
+                        <span>{pack.eventLabel}</span>
+                      </span>
+                    )}
+
+                    {packs.length > 1 && (
+                      <span className="text-[11px] font-mono text-[#F4F7F8]/45">
+                        Pack {packIdx + 1} of {packs.length}
+                      </span>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-medium tracking-tight">
+                      {pack.title}
+                    </h3>
+                    {pack.subtitle && (
+                      <p className="text-sm font-sans text-[#F4F7F8]/65 mt-0.5">
+                        {pack.subtitle}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {pack.price && (
+                  <div className="px-4 py-2 rounded-xs bg-[#182024] border border-[#01A8B5]/30 text-left sm:text-right shrink-0">
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#F4F7F8]/50">
+                      Agreed Package
+                    </span>
+                    <span className="font-serif text-lg text-[#01A8B5] font-medium">
+                      {pack.price}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Included Deliverables */}
+              {pack.features && pack.features.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-[#01A8B5]">
+                    Included in This Pack
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {pack.features.map((feature, idx) => (
+                      <div
+                        key={`${feature}-${idx}`}
+                        className="flex items-start gap-2.5 p-3 rounded-xs bg-[#182024]/70 border border-[#F4F7F8]/[0.06]"
+                      >
+                        <div className="w-5 h-5 rounded-full bg-[#01A8B5]/15 border border-[#01A8B5]/30 flex items-center justify-center text-[#01A8B5] shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 stroke-[2.5]" />
+                        </div>
+                        <span className="text-sm font-sans text-[#F4F7F8]/90 leading-snug">
+                          {feature}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Pack Notes */}
+              {pack.notes && (
+                <div className="p-4 rounded-xs bg-[#182024]/50 border-l-2 border-[#01A8B5] space-y-1">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#01A8B5]">
+                    Studio Notes &amp; Details
+                  </span>
+                  <p className="text-sm font-sans text-[#F4F7F8]/80 whitespace-pre-line leading-relaxed">
+                    {pack.notes}
+                  </p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* 2. CLIENT CONTRACT DOCUMENTS (PDF & IMAGES) */}
       <div className="bg-[#111619] border border-[#F4F7F8]/10 rounded-xs p-6 sm:p-8 space-y-6 shadow-sm">

@@ -21,6 +21,7 @@ function sanitizeClientPack(raw: any) {
   if (!title) return undefined;
   const type: 'standard' | 'custom' = raw.type === 'custom' ? 'custom' : 'standard';
   const packId = sanitizeString(raw.packId, 64) || undefined;
+  const eventLabel = sanitizeString(raw.eventLabel, 100);
   const subtitle = sanitizeString(raw.subtitle, 160);
   const price = sanitizeString(raw.price, 80);
   const notes = sanitizeString(raw.notes, 1000);
@@ -34,12 +35,21 @@ function sanitizeClientPack(raw: any) {
   return {
     type,
     packId,
+    eventLabel,
     title,
     subtitle,
     price,
     features,
     notes,
   };
+}
+
+function sanitizeClientPacks(rawList: any) {
+  if (!Array.isArray(rawList)) return [];
+  return rawList
+    .map((item) => sanitizeClientPack(item))
+    .filter((p): p is NonNullable<ReturnType<typeof sanitizeClientPack>> => Boolean(p))
+    .slice(0, 20);
 }
 
 function serializeContractFiles(galleryId: string, files: any[] = []) {
@@ -89,6 +99,13 @@ export async function GET(
       PrintSelection.findOne({ galleryId: cleanId }).lean(),
     ]);
 
+    const normalizedPacks =
+      Array.isArray(gallery.selectedPacks) && gallery.selectedPacks.length > 0
+        ? gallery.selectedPacks
+        : gallery.selectedPack
+        ? [gallery.selectedPack]
+        : [];
+
     return NextResponse.json({
       gallery: {
         ...gallery,
@@ -96,7 +113,8 @@ export async function GET(
         photoLimit: gallery.photoLimit ?? 50,
         productionStage: gallery.productionStage || 'files_uploaded',
         stageHistory: gallery.stageHistory || [],
-        selectedPack: gallery.selectedPack || null,
+        selectedPack: normalizedPacks[0] || null,
+        selectedPacks: normalizedPacks,
         contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         mediaCount,
         printCount: printSelection?.mediaItemIds?.length || 0,
@@ -138,6 +156,7 @@ export async function PATCH(
       photoLimit,
       productionStage,
       selectedPack,
+      selectedPacks,
       expirationDate,
       guestPin,
       guestLinkToken,
@@ -184,12 +203,18 @@ export async function PATCH(
     if (guestPin !== undefined) gallery.guestPin = sanitizeString(guestPin, 10) || undefined;
     if (guestLinkToken !== undefined) gallery.guestLinkToken = sanitizeString(guestLinkToken, 100) || undefined;
 
-    if (selectedPack !== undefined) {
+    if (selectedPacks !== undefined) {
+      const cleanedList = sanitizeClientPacks(selectedPacks);
+      gallery.selectedPacks = cleanedList;
+      gallery.selectedPack = cleanedList[0] || undefined;
+    } else if (selectedPack !== undefined) {
       if (selectedPack === null) {
         gallery.selectedPack = undefined;
+        gallery.selectedPacks = [];
       } else {
         const cleaned = sanitizeClientPack(selectedPack);
         gallery.selectedPack = cleaned;
+        gallery.selectedPacks = cleaned ? [cleaned] : [];
       }
     }
 
@@ -249,6 +274,13 @@ export async function PATCH(
 
     await gallery.save();
 
+    const savedPacks =
+      Array.isArray(gallery.selectedPacks) && gallery.selectedPacks.length > 0
+        ? gallery.selectedPacks
+        : gallery.selectedPack
+        ? [gallery.selectedPack]
+        : [];
+
     return NextResponse.json({
       success: true,
       gallery: {
@@ -260,7 +292,8 @@ export async function PATCH(
         photoLimit: gallery.photoLimit || 50,
         productionStage: gallery.productionStage || 'files_uploaded',
         stageHistory: gallery.stageHistory || [],
-        selectedPack: gallery.selectedPack || null,
+        selectedPack: savedPacks[0] || null,
+        selectedPacks: savedPacks,
         contractFiles: serializeContractFiles(gallery._id.toString(), gallery.contractFiles || []),
         expirationDate: gallery.expirationDate,
         guestPin: gallery.guestPin,

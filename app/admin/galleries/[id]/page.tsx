@@ -50,6 +50,7 @@ interface GalleryDetail {
   productionStage: ProductionStage;
   stageHistory?: Array<{ stage: ProductionStage; reachedAt: string }>;
   selectedPack?: ClientPackData | null;
+  selectedPacks?: ClientPackData[];
   contractFiles?: ContractFileItem[];
   expirationDate?: string;
   guestPin?: string;
@@ -83,7 +84,7 @@ export default function GalleryDetailPage() {
   const [photoLimit, setPhotoLimit] = useState<number>(50);
   const [productionStage, setProductionStage] = useState<ProductionStage>('files_uploaded');
   const [isUpdatingStage, setIsUpdatingStage] = useState(false);
-  const [selectedPack, setSelectedPack] = useState<ClientPackData | null>(null);
+  const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
   const [contractFiles, setContractFiles] = useState<ContractFileItem[]>([]);
   const [expirationDate, setExpirationDate] = useState('');
   const [guestPin, setGuestPin] = useState('');
@@ -130,7 +131,13 @@ export default function GalleryDetailPage() {
         setStatus(g.status);
         setPhotoLimit(g.photoLimit ?? 50);
         setProductionStage(g.productionStage || 'files_uploaded');
-        setSelectedPack(g.selectedPack || null);
+        const hydratedPacks =
+          Array.isArray(g.selectedPacks) && g.selectedPacks.length > 0
+            ? g.selectedPacks
+            : g.selectedPack
+            ? [g.selectedPack]
+            : [];
+        setSelectedPacks(hydratedPacks);
         setContractFiles(Array.isArray(g.contractFiles) ? g.contractFiles : []);
         setExpirationDate(g.expirationDate ? g.expirationDate.split('T')[0] : '');
         setGuestPin(g.guestPin || '');
@@ -296,22 +303,22 @@ export default function GalleryDetailPage() {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          selectedPack: selectedPack ?? null,
+          selectedPacks,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || 'Failed to save client wedding pack.');
+        setError(data.error || 'Failed to save client wedding packs.');
         setIsSavingPack(false);
         return;
       }
       setGallery((prev) => (prev ? { ...prev, ...data.gallery } : null));
-      setSelectedPack(data.gallery.selectedPack || null);
-      setSuccessMsg('Client wedding pack updated and visible in the client portal.');
+      setSelectedPacks(Array.isArray(data.gallery.selectedPacks) ? data.gallery.selectedPacks : []);
+      setSuccessMsg('Client wedding pack(s) updated and visible in the client portal.');
       setIsSavingPack(false);
       setTimeout(() => setSuccessMsg(null), 4000);
     } catch {
-      setError('Network error saving client pack.');
+      setError('Network error saving client packs.');
       setIsSavingPack(false);
     }
   };
@@ -334,7 +341,7 @@ export default function GalleryDetailPage() {
           status,
           photoLimit,
           productionStage,
-          selectedPack: selectedPack ?? null,
+          selectedPacks,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -498,8 +505,12 @@ export default function GalleryDetailPage() {
                 <span className="text-white/20">•</span>
                 <span className="text-teal font-medium inline-flex items-center gap-1">
                   <Package className="w-3.5 h-3.5" />
-                  {selectedPack?.title
-                    ? `${selectedPack.title}${selectedPack.type === 'custom' ? ' (Personalized)' : ''}`
+                  {selectedPacks.length > 0
+                    ? selectedPacks
+                        .map((p) =>
+                          p.eventLabel ? `${p.title} (${p.eventLabel})` : p.title
+                        )
+                        .join(' + ')
                     : 'No Pack Assigned'}
                 </span>
                 <span className="text-white/20">•</span>
@@ -758,11 +769,11 @@ export default function GalleryDetailPage() {
                 <div className="flex items-center gap-2 mb-1">
                   <Package className="w-3.5 h-3.5 text-teal" />
                   <h2 className="text-xs font-mono uppercase tracking-wider text-teal font-semibold">
-                    Chosen Pack / Personalized Pack
+                    Chosen Pack(s) / Personalized Packs
                   </h2>
                 </div>
                 <p className="text-xs text-[#94A3AD] font-sans">
-                  Assign one of your studio wedding packs or define a custom pack. Visible to both studio admins and the couple in their portal.
+                  Assign one or multiple packs (e.g. Pack Basic for Wteya + Pack Basic for Mariage, or custom packs). Visible to both studio admins and the couple.
                 </p>
               </div>
 
@@ -773,11 +784,11 @@ export default function GalleryDetailPage() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold transition-colors shadow-xs disabled:opacity-50 cursor-pointer self-start sm:self-auto shrink-0"
               >
                 <Save className="w-3.5 h-3.5" />
-                <span>{isSavingPack ? 'Saving Pack...' : 'Save Pack'}</span>
+                <span>{isSavingPack ? 'Saving Packs...' : 'Save Packs'}</span>
               </button>
             </div>
 
-            <ClientPackSelector value={selectedPack} onChange={setSelectedPack} />
+            <ClientPackSelector value={selectedPacks} onChange={setSelectedPacks} />
           </div>
 
           {/* 2. Client Contract (PDF or Images) */}

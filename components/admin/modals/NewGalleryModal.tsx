@@ -46,7 +46,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
   const [photoLimit, setPhotoLimit] = useState<number>(50);
   const [status, setStatus] = useState<GalleryStatus>('draft');
   const [expirationDate, setExpirationDate] = useState('');
-  const [selectedPack, setSelectedPack] = useState<ClientPackData | null>(null);
+  const [selectedPacks, setSelectedPacks] = useState<ClientPackData[]>([]);
   const [pendingContractFiles, setPendingContractFiles] = useState<File[]>([]);
 
   // Guest settings
@@ -98,7 +98,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
     if (isOpen) {
       handleGeneratePassword();
       handleGenerateGuestPin();
-      setSelectedPack(null);
+      setSelectedPacks([]);
       setPendingContractFiles([]);
       setError(null);
       setCreatedResult(null);
@@ -170,7 +170,7 @@ export const NewGalleryModal: React.FC<NewGalleryModalProps> = ({
           password,
           photoLimit,
           status,
-          selectedPack: selectedPack || undefined,
+          selectedPacks: selectedPacks.length > 0 ? selectedPacks : undefined,
           expirationDate: expirationDate || undefined,
           guestPin: guestPin || undefined,
           guestLinkToken: guestLinkToken || undefined,
@@ -443,15 +443,15 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 </div>
               </div>
 
-              {/* Chosen Pack / Personalized Pack */}
+              {/* Chosen Pack(s) / Personalized Pack */}
               <div className="space-y-2.5 pt-2 border-t border-white/[0.06]">
                 <label className="flex items-center gap-1.5 text-xs font-medium text-[#94A3AD]">
                   <Package className="w-3.5 h-3.5 text-teal" />
-                  <span>Chosen Pack / Personalized Pack (Optional)</span>
+                  <span>Wedding Pack(s) — Add One or Multiple Packs (Optional)</span>
                 </label>
                 <ClientPackSelector
-                  value={selectedPack}
-                  onChange={setSelectedPack}
+                  value={selectedPacks}
+                  onChange={setSelectedPacks}
                   compact
                 />
               </div>

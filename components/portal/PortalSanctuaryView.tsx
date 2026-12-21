@@ -24,7 +24,7 @@ interface PortalSanctuaryViewProps {
   photoLimit?: number;
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
-  selectedPack?: PortalPackData | null;
+  selectedPacks?: PortalPackData[];
   contractFiles?: PortalContractFile[];
   initialMedia: PortalMediaItem[];
   initialLocked?: boolean;
@@ -39,7 +39,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
   photoLimit = 50,
   productionStage = 'files_uploaded',
   stageHistory = [],
-  selectedPack = null,
+  selectedPacks = [],
   contractFiles = [],
   initialMedia,
   initialLocked = false,
@@ -354,7 +354,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
           maxAlbumCap={maxAlbumCap}
           productionStage={productionStage}
           stageHistory={stageHistory}
-          selectedPack={selectedPack}
+          selectedPacks={selectedPacks}
           contractCount={contractFiles.length}
           clientCategories={allClientCategories}
           onSelectCategory={(catSlug) => {
@@ -473,7 +473,7 @@ export const PortalSanctuaryView: React.FC<PortalSanctuaryViewProps> = ({
       {activeSection === 'contract' && (
         <PortalContractPackView
           coupleNames={coupleNames}
-          selectedPack={selectedPack}
+          selectedPacks={selectedPacks}
           contractFiles={contractFiles}
           photoLimit={maxAlbumCap}
         />

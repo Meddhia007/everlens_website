@@ -53,18 +53,27 @@ export async function GET(request: NextRequest) {
       ])
     );
 
-    const enrichedGalleries = galleries.map((g) => ({
-      ...g,
-      _id: g._id.toString(),
-      photoLimit: g.photoLimit ?? 50,
-      productionStage: g.productionStage || 'files_uploaded',
-      stageHistory: g.stageHistory || [],
-      selectedPack: g.selectedPack || undefined,
-      contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
-      mediaCount: mediaCountMap.get(g._id.toString()) || 0,
-      printCount: printMap.get(g._id.toString())?.count || 0,
-      printLocked: printMap.get(g._id.toString())?.locked || false,
-    }));
+    const enrichedGalleries = galleries.map((g) => {
+      const packs =
+        Array.isArray(g.selectedPacks) && g.selectedPacks.length > 0
+          ? g.selectedPacks
+          : g.selectedPack
+          ? [g.selectedPack]
+          : [];
+      return {
+        ...g,
+        _id: g._id.toString(),
+        photoLimit: g.photoLimit ?? 50,
+        productionStage: g.productionStage || 'files_uploaded',
+        stageHistory: g.stageHistory || [],
+        selectedPack: packs[0] || undefined,
+        selectedPacks: packs,
+        contractCount: Array.isArray(g.contractFiles) ? g.contractFiles.length : 0,
+        mediaCount: mediaCountMap.get(g._id.toString()) || 0,
+        printCount: printMap.get(g._id.toString())?.count || 0,
+        printLocked: printMap.get(g._id.toString())?.locked || false,
+      };
+    });
 
     return NextResponse.json({ galleries: enrichedGalleries });
   } catch (error: any) {
@@ -82,6 +91,7 @@ function sanitizeClientPack(raw: any) {
   if (!title) return undefined;
   const type: 'standard' | 'custom' = raw.type === 'custom' ? 'custom' : 'standard';
   const packId = sanitizeString(raw.packId, 64) || undefined;
+  const eventLabel = sanitizeString(raw.eventLabel, 100);
   const subtitle = sanitizeString(raw.subtitle, 160);
   const price = sanitizeString(raw.price, 80);
   const notes = sanitizeString(raw.notes, 1000);
@@ -95,12 +105,24 @@ function sanitizeClientPack(raw: any) {
   return {
     type,
     packId,
+    eventLabel,
     title,
     subtitle,
     price,
     features,
     notes,
   };
+}
+
+function sanitizeClientPacks(rawList: any, fallbackSingle?: any) {
+  if (Array.isArray(rawList)) {
+    return rawList
+      .map((item) => sanitizeClientPack(item))
+      .filter((p): p is NonNullable<ReturnType<typeof sanitizeClientPack>> => Boolean(p))
+      .slice(0, 20);
+  }
+  const single = sanitizeClientPack(fallbackSingle);
+  return single ? [single] : [];
 }
 
 // POST: Create a new gallery
@@ -120,6 +142,7 @@ export async function POST(request: NextRequest) {
       photoLimit,
       productionStage = 'files_uploaded',
       selectedPack,
+      selectedPacks,
       expirationDate,
       password,
       guestPin,
@@ -132,7 +155,7 @@ export async function POST(request: NextRequest) {
     const cleanGuestPin = sanitizeString(guestPin, 10);
     const cleanGuestLinkToken = sanitizeString(guestLinkToken, 100);
     const cleanPassword = sanitizeString(password, 100);
-    const cleanSelectedPack = sanitizeClientPack(selectedPack);
+    const cleanSelectedPacks = sanitizeClientPacks(selectedPacks, selectedPack);
 
     const parsedPhotoLimit =
       typeof photoLimit === 'number' && photoLimit > 0
@@ -195,7 +218,8 @@ export async function POST(request: NextRequest) {
       photoLimit: parsedPhotoLimit,
       productionStage: initialStage,
       stageHistory: [{ stage: initialStage, reachedAt: new Date() }],
-      selectedPack: cleanSelectedPack,
+      selectedPack: cleanSelectedPacks[0] || undefined,
+      selectedPacks: cleanSelectedPacks,
       contractFiles: [],
       expirationDate: calculatedExpiry,
       guestPin: assignedGuestPin,
@@ -214,7 +238,8 @@ export async function POST(request: NextRequest) {
           photoLimit: gallery.photoLimit || 50,
           productionStage: gallery.productionStage || 'files_uploaded',
           stageHistory: gallery.stageHistory || [],
-          selectedPack: gallery.selectedPack || undefined,
+          selectedPack: cleanSelectedPacks[0] || undefined,
+          selectedPacks: cleanSelectedPacks,
           contractFiles: [],
           expirationDate: gallery.expirationDate,
           guestPin: gallery.guestPin,

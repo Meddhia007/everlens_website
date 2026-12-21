@@ -70,7 +70,7 @@ interface PortalHomeViewProps {
   maxAlbumCap?: number;
   productionStage?: ProductionStage;
   stageHistory?: Array<{ stage: string; reachedAt: string }>;
-  selectedPack?: PortalPackData | null;
+  selectedPacks?: PortalPackData[];
   contractCount?: number;
   clientCategories?: GalleryCategoryMeta[];
   onSelectCategory?: (categorySlug: string) => void;
@@ -90,7 +90,7 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
   maxAlbumCap = 50,
   productionStage = 'files_uploaded',
   stageHistory = [],
-  selectedPack = null,
+  selectedPacks = [],
   contractCount = 0,
   clientCategories = [],
   onSelectCategory,
@@ -407,37 +407,65 @@ export const PortalHomeView: React.FC<PortalHomeViewProps> = ({
         </div>
       </div>
 
-      {/* 5. Your Wedding Pack & Studio Contract Card */}
+      {/* 5. Your Wedding Pack(s) & Studio Contract Card */}
       <div
         onClick={onViewContract}
         className="group bg-[#111619] border border-[#F4F7F8]/10 hover:border-[#01A8B5]/45 rounded-xs p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all duration-300 cursor-pointer shadow-sm"
       >
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 flex items-center justify-center text-[#01A8B5] shrink-0 group-hover:scale-105 transition-transform">
-            {selectedPack?.type === 'custom' ? (
+            {selectedPacks.length === 1 && selectedPacks[0]?.type === 'custom' ? (
               <Sparkles className="w-5 h-5" />
             ) : (
               <Package className="w-5 h-5" />
             )}
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-sans tracking-[0.2em] uppercase text-[#01A8B5] font-semibold">
-                {selectedPack?.type === 'custom' ? 'Personalized Pack' : 'Your Wedding Pack'}
+                {selectedPacks.length > 1
+                  ? `${selectedPacks.length} Booked Wedding Packs`
+                  : selectedPacks[0]?.type === 'custom'
+                  ? 'Personalized Pack'
+                  : 'Your Wedding Pack'}
               </span>
-              {selectedPack?.price && (
+              {selectedPacks.length === 1 && selectedPacks[0]?.price && (
                 <span className="px-2 py-0.5 rounded-full bg-[#182024] border border-[#01A8B5]/30 text-[11px] font-mono text-[#01A8B5]">
-                  {selectedPack.price}
+                  {selectedPacks[0].price}
                 </span>
               )}
             </div>
+
             <h3 className="font-serif text-xl sm:text-2xl text-[#F4F7F8] font-medium">
-              {selectedPack?.title || 'Package & Studio Contract'}
+              {selectedPacks.length === 0
+                ? 'Package & Studio Contract'
+                : selectedPacks.length === 1
+                ? `${selectedPacks[0].title}${selectedPacks[0].eventLabel ? ` · ${selectedPacks[0].eventLabel}` : ''}`
+                : selectedPacks
+                    .map((p) => (p.eventLabel ? `${p.title} (${p.eventLabel})` : p.title))
+                    .join(' + ')}
             </h3>
+
+            {selectedPacks.length > 1 && (
+              <div className="flex flex-wrap gap-1.5 pt-0.5">
+                {selectedPacks.map((p, idx) => (
+                  <span
+                    key={`${p.title}-${idx}`}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#182024] border border-[#01A8B5]/25 text-[11px] font-sans text-[#F4F7F8]/85"
+                  >
+                    <span className="font-medium text-[#01A8B5]">{p.title}</span>
+                    {p.eventLabel && (
+                      <span className="text-[#F4F7F8]/60">· {p.eventLabel}</span>
+                    )}
+                    {p.price && <span className="font-mono text-[#F4F7F8]/50">({p.price})</span>}
+                  </span>
+                ))}
+              </div>
+            )}
+
             <p className="text-xs sm:text-sm font-sans text-[#F4F7F8]/60 flex flex-wrap items-center gap-x-3 gap-y-1">
-              {selectedPack?.subtitle && <span>{selectedPack.subtitle}</span>}
-              {selectedPack?.features && selectedPack.features.length > 0 && (
-                <span>{selectedPack.features.length} included services</span>
+              {selectedPacks.length === 1 && selectedPacks[0]?.subtitle && (
+                <span>{selectedPacks[0].subtitle}</span>
               )}
               <span className="inline-flex items-center gap-1 text-[#01A8B5]">
                 <FileText className="w-3.5 h-3.5" />
