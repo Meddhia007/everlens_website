@@ -424,9 +424,9 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-2">
                         <Link
-                          href={`/admin/galleries/${gallery._id}`}
+                          href={`/admin/galleries/${gallery._id}?edit=1`}
                           className="p-1.5 text-[#94A3AD] hover:text-white hover:bg-white/[0.08] rounded-xs transition-colors"
-                          title="Edit gallery"
+                          title="Edit client"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </Link>

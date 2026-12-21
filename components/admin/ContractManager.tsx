@@ -107,12 +107,14 @@ interface ContractManagerProps {
   galleryId: string;
   contractFiles: ContractFileItem[];
   onChange: (files: ContractFileItem[]) => void;
+  readOnly?: boolean;
 }
 
 export const ContractManager: React.FC<ContractManagerProps> = ({
   galleryId,
   contractFiles,
   onChange,
+  readOnly = false,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -200,67 +202,71 @@ export const ContractManager: React.FC<ContractManagerProps> = ({
         </div>
       )}
 
-      {/* Upload Dropzone */}
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setIsDragging(true);
-        }}
-        onDragLeave={() => setIsDragging(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setIsDragging(false);
-          if (e.dataTransfer.files?.length) {
-            handleFilesSelected(e.dataTransfer.files);
-          }
-        }}
-        onClick={() => !isUploading && fileInputRef.current?.click()}
-        className={`border border-dashed rounded-xs p-5 text-center transition-all cursor-pointer ${
-          isDragging
-            ? 'border-teal bg-teal/10'
-            : 'border-white/15 bg-[#182024]/60 hover:border-teal/50 hover:bg-[#182024]'
-        }`}
-      >
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"
-          className="hidden"
-          onChange={(e) => {
-            if (e.target.files?.length) {
-              handleFilesSelected(e.target.files);
+      {/* Upload Dropzone (Edit mode only) */}
+      {!readOnly && (
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            if (e.dataTransfer.files?.length) {
+              handleFilesSelected(e.dataTransfer.files);
             }
           }}
-        />
-        <div className="flex flex-col items-center gap-2">
-          {isUploading ? (
-            <>
-              <Loader2 className="w-6 h-6 text-teal animate-spin" />
-              <p className="text-xs text-white font-medium">Uploading contract document(s)...</p>
-            </>
-          ) : (
-            <>
-              <div className="w-10 h-10 rounded-full bg-teal/10 border border-teal/25 flex items-center justify-center text-teal">
-                <UploadCloud className="w-5 h-5" />
-              </div>
-              <div className="space-y-0.5">
-                <p className="text-xs font-medium text-white">
-                  Click or drag &amp; drop client contract (PDF or Images)
-                </p>
-                <p className="text-[11px] text-[#94A3AD]">
-                  Supports PDF documents and scanned/photographed contract pages (JPG, PNG, WebP, HEIC — up to 25MB each)
-                </p>
-              </div>
-            </>
-          )}
+          onClick={() => !isUploading && fileInputRef.current?.click()}
+          className={`border border-dashed rounded-xs p-5 text-center transition-all cursor-pointer ${
+            isDragging
+              ? 'border-teal bg-teal/10'
+              : 'border-white/15 bg-[#182024]/60 hover:border-teal/50 hover:bg-[#182024]'
+          }`}
+        >
+          <input
+            ref={fileInputRef}
+            type="file"
+            multiple
+            accept=".pdf,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif"
+            className="hidden"
+            onChange={(e) => {
+              if (e.target.files?.length) {
+                handleFilesSelected(e.target.files);
+              }
+            }}
+          />
+          <div className="flex flex-col items-center gap-2">
+            {isUploading ? (
+              <>
+                <Loader2 className="w-6 h-6 text-teal animate-spin" />
+                <p className="text-xs text-white font-medium">Uploading contract document(s)...</p>
+              </>
+            ) : (
+              <>
+                <div className="w-10 h-10 rounded-full bg-teal/10 border border-teal/25 flex items-center justify-center text-teal">
+                  <UploadCloud className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-xs font-medium text-white">
+                    Click or drag &amp; drop client contract (PDF or Images)
+                  </p>
+                  <p className="text-[11px] text-[#94A3AD]">
+                    Supports PDF documents and scanned/photographed contract pages (JPG, PNG, WebP, HEIC — up to 25MB each)
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Attached Contract Files List */}
       {contractFiles.length === 0 ? (
         <div className="p-4 bg-[#182024]/40 border border-white/[0.06] rounded-xs text-center text-xs text-[#94A3AD]">
-          No contract uploaded yet for this client. Once uploaded, it will automatically be visible in the client portal.
+          {readOnly
+            ? 'No contract uploaded yet for this client. Click Edit to upload a PDF or contract images.'
+            : 'No contract uploaded yet for this client. Once uploaded, it will automatically be visible in the client portal.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -345,19 +351,21 @@ export const ContractManager: React.FC<ContractManagerProps> = ({
                     </a>
                   </div>
 
-                  <button
-                    type="button"
-                    disabled={deletingId === file._id}
-                    onClick={() => handleDelete(file)}
-                    className="p-1.5 text-[#94A3AD] hover:text-red-400 hover:bg-red-500/10 rounded-xs transition-colors cursor-pointer disabled:opacity-40"
-                    title="Remove contract file"
-                  >
-                    {deletingId === file._id ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Trash2 className="w-3.5 h-3.5" />
-                    )}
-                  </button>
+                  {!readOnly && (
+                    <button
+                      type="button"
+                      disabled={deletingId === file._id}
+                      onClick={() => handleDelete(file)}
+                      className="p-1.5 text-[#94A3AD] hover:text-red-400 hover:bg-red-500/10 rounded-xs transition-colors cursor-pointer disabled:opacity-40"
+                      title="Remove contract file"
+                    >
+                      {deletingId === file._id ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Trash2 className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
