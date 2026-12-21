@@ -448,12 +448,12 @@ export default function GalleryDetailPage() {
       <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] flex flex-col font-sans">
         <AdminNavbar />
         <main className="flex-1 max-w-5xl w-full mx-auto p-8 space-y-4">
-          <Link href="/admin" className="text-xs text-[#94A3AD] hover:text-white flex items-center gap-1">
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Galleries
+          <Link href="/admin/galleries" className="text-xs text-[#94A3AD] hover:text-white flex items-center gap-1">
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Clients
           </Link>
           <div className="p-6 bg-[#111619] border border-white/[0.08] rounded-xs text-left">
-            <h2 className="font-serif text-lg text-[#F4F7F8]">Gallery not found</h2>
-            <p className="text-xs text-[#94A3AD] mt-1">This gallery may have been removed or does not exist.</p>
+            <h2 className="font-serif text-lg text-[#F4F7F8]">Client not found</h2>
+            <p className="text-xs text-[#94A3AD] mt-1">This client profile may have been removed or does not exist.</p>
           </div>
         </main>
       </div>
@@ -468,11 +468,11 @@ export default function GalleryDetailPage() {
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between">
           <Link
-            href="/admin"
+            href="/admin/galleries"
             className="inline-flex items-center gap-1.5 text-xs text-[#94A3AD] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Galleries</span>
+            <span>Back to Clients</span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -1121,12 +1121,12 @@ export default function GalleryDetailPage() {
               className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1.5 px-3 py-2 rounded-xs hover:bg-red-500/10 transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Delete Gallery</span>
+              <span>Delete Client</span>
             </button>
 
             <div className="flex items-center gap-3">
               <Link
-                href="/admin"
+                href="/admin/galleries"
                 className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors"
               >
                 Cancel
@@ -1191,7 +1191,7 @@ export default function GalleryDetailPage() {
               </div>
 
               <p className="text-xs text-[#94A3AD] leading-relaxed">
-                This will permanently delete this client gallery, remove all associated media records, and cancel client login access. This action cannot be undone.
+                This will permanently delete this client profile, remove all associated media &amp; contract records, and cancel client login access. This action cannot be undone.
               </p>
 
               <div className="flex items-center justify-end gap-2 pt-3 border-t border-white/[0.08]">
@@ -1201,7 +1201,7 @@ export default function GalleryDetailPage() {
                   disabled={isDeleting}
                   className="px-4 py-2 text-xs font-sans text-[#94A3AD] hover:text-white transition-colors cursor-pointer"
                 >
-                  Keep Gallery
+                  Keep Client
                 </button>
                 <button
                   type="button"

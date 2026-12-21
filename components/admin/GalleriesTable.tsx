@@ -121,7 +121,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
           }`}
         >
           <span className="text-[11px] font-sans text-[#94A3AD] uppercase tracking-wider block">
-            Total Galleries
+            Total Clients
           </span>
           <span className="text-xl font-mono font-medium text-white block mt-0.5">
             {counts.total}
@@ -212,7 +212,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-medium text-xs transition-all shadow-[0_0_15px_rgba(1, 168, 181,0.25)]"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Create Gallery</span>
+              <span>Add Client</span>
             </button>
           </Link>
         </div>
@@ -259,12 +259,12 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                       <Layers className="w-6 h-6" />
                     </div>
                     <h3 className="font-serif text-lg text-[#F4F7F8] font-normal mb-1">
-                      No client galleries found
+                      No clients found
                     </h3>
                     <p className="text-xs text-[#94A3AD] max-w-sm mx-auto mb-4 font-sans">
                       {search || statusFilter !== 'all'
-                        ? 'No client archives match your current search keywords or status filter.'
-                        : 'No private wedding sanctuaries have been created yet. Create a client archive to begin uploading photographs.'}
+                        ? 'No clients match your current search keywords or status filter.'
+                        : 'No wedding clients have been added yet. Add your first client to manage their pack, contract, and gallery.'}
                     </p>
                     <div className="flex items-center justify-center gap-2">
                       {search || statusFilter !== 'all' ? (
@@ -284,7 +284,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-sans text-xs font-medium transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
-                          <span>Create First Gallery</span>
+                          <span>Add First Client</span>
                         </Link>
                       )}
                     </div>
@@ -416,7 +416,7 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
 
         {/* Footer info */}
         <div className="py-2.5 px-4 bg-[#090C0E] border-t border-white/[0.08] flex items-center justify-between text-[11px] font-sans text-[#94A3AD]">
-          <span>Showing {filteredGalleries.length} of {initialGalleries.length} total galleries</span>
+          <span>Showing {filteredGalleries.length} of {initialGalleries.length} total clients</span>
           <span className="font-mono text-[10px] text-teal/80">Cloudflare R2 Storage Connected</span>
         </div>
       </div>

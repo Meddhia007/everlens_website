@@ -255,7 +255,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               <span className="text-[10px] font-mono uppercase tracking-widest text-teal">DNA Weddings Backstage</span>
             </div>
             <h2 className="font-serif text-xl sm:text-2xl text-white font-normal">
-              Create New Client Gallery
+              Add New Client
             </h2>
           </div>
 
@@ -285,7 +285,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                 <div className="flex items-center gap-2 text-teal">
                   <ShieldCheck className="w-5 h-5 text-teal" />
                   <span className="text-xs font-semibold uppercase tracking-wider font-mono">
-                    Gallery Created Successfully
+                    Client Created Successfully
                   </span>
                 </div>
                 <h3 className="font-serif text-2xl text-[#F4F7F8] font-normal">
@@ -355,7 +355,7 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
                     onClick={onClose}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-sans text-xs font-semibold hover:brightness-105 active:scale-[0.97] transition-all shadow-sm cursor-pointer"
                   >
-                    <span>Go to Gallery</span>
+                    <span>Open Client Profile</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -642,12 +642,12 @@ Guest PIN: ${createdResult.guestPin || 'N/A'}`;
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Creating Gallery...</span>
+                  <span>Creating Client...</span>
                 </>
               ) : (
                 <>
                   <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Create Gallery</span>
+                  <span>Add Client</span>
                 </>
               )}
             </button>

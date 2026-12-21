@@ -25,7 +25,7 @@ export const NewGalleryButton: React.FC<NewGalleryButtonProps> = ({
       }
     >
       <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-      <span>New Gallery</span>
+      <span>New Client</span>
     </button>
   );
 };

@@ -7,7 +7,7 @@ import { Logo } from '@/components/Logo';
 import { SignOutButton } from '@/components/SignOutButton';
 import {
   LayoutDashboard,
-  Layers,
+  Users,
   Inbox,
   Printer,
   Copy,
@@ -49,9 +49,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
           isActive: pathname === '/admin',
         },
         {
-          label: 'Galleries',
+          label: 'Clients',
           href: '/admin/galleries',
-          icon: Layers,
+          icon: Users,
           isActive: pathname.startsWith('/admin/galleries'),
         },
         {
@@ -184,7 +184,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
           className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-          <span>New Gallery</span>
+          <span>New Client</span>
         </button>
 
         {/* Return to Website & Exit */}

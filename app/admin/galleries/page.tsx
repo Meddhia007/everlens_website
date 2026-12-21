@@ -91,10 +91,10 @@ export default async function AdminGalleriesPage() {
             <span className="text-[11px] font-mono uppercase tracking-widest text-teal">DNA Weddings Backstage</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-serif text-white font-normal tracking-tight">
-            Client Galleries
+            Clients
           </h1>
           <p className="text-xs text-[#94A3AD] font-sans mt-1">
-            Manage private client wedding sanctuaries, direct guest links, download archives, and print selections.
+            Manage wedding clients, chosen packs, contracts, production status, media galleries, and print selections.
           </p>
         </div>
 

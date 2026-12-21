@@ -36,7 +36,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
     <>
       {/* Quick Actions List in Dashboard Widget */}
       <div className="space-y-2">
-        {/* Action 1: Create New Client Gallery */}
+        {/* Action 1: Add New Client */}
         <button
           type="button"
           onClick={openNewGallery}
@@ -46,7 +46,7 @@ export const DashboardQuickActions: React.FC<DashboardQuickActionsProps> = ({
             <div className="w-7 h-7 rounded-[8px] bg-teal/10 border border-teal/20 text-teal flex items-center justify-center">
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             </div>
-            <span className="font-medium">Create New Client Gallery</span>
+            <span className="font-medium">Add New Client</span>
           </div>
           <ArrowRight className="w-3.5 h-3.5 text-[#94A3AD] group-hover:text-teal group-hover:translate-x-0.5 transition-all" />
         </button>
