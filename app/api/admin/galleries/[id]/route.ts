@@ -4,6 +4,7 @@ import { Gallery } from '@/models/Gallery';
 import { MediaItem } from '@/models/MediaItem';
 import { PrintSelection } from '@/models/PrintSelection';
 import { verifyAdminToken, hashPassword, ADMIN_COOKIE_NAME } from '@/lib/auth';
+import { encryptClientPassword, decryptClientPassword } from '@/lib/password-vault';
 import { sanitizeEmail, sanitizeString, sanitizeObjectId } from '@/lib/security-sanitize';
 import mongoose from 'mongoose';
 
@@ -138,10 +139,15 @@ export async function GET(
         ? [gallery.selectedPack]
         : [];
 
+    const { clientPasswordEncrypted, ...safeGallery } = gallery as any;
+    const decryptedPassword = decryptClientPassword(clientPasswordEncrypted);
+
     return NextResponse.json({
       gallery: {
-        ...gallery,
+        ...safeGallery,
         _id: gallery._id.toString(),
+        clientPassword: decryptedPassword,
+        passwordUpdatedAt: gallery.passwordUpdatedAt || null,
         photoLimit: gallery.photoLimit ?? 50,
         productionStage: gallery.productionStage || 'files_uploaded',
         stageHistory: gallery.stageHistory || [],
@@ -305,9 +311,12 @@ export async function PATCH(
       }
     }
 
-    // If new password is provided, re-hash it
+    // If new password is provided, re-hash it and update admin password vault
     if (newPassword && typeof newPassword === 'string' && newPassword.trim()) {
-      gallery.passwordHash = await hashPassword(newPassword.trim());
+      const trimmedPassword = newPassword.trim();
+      gallery.passwordHash = await hashPassword(trimmedPassword);
+      gallery.clientPasswordEncrypted = encryptClientPassword(trimmedPassword);
+      gallery.passwordUpdatedAt = new Date();
     }
 
     await gallery.save();
@@ -326,6 +335,8 @@ export async function PATCH(
         coupleNames: gallery.coupleNames,
         weddingDate: gallery.weddingDate,
         clientEmail: gallery.clientEmail,
+        clientPassword: decryptClientPassword(gallery.clientPasswordEncrypted),
+        passwordUpdatedAt: gallery.passwordUpdatedAt || null,
         status: gallery.status,
         photoLimit: gallery.photoLimit || 50,
         productionStage: gallery.productionStage || 'files_uploaded',

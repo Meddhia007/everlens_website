@@ -17,6 +17,7 @@ import {
   Package,
   FileText,
   Wallet,
+  LogIn,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 
@@ -423,6 +424,16 @@ export const GalleriesTable: React.FC<GalleriesTableProps> = ({
                     {/* Actions */}
                     <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-2">
+                        <a
+                          href={`/api/admin/galleries/${gallery._id}/portal-access`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 text-[#94A3AD] hover:text-teal hover:bg-teal/10 rounded-xs transition-colors"
+                          title="Open client portal directly (admin access)"
+                        >
+                          <LogIn className="w-3.5 h-3.5" />
+                        </a>
+
                         <Link
                           href={`/admin/galleries/${gallery._id}?edit=1`}
                           className="p-1.5 text-[#94A3AD] hover:text-white hover:bg-white/[0.08] rounded-xs transition-colors"

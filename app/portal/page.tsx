@@ -1,7 +1,12 @@
 import React from 'react';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { verifyClientToken, CLIENT_COOKIE_NAME } from '@/lib/auth';
+import {
+  verifyClientToken,
+  verifyAdminToken,
+  CLIENT_COOKIE_NAME,
+  ADMIN_COOKIE_NAME,
+} from '@/lib/auth';
 import { connectToDatabase } from '@/lib/mongodb';
 import { Gallery } from '@/models/Gallery';
 import { MediaItem } from '@/models/MediaItem';
@@ -17,6 +22,8 @@ export default async function ClientPortalPage() {
   const cookieStore = await cookies();
   const token = cookieStore.get(CLIENT_COOKIE_NAME)?.value;
   const session = token ? await verifyClientToken(token) : null;
+  const adminToken = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
+  const adminSession = adminToken ? await verifyAdminToken(adminToken) : null;
 
   if (!session || !session.galleryId) {
     redirect('/portal/login');
@@ -38,11 +45,12 @@ export default async function ClientPortalPage() {
       )
       .lean();
 
-    // Restrict access if gallery is archived or past expirationDate
+    // Restrict client access if gallery is archived or past expirationDate (admins can always access)
     const isExpired =
       !gallery ||
-      gallery.status === 'archived' ||
-      Boolean(gallery.expirationDate && new Date(gallery.expirationDate) < new Date());
+      (!adminSession &&
+        (gallery.status === 'archived' ||
+          Boolean(gallery.expirationDate && new Date(gallery.expirationDate) < new Date())));
 
     if (isExpired) {
       return (

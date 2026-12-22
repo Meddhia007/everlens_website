@@ -45,6 +45,9 @@ import {
   User,
   Images,
   Calendar,
+  Eye,
+  EyeOff,
+  KeyRound,
 } from 'lucide-react';
 
 interface GalleryDetail {
@@ -52,6 +55,8 @@ interface GalleryDetail {
   coupleNames: string;
   weddingDate: string;
   clientEmail: string;
+  clientPassword?: string | null;
+  passwordUpdatedAt?: string | null;
   status: GalleryStatus;
   photoLimit: number;
   productionStage: ProductionStage;
@@ -174,13 +179,15 @@ export default function GalleryDetailPage() {
   const [guestPin, setGuestPin] = useState('');
   const [guestLinkToken, setGuestLinkToken] = useState('');
 
-  // Password reset state
+  // Password reset & visibility state
   const [newPassword, setNewPassword] = useState('');
   const [showPasswordReset, setShowPasswordReset] = useState(false);
+  const [showClientPassword, setShowClientPassword] = useState(false);
 
   // Copy feedback state
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedPin, setCopiedPin] = useState(false);
+  const [copiedPassword, setCopiedPassword] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
@@ -304,6 +311,13 @@ export default function GalleryDetailPage() {
     navigator.clipboard.writeText(guestPin);
     setCopiedPin(true);
     setTimeout(() => setCopiedPin(false), 2000);
+  };
+
+  const handleCopyPassword = () => {
+    if (!gallery?.clientPassword) return;
+    navigator.clipboard.writeText(gallery.clientPassword);
+    setCopiedPassword(true);
+    setTimeout(() => setCopiedPassword(false), 2000);
   };
 
   const handleUpdateStage = async (newStage: ProductionStage) => {
@@ -570,15 +584,15 @@ export default function GalleryDetailPage() {
             <span>Back to Clients</span>
           </Link>
 
-          <Link
-            href="/portal"
+          <a
+            href={`/api/admin/galleries/${gallery._id}/portal-access`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-teal hover:text-teal/80 flex items-center gap-1 hover:underline"
           >
-            <span>Preview Client Portal</span>
+            <span>Access Client Gallery</span>
             <ExternalLink className="w-3 h-3" />
-          </Link>
+          </a>
         </div>
 
         {/* Client Header & Summary Metrics */}
@@ -625,15 +639,16 @@ export default function GalleryDetailPage() {
                 )}
               </button>
 
-              <Link
-                href="/portal"
+              <a
+                href={`/api/admin/galleries/${gallery._id}/portal-access`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xs bg-teal hover:bg-teal/90 text-[#090C0E] font-medium text-xs tracking-wide transition-all shadow-[0_0_20px_rgba(1,168,181,0.2)]"
+                title="Open this client's portal directly as admin (no password needed)"
               >
                 <span>Open Client Portal</span>
                 <ExternalLink className="w-3.5 h-3.5" />
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -850,6 +865,80 @@ export default function GalleryDetailPage() {
                       <span className="text-xs font-mono text-white block">
                         {gallery.photoLimit ?? 50} photos
                       </span>
+                    </div>
+                  </div>
+
+                  {/* Client Portal Password (Synced even if client changes it) */}
+                  <div className="p-3.5 rounded-xs bg-[#182024]/70 border border-teal/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-teal flex items-center gap-1">
+                          <KeyRound className="w-3 h-3" />
+                          <span>Client Portal Password</span>
+                        </span>
+                        {gallery.passwordUpdatedAt && (
+                          <span className="text-[10px] font-mono text-[#94A3AD]">
+                            · Updated{' '}
+                            {new Date(gallery.passwordUpdatedAt).toLocaleDateString('en-GB', {
+                              day: '2-digit',
+                              month: 'short',
+                              year: 'numeric',
+                            })}
+                          </span>
+                        )}
+                      </div>
+                      {gallery.clientPassword ? (
+                        <p className="text-sm font-mono text-white tracking-wider break-all">
+                          {showClientPassword ? gallery.clientPassword : '••••••••••••'}
+                        </p>
+                      ) : (
+                        <p className="text-xs text-[#94A3AD]">
+                          Not recorded yet — set a password in Edit mode or it will appear automatically if the client changes it.
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      {gallery.clientPassword ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setShowClientPassword((prev) => !prev)}
+                            className="px-3 py-1.5 bg-[#111619] border border-white/10 text-xs text-[#94A3AD] hover:text-white hover:border-teal/40 rounded-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            {showClientPassword ? (
+                              <EyeOff className="w-3.5 h-3.5 text-teal" />
+                            ) : (
+                              <Eye className="w-3.5 h-3.5 text-teal" />
+                            )}
+                            <span>{showClientPassword ? 'Hide' : 'Show'}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={handleCopyPassword}
+                            className="px-3 py-1.5 bg-[#111619] border border-white/10 text-xs text-[#94A3AD] hover:text-white hover:border-teal/40 rounded-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            {copiedPassword ? (
+                              <Check className="w-3.5 h-3.5 text-teal" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" />
+                            )}
+                            <span>{copiedPassword ? 'Copied' : 'Copy'}</span>
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingDetails(true);
+                            setShowPasswordReset(true);
+                          }}
+                          className="px-3 py-1.5 bg-[#111619] border border-teal/35 text-xs text-teal hover:bg-teal/10 rounded-xs transition-colors cursor-pointer"
+                        >
+                          Set Password
+                        </button>
+                      )}
                     </div>
                   </div>
 

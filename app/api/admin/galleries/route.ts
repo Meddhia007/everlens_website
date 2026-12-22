@@ -4,6 +4,7 @@ import { Gallery } from '@/models/Gallery';
 import { MediaItem } from '@/models/MediaItem';
 import { PrintSelection } from '@/models/PrintSelection';
 import { verifyAdminToken, hashPassword, ADMIN_COOKIE_NAME } from '@/lib/auth';
+import { encryptClientPassword } from '@/lib/password-vault';
 import {
   generateSecurePassword,
   generateGuestPin,
@@ -29,7 +30,7 @@ export async function GET(request: NextRequest) {
     await connectToDatabase();
 
     const galleries = await Gallery.find()
-      .select('-passwordHash')
+      .select('-passwordHash -clientPasswordEncrypted')
       .sort({ weddingDate: -1, createdAt: -1 })
       .lean();
 
@@ -248,6 +249,8 @@ export async function POST(request: NextRequest) {
       weddingDate: new Date(weddingDate),
       clientEmail: cleanClientEmail,
       passwordHash,
+      clientPasswordEncrypted: encryptClientPassword(plainPassword),
+      passwordUpdatedAt: new Date(),
       status: cleanStatus,
       photoLimit: parsedPhotoLimit,
       productionStage: initialStage,

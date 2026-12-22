@@ -50,6 +50,8 @@ export interface IGallery extends Document {
   weddingDate: Date;
   clientEmail: string;
   passwordHash: string;
+  clientPasswordEncrypted?: string;
+  passwordUpdatedAt?: Date;
   status: GalleryStatus;
   photoLimit: number;
   productionStage: ProductionStage;
@@ -181,6 +183,12 @@ const GallerySchema = new Schema<IGallery>(
     passwordHash: {
       type: String,
       required: [true, 'Password hash is required'],
+    },
+    clientPasswordEncrypted: {
+      type: String,
+    },
+    passwordUpdatedAt: {
+      type: Date,
     },
     status: {
       type: String,

@@ -12,9 +12,11 @@ import {
   LogOut,
   ExternalLink,
   FileText,
+  KeyRound,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { PortalProvider, usePortalContext, PortalSection } from '@/components/portal/PortalContext';
+import { ChangePasswordModal } from '@/components/portal/ChangePasswordModal';
 import { formatEditorialDate } from '@/lib/date';
 
 function PortalLayoutInner({ children }: { children: React.ReactNode }) {
@@ -24,10 +26,21 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
     weddingDate?: string;
     clientEmail?: string;
   } | null>(null);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const { activeSection, navigateToSection, albumCount } = usePortalContext();
 
   useEffect(() => {
     if (pathname !== '/portal/login') {
+      if (typeof window !== 'undefined') {
+        const sp = new URLSearchParams(window.location.search);
+        if (sp.get('admin_access') === '1') {
+          sessionStorage.setItem('everlens_client_active', '1');
+          sp.delete('admin_access');
+          const cleanUrl = `${window.location.pathname}${sp.toString() ? `?${sp.toString()}` : ''}`;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      }
+
       const active = typeof window !== 'undefined' ? sessionStorage.getItem('everlens_client_active') : '1';
       if (!active) {
         // Tab was closed and reopened: expire cookie and redirect to login
@@ -169,6 +182,14 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
         <div className="p-5 border-t border-[#F4F7F8]/10 space-y-1.5 shrink-0 bg-[#111619]">
           <button
             type="button"
+            onClick={() => setShowPasswordModal(true)}
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/70 hover:text-[#F4F7F8] hover:bg-[#182024] transition-colors rounded-xs cursor-pointer text-left"
+          >
+            <KeyRound className="w-3.5 h-3.5 text-[#01A8B5]" />
+            <span>Change Password</span>
+          </button>
+          <button
+            type="button"
             onClick={() => handleLogout('/')}
             className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/60 hover:text-[#01A8B5] transition-colors rounded-xs cursor-pointer text-left"
           >
@@ -209,6 +230,15 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
           </button>
 
           <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowPasswordModal(true)}
+              className="text-[11px] font-sans text-[#F4F7F8]/70 hover:text-[#01A8B5] transition-colors cursor-pointer inline-flex items-center gap-1"
+              title="Change Password"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-[#01A8B5]" />
+              <span>Password</span>
+            </button>
             <button
               type="button"
               onClick={() => handleLogout('/')}
@@ -269,6 +299,13 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
           );
         })}
       </nav>
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showPasswordModal}
+        onClose={() => setShowPasswordModal(false)}
+        clientEmail={clientInfo?.clientEmail}
+      />
     </div>
   );
 }
