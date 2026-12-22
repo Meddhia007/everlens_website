@@ -76,26 +76,59 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
 }) => {
   const [studioPacks, setStudioPacks] = useState<StudioPack[]>([]);
   const [isLoadingPacks, setIsLoadingPacks] = useState(true);
+  const [showPackPicker, setShowPackPicker] = useState(false);
   const [featureInputs, setFeatureInputs] = useState<Record<number, string>>({});
   const [collapsedMap, setCollapsedMap] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     let active = true;
-    fetch('/api/public/services')
-      .then((res) => res.json())
-      .then((data) => {
-        if (!active) return;
-        const list = Array.isArray(data.packs)
-          ? data.packs
-          : Array.isArray(data.services)
-          ? data.services
-          : [];
-        setStudioPacks(list);
-      })
-      .catch(() => {})
-      .finally(() => {
+
+    const normalizeList = (raw: any[]): StudioPack[] =>
+      raw
+        .filter((item) => item && item.title)
+        .map((item) => ({
+          id: String(item.id || item._id || item.title),
+          title: String(item.title),
+          subtitle: item.subtitle ? String(item.subtitle) : '',
+          badge: item.badge ? String(item.badge) : '',
+          price: item.price ? String(item.price) : '',
+          description: item.description ? String(item.description) : '',
+          features: Array.isArray(item.features) ? item.features : [],
+          options: Array.isArray(item.options) ? item.options : [],
+        }));
+
+    async function loadStudioPacks() {
+      try {
+        let list: StudioPack[] = [];
+        const adminRes = await fetch('/api/admin/services', { cache: 'no-store' });
+        if (adminRes.ok) {
+          const data = await adminRes.json();
+          const raw = Array.isArray(data.services) ? data.services : [];
+          list = normalizeList(raw);
+        }
+
+        if (list.length === 0) {
+          const pubRes = await fetch('/api/public/services', { cache: 'no-store' });
+          if (pubRes.ok) {
+            const data = await pubRes.json();
+            const raw = Array.isArray(data.packs)
+              ? data.packs
+              : Array.isArray(data.services)
+              ? data.services
+              : [];
+            list = normalizeList(raw);
+          }
+        }
+
+        if (active) setStudioPacks(list);
+      } catch {
+        // Fallback silently
+      } finally {
         if (active) setIsLoadingPacks(false);
-      });
+      }
+    }
+
+    loadStudioPacks();
     return () => {
       active = false;
     };
@@ -103,16 +136,16 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
 
   const packs = Array.isArray(value) ? value : [];
 
-  const handleAddStandardPack = () => {
-    const first = studioPacks[0];
-    const nextPack: ClientPackData = first
+  const handleAddStandardPack = (chosenPack?: StudioPack) => {
+    const selected = chosenPack || studioPacks[0];
+    const nextPack: ClientPackData = selected
       ? {
           type: 'standard',
-          packId: first.id,
+          packId: selected.id,
           eventLabel: '',
-          title: first.title,
-          subtitle: first.subtitle || '',
-          features: [...(first.features || [])],
+          title: selected.title,
+          subtitle: selected.subtitle || '',
+          features: [...(selected.features || [])],
           notes: '',
         }
       : {
@@ -126,6 +159,7 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
     const nextIndex = packs.length;
     onChange([...packs, nextPack]);
     setCollapsedMap((prev) => ({ ...prev, [nextIndex]: false }));
+    setShowPackPicker(false);
   };
 
   const handleAddCustomPack = () => {
@@ -140,6 +174,7 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
     const nextIndex = packs.length;
     onChange([...packs, nextPack]);
     setCollapsedMap((prev) => ({ ...prev, [nextIndex]: false }));
+    setShowPackPicker(false);
   };
 
   const handleDuplicatePack = (index: number) => {
@@ -265,11 +300,19 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleAddStandardPack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-teal/40 bg-teal/10 hover:bg-teal/20 text-xs text-teal font-medium transition-all cursor-pointer"
+            onClick={() => setShowPackPicker((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border text-xs font-medium transition-all cursor-pointer ${
+              showPackPicker
+                ? 'border-teal bg-teal text-[#090C0E] font-semibold'
+                : 'border-teal/40 bg-teal/10 hover:bg-teal/20 text-teal'
+            }`}
           >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Add Studio Pack</span>
+            {showPackPicker ? (
+              <X className="w-3.5 h-3.5" />
+            ) : (
+              <Plus className="w-3.5 h-3.5" />
+            )}
+            <span>{showPackPicker ? 'Close Pack List' : 'Add Studio Pack'}</span>
           </button>
 
           <button
@@ -289,11 +332,90 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
         )}
       </div>
 
+      {/* Studio Pack Picker Grid (Shown when clicking + Add Studio Pack) */}
+      {showPackPicker && (
+        <div className="p-3.5 bg-[#141B1F] border border-teal/40 rounded-xs space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-teal font-semibold">
+              Choose a Studio Pack to Add
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowPackPicker(false)}
+              className="text-[11px] text-[#94A3AD] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+              <span>Cancel</span>
+            </button>
+          </div>
+
+          {isLoadingPacks ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {[0, 1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="h-16 bg-[#0C1013] border border-white/10 rounded-xs animate-pulse"
+                />
+              ))}
+            </div>
+          ) : studioPacks.length === 0 ? (
+            <div className="p-3 bg-[#0C1013] border border-white/10 rounded-xs text-xs text-[#94A3AD]">
+              No studio packs found. You can add them in Studio Services or use{' '}
+              <button
+                type="button"
+                onClick={handleAddCustomPack}
+                className="text-teal hover:underline font-medium cursor-pointer"
+              >
+                Add Personalized Pack
+              </button>
+              .
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {studioPacks.map((sp) => (
+                <button
+                  key={sp.id}
+                  type="button"
+                  onClick={() => handleAddStandardPack(sp)}
+                  className="p-3 rounded-xs bg-[#0C1013] hover:bg-teal/10 border border-white/10 hover:border-teal/60 text-left transition-all cursor-pointer group flex flex-col justify-between gap-1.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-white group-hover:text-teal transition-colors truncate">
+                        {sp.title}
+                      </div>
+                      {sp.subtitle && (
+                        <div className="text-[11px] text-[#94A3AD] truncate mt-0.5">
+                          {sp.subtitle}
+                        </div>
+                      )}
+                    </div>
+                    {sp.badge && (
+                      <span className="px-1.5 py-0.5 rounded-xs bg-teal/15 border border-teal/30 text-[9px] font-mono uppercase text-teal shrink-0">
+                        {sp.badge}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#94A3AD] pt-1 border-t border-white/[0.06]">
+                    <span>{sp.features?.length || 0} included services</span>
+                    <span className="text-teal font-medium inline-flex items-center gap-0.5">
+                      <Plus className="w-3 h-3" /> Select
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Empty State */}
       {packs.length === 0 ? (
-        <div className="p-4 bg-[#182024]/40 border border-white/[0.06] rounded-xs text-xs text-[#94A3AD]">
-          No wedding pack assigned yet. Add one or multiple packs (for example, <strong className="text-white/90">Pack Basic for Wteya</strong> + <strong className="text-white/90">Pack Basic for Mariage</strong>, or a custom pack).
-        </div>
+        !showPackPicker && (
+          <div className="p-4 bg-[#182024]/40 border border-white/[0.06] rounded-xs text-xs text-[#94A3AD]">
+            No wedding pack assigned yet. Click <strong className="text-teal">+ Add Studio Pack</strong> to choose a studio pack (e.g. <strong className="text-white/90">Pack Basic for Wteya</strong> + <strong className="text-white/90">Pack Basic for Mariage</strong>), or add a personalized pack.
+          </div>
+        )
       ) : (
         <div className="space-y-3">
           {packs.map((pack, idx) => {
@@ -460,27 +582,65 @@ export const ClientPackSelector: React.FC<ClientPackSelectorProps> = ({
                     {/* Standard Pack Fields (no individual price) */}
                     {pack.type === 'standard' ? (
                       <>
-                        <div className="space-y-1.5">
+                        <div className="space-y-2">
                           <label className="block text-xs font-medium text-[#94A3AD]">
                             Select Studio Pack
                           </label>
                           {isLoadingPacks ? (
-                            <div className="h-9 bg-[#0C1013] border border-white/10 rounded-xs animate-pulse" />
-                          ) : (
-                            <select
-                              value={selectedStudioPack?.id || ''}
-                              onChange={(e) => handleSelectStudioPack(idx, e.target.value)}
-                              className="w-full bg-[#0C1013] text-white border border-white/10 rounded-xs px-3 py-2 text-xs focus:outline-none focus:border-teal cursor-pointer"
-                            >
-                              {!selectedStudioPack && (
-                                <option value="">{pack.title || 'Choose a pack...'}</option>
-                              )}
-                              {studioPacks.map((sp) => (
-                                <option key={sp.id} value={sp.id}>
-                                  {sp.title} {sp.subtitle ? `— ${sp.subtitle}` : ''}
-                                </option>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {[0, 1, 2, 3].map((n) => (
+                                <div
+                                  key={n}
+                                  className="h-12 bg-[#0C1013] border border-white/10 rounded-xs animate-pulse"
+                                />
                               ))}
-                            </select>
+                            </div>
+                          ) : studioPacks.length === 0 ? (
+                            <div className="p-2.5 bg-[#0C1013] border border-white/10 rounded-xs text-xs text-[#94A3AD]">
+                              No studio packs available.
+                            </div>
+                          ) : (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {studioPacks.map((sp) => {
+                                const isSelected = selectedStudioPack?.id === sp.id;
+                                return (
+                                  <button
+                                    key={sp.id}
+                                    type="button"
+                                    onClick={() => handleSelectStudioPack(idx, sp.id)}
+                                    className={`p-2.5 rounded-xs border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                                      isSelected
+                                        ? 'bg-teal/15 border-teal text-white shadow-[0_0_12px_rgba(1,168,181,0.15)]'
+                                        : 'bg-[#0C1013] border-white/10 text-[#94A3AD] hover:border-white/25 hover:text-white'
+                                    }`}
+                                  >
+                                    <div className="min-w-0">
+                                      <div
+                                        className={`text-xs font-semibold truncate ${
+                                          isSelected ? 'text-teal' : 'text-white'
+                                        }`}
+                                      >
+                                        {sp.title}
+                                      </div>
+                                      {sp.subtitle && (
+                                        <div className="text-[10px] text-[#94A3AD] truncate mt-0.5">
+                                          {sp.subtitle}
+                                        </div>
+                                      )}
+                                    </div>
+                                    <span
+                                      className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                                        isSelected
+                                          ? 'bg-teal border-teal text-[#090C0E]'
+                                          : 'border-white/20'
+                                      }`}
+                                    >
+                                      {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
                           )}
                         </div>
 
