@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { LanguageProvider } from '@/context/LanguageContext';
 import './globals.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://everlensweddings.com';
@@ -75,8 +76,10 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-[#090C0E] text-[#F4F7F8] font-sans min-h-screen antialiased selection:bg-[#01A8B5] selection:text-[#090C0E]">
-        <div className="grain" aria-hidden="true" />
-        {children}
+        <LanguageProvider>
+          <div className="grain" aria-hidden="true" />
+          {children}
+        </LanguageProvider>
       </body>
 
     </html>

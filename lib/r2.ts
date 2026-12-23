@@ -299,7 +299,7 @@ export async function getPresignedDownloadUrl(
         }
 
         if (extractedKey) {
-          if (R2_PUBLIC_DOMAIN) {
+          if (R2_PUBLIC_DOMAIN && !options?.downloadFilename) {
             const cleanDomain = R2_PUBLIC_DOMAIN.replace(/^https?:\/\//, '').replace(/\/+$/, '');
             return `https://${cleanDomain}/${extractedKey}`;
           }
@@ -318,12 +318,17 @@ export async function getPresignedDownloadUrl(
             }
           }
 
+          const safeAsciiName = options?.downloadFilename
+            ? options.downloadFilename.replace(/["\\\r\n]/g, '').replace(/[^\x20-\x7E]/g, '_') || 'download'
+            : undefined;
+          const disposition = options?.downloadFilename
+            ? `attachment; filename="${safeAsciiName}"; filename*=UTF-8''${encodeURIComponent(options.downloadFilename)}`
+            : undefined;
+
           const command = new GetObjectCommand({
             Bucket: bucket,
             Key: extractedKey,
-            ResponseContentDisposition: options?.downloadFilename
-              ? `attachment; filename="${options.downloadFilename.replace(/"/g, '')}"`
-              : undefined,
+            ResponseContentDisposition: disposition,
             ResponseContentType: resolvedContentType,
           });
           return await getSignedUrl(r2Client, command, {
@@ -375,7 +380,7 @@ export async function getPresignedDownloadUrl(
   }
 
   const cleanKey = key.replace(/^\/+/, '');
-  if (R2_PUBLIC_DOMAIN) {
+  if (R2_PUBLIC_DOMAIN && !options?.downloadFilename) {
     const cleanDomain = R2_PUBLIC_DOMAIN.replace(/^https?:\/\//, '').replace(/\/+$/, '');
     return `https://${cleanDomain}/${cleanKey}`;
   }
@@ -394,12 +399,17 @@ export async function getPresignedDownloadUrl(
     }
   }
 
+  const safeAsciiName = options?.downloadFilename
+    ? options.downloadFilename.replace(/["\\\r\n]/g, '').replace(/[^\x20-\x7E]/g, '_') || 'download'
+    : undefined;
+  const disposition = options?.downloadFilename
+    ? `attachment; filename="${safeAsciiName}"; filename*=UTF-8''${encodeURIComponent(options.downloadFilename)}`
+    : undefined;
+
   const command = new GetObjectCommand({
     Bucket: bucket,
     Key: cleanKey,
-    ResponseContentDisposition: options?.downloadFilename
-      ? `attachment; filename="${options.downloadFilename.replace(/"/g, '')}"`
-      : undefined,
+    ResponseContentDisposition: disposition,
     ResponseContentType: resolvedContentType,
   });
 

@@ -145,7 +145,9 @@ export default async function GuestPage({ params }: GuestPageProps) {
           category: item.category,
           url: viewUrl,
           thumbnailUrl,
-          downloadUrl: `/api/portal/media/${item._id}/download`,
+          downloadUrl: gallery.guestPin
+            ? `/api/portal/media/${item._id}/download`
+            : `/api/portal/media/${item._id}/download?guestToken=${encodeURIComponent(token)}`,
         };
       })
     );

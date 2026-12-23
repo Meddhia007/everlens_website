@@ -17,10 +17,15 @@ import {
 import { clsx } from 'clsx';
 import { PortalProvider, usePortalContext, PortalSection } from '@/components/portal/PortalContext';
 import { ChangePasswordModal } from '@/components/portal/ChangePasswordModal';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import { formatEditorialDate } from '@/lib/date';
 
 function PortalLayoutInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { language } = useLanguage();
+  const tp = appTranslations[language].portal;
   const [clientInfo, setClientInfo] = useState<{
     coupleNames?: string;
     weddingDate?: string;
@@ -85,17 +90,17 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
     icon: React.ReactNode;
     badge?: number;
   }[] = [
-    { id: 'home', label: 'Home', icon: <Home className="w-4 h-4" /> },
-    { id: 'photos', label: 'Photos', icon: <ImageIcon className="w-4 h-4" /> },
-    { id: 'videos', label: 'Videos', icon: <PlayCircle className="w-4 h-4" /> },
+    { id: 'home', label: tp.navHome, icon: <Home className="w-4 h-4" /> },
+    { id: 'photos', label: tp.navPhotos, icon: <ImageIcon className="w-4 h-4" /> },
+    { id: 'videos', label: tp.navVideos, icon: <PlayCircle className="w-4 h-4" /> },
     {
       id: 'album',
-      label: 'Album',
+      label: tp.navAlbum,
       icon: <BookOpen className="w-4 h-4" />,
       badge: albumCount > 0 ? albumCount : undefined,
     },
-    { id: 'contract', label: 'Pack & Contract', mobileLabel: 'Contract', icon: <FileText className="w-4 h-4" /> },
-    { id: 'downloads', label: 'Downloads', icon: <Download className="w-4 h-4" /> },
+    { id: 'contract', label: tp.navContract, mobileLabel: tp.navContractMobile, icon: <FileText className="w-4 h-4" /> },
+    { id: 'downloads', label: tp.navDownloads, icon: <Download className="w-4 h-4" /> },
   ];
 
   const handleNavClick = (sectionId: PortalSection, e?: React.MouseEvent) => {
@@ -111,14 +116,14 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] font-sans antialiased">
       {/* ================= DESKTOP SIDEBAR ================= */}
-      <aside className="hidden md:flex flex-col justify-between w-64 bg-[#111619] border-r border-[#F4F7F8]/10 fixed inset-y-0 left-0 select-none z-30 overflow-y-auto">
+      <aside className="hidden md:flex flex-col justify-between w-64 bg-[#111619] border-e border-[#F4F7F8]/10 fixed inset-y-0 start-0 select-none z-30 overflow-y-auto">
         <div>
           {/* Studio Brand */}
           <div className="p-7 pb-6 border-b border-[#F4F7F8]/10">
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="text-left group cursor-pointer focus:outline-none inline-flex items-center"
+              className="text-start group cursor-pointer focus:outline-none inline-flex items-center"
             >
               <img
                 src="/dna-logo.png"
@@ -138,7 +143,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          {/* Core Navigation (5 sections only) */}
+          {/* Core Navigation */}
           <nav className="p-4 space-y-1" aria-label="Client Portal Navigation">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -148,7 +153,7 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   className={clsx(
-                    'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xs text-[13px] font-medium tracking-wide transition-all duration-200 cursor-pointer text-left',
+                    'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xs text-[13px] font-medium tracking-wide transition-all duration-200 cursor-pointer text-start',
                     isActive
                       ? 'bg-[#01A8B5] text-[#090C0E] font-semibold shadow-xs'
                       : 'text-[#F4F7F8]/70 hover:text-[#F4F7F8] hover:bg-[#182024]'
@@ -178,31 +183,35 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        {/* Bottom Exit Links */}
-        <div className="p-5 border-t border-[#F4F7F8]/10 space-y-1.5 shrink-0 bg-[#111619]">
+        {/* Bottom Language Switcher & Exit Links */}
+        <div className="p-5 border-t border-[#F4F7F8]/10 space-y-2 shrink-0 bg-[#111619]">
+          <div className="pb-1.5">
+            <LanguageSwitcher size="sm" fullWidth />
+          </div>
+
           <button
             type="button"
             onClick={() => setShowPasswordModal(true)}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/70 hover:text-[#F4F7F8] hover:bg-[#182024] transition-colors rounded-xs cursor-pointer text-left"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/70 hover:text-[#F4F7F8] hover:bg-[#182024] transition-colors rounded-xs cursor-pointer text-start"
           >
-            <KeyRound className="w-3.5 h-3.5 text-[#01A8B5]" />
-            <span>Change Password</span>
+            <KeyRound className="w-3.5 h-3.5 text-[#01A8B5] shrink-0" />
+            <span>{tp.changePassword}</span>
           </button>
           <button
             type="button"
             onClick={() => handleLogout('/')}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/60 hover:text-[#01A8B5] transition-colors rounded-xs cursor-pointer text-left"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/60 hover:text-[#01A8B5] transition-colors rounded-xs cursor-pointer text-start"
           >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>Return to Website</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+            <span>{tp.returnToWebsite}</span>
           </button>
           <button
             type="button"
             onClick={() => handleLogout('/portal/login')}
-            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/60 hover:text-[#F4F7F8] hover:bg-[#182024] transition-colors rounded-xs cursor-pointer text-left"
+            className="w-full flex items-center gap-2.5 px-3 py-2 text-[12px] text-[#F4F7F8]/60 hover:text-[#F4F7F8] hover:bg-[#182024] transition-colors rounded-xs cursor-pointer text-start"
           >
-            <LogOut className="w-3.5 h-3.5 text-[#01A8B5]" />
-            <span>Sign Out</span>
+            <LogOut className="w-3.5 h-3.5 text-[#01A8B5] shrink-0" />
+            <span>{tp.signOut}</span>
           </button>
         </div>
       </aside>
@@ -210,48 +219,44 @@ function PortalLayoutInner({ children }: { children: React.ReactNode }) {
       {/* ================= MAIN CONTENT AREA ================= */}
       <div
         id="portal-main-container"
-        className="min-h-screen flex flex-col min-w-0 md:pl-64 bg-[#090C0E]"
+        className="min-h-screen flex flex-col min-w-0 md:ps-64 bg-[#090C0E]"
       >
         {/* Mobile Minimal Top Bar */}
-        <header className="md:hidden flex items-center justify-between px-5 py-3 bg-[#111619]/90 backdrop-blur-md border-b border-[#F4F7F8]/10 sticky top-0 z-30">
+        <header className="md:hidden flex items-center justify-between gap-2 px-4 py-3 bg-[#111619]/90 backdrop-blur-md border-b border-[#F4F7F8]/10 sticky top-0 z-30">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="text-left cursor-pointer flex items-center gap-3"
+            className="text-start cursor-pointer flex items-center gap-2.5 min-w-0"
           >
             <img
               src="/dna-logo.png"
               alt="DNA Weddings"
-              className="h-11 w-auto object-contain"
+              className="h-9 w-auto object-contain shrink-0"
             />
-            <span className="text-[11px] text-[#F4F7F8]/60 block font-sans border-l border-[#F4F7F8]/15 pl-3">
+            <span className="text-[11px] text-[#F4F7F8]/60 block font-sans border-s border-[#F4F7F8]/15 ps-2.5 truncate">
               {coupleNamesDisplay}
             </span>
           </button>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitcher size="sm" />
             <button
               type="button"
               onClick={() => setShowPasswordModal(true)}
-              className="text-[11px] font-sans text-[#F4F7F8]/70 hover:text-[#01A8B5] transition-colors cursor-pointer inline-flex items-center gap-1"
-              title="Change Password"
+              className="p-1.5 text-[#F4F7F8]/70 hover:text-[#01A8B5] transition-colors cursor-pointer"
+              title={tp.changePassword}
+              aria-label={tp.changePassword}
             >
-              <KeyRound className="w-3.5 h-3.5 text-[#01A8B5]" />
-              <span>Password</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLogout('/')}
-              className="text-[11px] font-sans text-[#F4F7F8]/60 hover:text-[#01A8B5] transition-colors cursor-pointer"
-            >
-              Website
+              <KeyRound className="w-4 h-4 text-[#01A8B5]" />
             </button>
             <button
               type="button"
               onClick={() => handleLogout('/portal/login')}
-              className="text-[11px] font-sans text-[#01A8B5] hover:text-[#F4F7F8] transition-colors cursor-pointer"
+              className="p-1.5 text-[#01A8B5] hover:text-[#F4F7F8] transition-colors cursor-pointer"
+              title={tp.signOut}
+              aria-label={tp.signOut}
             >
-              Sign Out
+              <LogOut className="w-4 h-4" />
             </button>
           </div>
         </header>

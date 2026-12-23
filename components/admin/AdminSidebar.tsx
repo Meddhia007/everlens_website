@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/Logo';
 import { SignOutButton } from '@/components/SignOutButton';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import {
   LayoutDashboard,
   Users,
@@ -32,6 +35,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { openNewGallery } = useAdminModal();
+  const { language } = useLanguage();
+  const ta = appTranslations[language].admin;
 
   // Close mobile drawer on route change
   useEffect(() => {
@@ -40,34 +45,34 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
 
   const navSections = [
     {
-      title: 'MAIN',
+      title: ta.sectionMain,
       items: [
         {
-          label: 'Dashboard',
+          label: ta.dashboard,
           href: '/admin',
           icon: LayoutDashboard,
           isActive: pathname === '/admin',
         },
         {
-          label: 'Clients',
+          label: ta.clients,
           href: '/admin/galleries',
           icon: Users,
           isActive: pathname.startsWith('/admin/galleries'),
         },
         {
-          label: 'Inquiries',
+          label: ta.inquiries,
           href: '/admin/inquiries',
           icon: Inbox,
           isActive: pathname.startsWith('/admin/inquiries'),
         },
         {
-          label: 'Print Orders',
+          label: ta.printOrders,
           href: '/admin/prints',
           icon: Printer,
           isActive: pathname.startsWith('/admin/prints'),
         },
         {
-          label: 'Client Feedback',
+          label: ta.clientFeedback,
           href: '/admin/feedback',
           icon: Flag,
           isActive: pathname.startsWith('/admin/feedback'),
@@ -75,16 +80,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
       ],
     },
     {
-      title: 'CONTENT',
+      title: ta.sectionContent,
       items: [
         {
-          label: 'Portfolio Posts',
+          label: ta.portfolioPosts,
           href: '/admin/portfolio',
           icon: Copy,
           isActive: pathname.startsWith('/admin/portfolio'),
         },
         {
-          label: 'Wedding Packs',
+          label: ta.weddingPacks,
           href: '/admin/services',
           icon: Package,
           isActive: pathname.startsWith('/admin/services'),
@@ -92,16 +97,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
       ],
     },
     {
-      title: 'RESOURCES',
+      title: ta.sectionResources,
       items: [
         {
-          label: 'Equipment',
+          label: ta.equipment,
           href: '/admin/equipment',
           icon: Camera,
           isActive: pathname.startsWith('/admin/equipment'),
         },
         {
-          label: 'Categories',
+          label: ta.categories,
           href: '/admin/work-categories',
           icon: Tag,
           isActive: pathname.startsWith('/admin/work-categories'),
@@ -109,10 +114,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
       ],
     },
     {
-      title: 'SETTINGS',
+      title: ta.sectionSettings,
       items: [
         {
-          label: 'Admin Accounts',
+          label: ta.adminAccounts,
           href: '/admin/admins',
           icon: ShieldCheck,
           isActive: pathname.startsWith('/admin/admins'),
@@ -129,7 +134,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
           <Logo size="sm" href="/admin" theme="on-dark" />
           <div className="mt-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono tracking-wider uppercase bg-teal/10 text-teal border border-teal/25 w-fit">
             <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse" />
-            Studio Admin
+            {ta.studioAdmin}
           </div>
         </div>
         {mobileOpen && (
@@ -156,7 +161,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
                 const Icon = item.icon;
                 return (
                   <Link
-                    key={item.label}
+                    key={item.href}
                     href={item.href}
                     className={clsx(
                       'flex items-center gap-3 px-3 py-2 rounded-[8px] text-xs transition-all duration-200 ease-out font-sans',
@@ -175,8 +180,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
         ))}
       </div>
 
-      {/* Bottom Actions & Account */}
+      {/* Bottom Actions, Language Switcher & Account */}
       <div className="p-4 border-t border-white/[0.08] space-y-3 bg-[#0A0E0D]">
+        {/* Global Language Switcher */}
+        <LanguageSwitcher size="sm" fullWidth />
+
         {/* Quick Action Button - Opens Centered Modal */}
         <button
           type="button"
@@ -184,7 +192,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
           className="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-[8px] bg-gradient-to-b from-[#01B9C7] to-[#018E99] text-[#090C0E] font-medium text-xs shadow-sm hover:brightness-105 active:scale-[0.97] transition-all duration-150 ease-out cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-          <span>New Client</span>
+          <span>{ta.newClient}</span>
         </button>
 
         {/* Return to Website & Exit */}
@@ -201,9 +209,9 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
             }
             window.location.href = '/';
           }}
-          className="flex items-center justify-between w-full px-3 py-2 text-xs text-[#94A3AD] hover:text-[#01A8B5] hover:bg-white/[0.04] rounded-[8px] transition-colors cursor-pointer text-left"
+          className="flex items-center justify-between w-full px-3 py-2 text-xs text-[#94A3AD] hover:text-[#01A8B5] hover:bg-white/[0.04] rounded-[8px] transition-colors cursor-pointer text-start"
         >
-          <span>Return to Website</span>
+          <span>{ta.returnToWebsite}</span>
           <ExternalLink className="w-3 h-3 text-[#94A3AD]" />
         </button>
 
@@ -212,7 +220,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
           <Link
             href="/admin/admins"
             className="flex items-center gap-1.5 text-[11px] font-mono text-[#94A3AD] hover:text-teal transition-colors truncate max-w-[130px] group"
-            title="Manage Admin Accounts"
+            title={ta.adminAccounts}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-teal shrink-0 group-hover:scale-110 transition-transform" />
             <span className="truncate">{adminEmail || 'Admin'}</span>
@@ -231,26 +239,29 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
   return (
     <>
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 z-40 border-r border-white/[0.08]">
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 start-0 z-40 border-e border-white/[0.08]">
         {sidebarContent}
       </aside>
 
       {/* Mobile Top Header */}
-      <div className="md:hidden sticky top-0 z-40 bg-[#0C1013]/95 backdrop-blur-md border-b border-white/[0.08] px-4 h-14 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      <div className="md:hidden sticky top-0 z-40 bg-[#0C1013]/95 backdrop-blur-md border-b border-white/[0.08] px-4 h-14 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
           <Logo size="sm" href="/admin" theme="on-dark" />
-          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-mono uppercase bg-teal/10 text-teal border border-teal/25">
+          <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded-full text-[9px] font-mono uppercase bg-teal/10 text-teal border border-teal/25">
             Admin
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          className="p-2 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
-          aria-label="Open navigation menu"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <LanguageSwitcher size="sm" />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="p-2 text-[#94A3AD] hover:text-white rounded-xs hover:bg-white/10 transition-colors"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer Overlay */}
@@ -262,7 +273,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ adminEmail }) => {
             onClick={() => setMobileOpen(false)}
           />
           {/* Drawer content */}
-          <div className="fixed inset-y-0 left-0 w-72 max-w-[85vw] shadow-2xl z-50 animate-in slide-in-from-left duration-200">
+          <div className="fixed inset-y-0 start-0 w-72 max-w-[85vw] shadow-2xl z-50">
             {sidebarContent}
           </div>
         </div>

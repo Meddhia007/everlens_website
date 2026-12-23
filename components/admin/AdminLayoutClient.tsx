@@ -37,7 +37,7 @@ export const AdminLayoutClient: React.FC<AdminLayoutClientProps> = ({
     <AdminModalProvider>
       <div className="min-h-screen bg-[#090C0E] text-[#F4F7F8] font-sans">
         <AdminSidebar adminEmail={adminEmail} />
-        <div className="md:pl-64 min-h-screen flex flex-col">
+        <div className="md:ps-64 min-h-screen flex flex-col">
           {children}
         </div>
       </div>

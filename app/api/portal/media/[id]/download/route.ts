@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import { getPresignedDownloadUrl, isMockR2 } from '@/lib/r2';
 import { authorizeMediaAccess } from '@/lib/gallery-auth';
+import { connectToDatabase } from '@/lib/mongodb';
+import { MediaItem } from '@/models/MediaItem';
+import { Gallery } from '@/models/Gallery';
 import { logAuditEvent } from '@/lib/audit';
 import fs from 'fs';
 import path from 'path';
@@ -15,7 +19,41 @@ export async function GET(
   try {
     const { id } = await params;
     // Re-verify session identity and ownership of this specific media item on every request
-    const auth = await authorizeMediaAccess(request, id);
+    let auth = await authorizeMediaAccess(request, id);
+
+    // Fallback for open (no-PIN) guest links in case guest clicks download before background cookie verify finishes
+    if (!auth.success) {
+      const guestTokenParam = request.nextUrl.searchParams.get('guestToken')?.trim();
+      if (guestTokenParam && mongoose.Types.ObjectId.isValid(id)) {
+        await connectToDatabase();
+        const item = await MediaItem.findById(id).lean();
+        if (item) {
+          const gallery = await Gallery.findById(item.galleryId).lean();
+          const isOpenValidGuestGallery =
+            gallery &&
+            gallery.guestLinkToken === guestTokenParam &&
+            !gallery.guestPin &&
+            gallery.status !== 'archived' &&
+            !(gallery.expirationDate && new Date(gallery.expirationDate) < new Date());
+
+          if (isOpenValidGuestGallery) {
+            auth = {
+              success: true,
+              mediaItem: item,
+              gallery,
+              session: {
+                role: 'guest',
+                galleryId: gallery._id.toString(),
+                sub: gallery._id.toString(),
+                guestLinkToken: guestTokenParam,
+                coupleNames: gallery.coupleNames,
+              },
+            };
+          }
+        }
+      }
+    }
+
     if (!auth.success) {
       return auth.response;
     }
@@ -42,7 +80,7 @@ export async function GET(
     });
 
     // 1. Production Mode with Cloudflare R2
-    // Strict 15-minute download expiry (900 seconds)
+    // Strict 15-minute download expiry (900 seconds) with forced Content-Disposition: attachment
     if (!isMockR2) {
       const signedDownloadUrl = await getPresignedDownloadUrl(item.r2Key, 900, {
         downloadFilename: filename,

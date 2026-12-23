@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/Button';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import { Lock, ShieldAlert, Clock } from 'lucide-react';
 
 interface GuestPinEntryProps {
@@ -18,6 +21,9 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
   initialLockedOut = false,
   initialRemainingMinutes = 0,
 }) => {
+  const { language } = useLanguage();
+  const tg = appTranslations[language].guest;
+
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -49,7 +55,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
 
     const cleanPin = pin.trim();
     if (!cleanPin) {
-      setError('Please enter the guest PIN provided by the couple.');
+      setError(tg.pinRequiredError);
       return;
     }
 
@@ -89,6 +95,11 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
 
   return (
     <div className="w-full max-w-[420px] text-center relative z-10">
+      {/* Top Language Switcher */}
+      <div className="flex justify-center mb-4">
+        <LanguageSwitcher size="sm" />
+      </div>
+
       {/* Centered Glass Card on Obsidian Canvas */}
       <div className="bg-[#111619]/90 border border-white/[0.09] p-8 sm:p-10 rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-xl relative overflow-hidden">
         <div
@@ -103,13 +114,13 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
             {coupleNames}
           </h1>
           <p className="font-sans text-xs text-white/60 mt-2 leading-relaxed">
-            Enter the guest PIN to access the celebration collection.
+            {tg.pinSubtitle}
           </p>
         </div>
 
         {/* Error / Lockout Feedback */}
         {error && (
-          <div className="mb-6 p-3.5 bg-red-950/40 border-l-2 border-red-500 text-red-200 font-sans text-xs text-left flex items-start gap-2.5 rounded-r-md">
+          <div className="mb-6 p-3.5 bg-red-950/40 border-s-2 border-red-500 text-red-200 font-sans text-xs text-start flex items-start gap-2.5 rounded-e-md">
             {isLockedOut ? (
               <Clock className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             ) : (
@@ -119,7 +130,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
               <p className="leading-relaxed">{error}</p>
               {isLockedOut && (
                 <p className="text-[11px] text-white/50 mt-1 font-mono">
-                  Rate limit: 5 attempts per 15 minutes.
+                  {tg.rateLimitNote}
                 </p>
               )}
             </div>
@@ -127,13 +138,13 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-6 text-left">
+        <form onSubmit={handleSubmit} className="space-y-6 text-start">
           <div className="space-y-2">
             <label
               htmlFor="guest-pin"
               className="block font-mono text-[11px] uppercase tracking-widest text-white/60 font-medium"
             >
-              Guest PIN
+              {tg.guestPin}
             </label>
             <div className="relative">
               <input
@@ -149,7 +160,7 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
                 placeholder="••••"
                 className="w-full bg-[#090C0E] text-white text-center tracking-[0.5em] text-xl font-mono border border-white/15 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3 transition-all rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
               />
-              <Lock className="w-3.5 h-3.5 text-[#01A8B5]/60 absolute right-3.5 top-4 pointer-events-none" />
+              <Lock className="w-3.5 h-3.5 text-[#01A8B5]/60 absolute end-3.5 top-4 pointer-events-none" />
             </div>
           </div>
 
@@ -162,17 +173,17 @@ export const GuestPinEntry: React.FC<GuestPinEntryProps> = ({
               className="w-full justify-center rounded-full"
             >
               {isLoading
-                ? 'Unlocking Sanctuary...'
+                ? tg.unlocking
                 : isLockedOut
-                ? `Locked (${remainingMinutes}m)`
-                : 'Enter Wedding Gallery'}
+                ? `${tg.locked} (${remainingMinutes}m)`
+                : tg.enterGallery}
             </Button>
           </div>
         </form>
       </div>
 
       <div className="mt-6 text-xs text-white/35 font-mono tracking-widest uppercase">
-        DNA Weddings Archival Gallery Service
+        {tg.footerTagline}
       </div>
     </div>
   );

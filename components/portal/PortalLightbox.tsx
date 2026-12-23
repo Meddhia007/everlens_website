@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { HeartToggle } from './HeartToggle';
 import { VideoPlayer } from '@/components/shared/VideoPlayer';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import { clsx } from 'clsx';
 
 
@@ -66,6 +68,8 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
   maxCap = 50,
   onCommentPhoto,
 }) => {
+  const { language } = useLanguage();
+  const tp = appTranslations[language].portal;
   const currentItem = items[currentIndex];
 
   // Video streaming signed URL state
@@ -178,7 +182,7 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
     touchEndX.current = null;
   };
 
-  // Single-item high-res download
+  // Single-item high-res direct download
   const handleDownloadMaster = async () => {
     if (!currentItem || isDownloading) return;
     setIsDownloading(true);
@@ -187,7 +191,7 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
 
     try {
       const a = document.createElement('a');
-      a.href = `/api/portal/media/${currentItem._id}/download`;
+      a.href = currentItem.downloadUrl || `/api/portal/media/${currentItem._id}/download`;
       a.setAttribute('download', currentItem.originalFilename);
       document.body.appendChild(a);
       a.click();
@@ -222,11 +226,11 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
         {/* Simple Index Counter & Album Status */}
         <div className="flex items-center gap-3">
           <span className="text-xs font-sans text-white/70 tracking-wide">
-            {currentItem.type === 'video' ? 'Video' : 'Photograph'} {currentIndex + 1} of {items.length}
+            {currentItem.type === 'video' ? tp.video : tp.photograph} {currentIndex + 1} {tp.of} {items.length}
           </span>
           {currentItem.type === 'photo' && !isGuest && (
             <span className="text-[11px] font-sans text-[#01A8B5] bg-[#01A8B5]/15 px-2.5 py-0.5 rounded-[8px] border border-[#01A8B5]/30 font-medium">
-              {selectedIds.size} / {maxCap} selected
+              {selectedIds.size} / {maxCap} {tp.selectedCount}
             </span>
           )}
         </div>
@@ -247,10 +251,10 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
               {isSelected ? (
                 <>
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>✓ Selected</span>
+                  <span>{tp.selectedBadge}</span>
                 </>
               ) : (
-                <span>Select for Album</span>
+                <span>{tp.selectForAlbum}</span>
               )}
             </button>
           )}
@@ -260,22 +264,22 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
             onClick={handleDownloadMaster}
             disabled={isDownloading}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] border border-white/20 text-xs font-sans text-white/80 hover:text-white hover:border-white/40 bg-black/30 transition-all disabled:opacity-50 cursor-pointer active:scale-[0.97]"
-            title="Download original file"
+            title={currentItem.type === 'video' ? tp.downloadVideo : tp.downloadPhoto}
           >
             {isDownloading ? (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-[#01A8B5]" />
-                <span className="hidden sm:inline">Downloading...</span>
+                <span className="hidden sm:inline">{tp.downloading}</span>
               </>
             ) : downloadSuccess ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#01A8B5]" />
-                <span className="hidden sm:inline">Downloaded</span>
+                <span className="hidden sm:inline">{tp.downloaded}</span>
               </>
             ) : (
               <>
                 <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Download</span>
+                <span className="hidden sm:inline">{tp.download}</span>
               </>
             )}
           </button>
@@ -285,10 +289,10 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
               type="button"
               onClick={() => onCommentPhoto(currentItem)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-white/20 text-xs font-sans text-white/80 hover:text-white hover:border-[#01A8B5] hover:text-[#01A8B5] bg-black/30 transition-all cursor-pointer active:scale-[0.97]"
-              title="Flag an issue / comment on this photo"
+              title={tp.flagIssue}
             >
               <Flag className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Flag Issue</span>
+              <span className="hidden sm:inline">{tp.flagIssue}</span>
             </button>
           )}
 

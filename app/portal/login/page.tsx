@@ -5,11 +5,16 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/Button';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import { Lock } from 'lucide-react';
 
 function ClientLoginForm() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/portal';
+  const { language } = useLanguage();
+  const tp = appTranslations[language].portal;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,6 +60,11 @@ function ClientLoginForm() {
 
   return (
     <div className="w-full max-w-[430px] relative z-10">
+      {/* Top Language Switcher */}
+      <div className="flex justify-center mb-4">
+        <LanguageSwitcher size="sm" />
+      </div>
+
       {/* Card Container */}
       <div className="bg-[#111619]/90 border border-white/[0.09] p-8 sm:p-10 rounded-2xl shadow-[0_24px_70px_rgba(0,0,0,0.65)] backdrop-blur-xl relative overflow-hidden">
         <div
@@ -68,26 +78,26 @@ function ClientLoginForm() {
           <div className="inline-flex items-center gap-2 mt-6 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25">
             <Lock className="w-3 h-3 text-[#01A8B5]" />
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#5FD5DF] font-semibold">
-              Private Sanctuary
+              {tp.privateSanctuary}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl text-white font-medium mt-3 tracking-tight">
-            Client Gallery
+            {tp.clientGallery}
           </h1>
           <p className="font-sans text-xs text-white/60 mt-2 leading-relaxed">
-            Enter your registered email and gallery password provided in your delivery invitation.
+            {tp.loginSubtitle}
           </p>
         </div>
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 p-3.5 bg-red-950/40 border-l-2 border-red-500 text-red-200 font-sans text-xs text-left rounded-r-md">
+          <div className="mb-6 p-3.5 bg-red-950/40 border-s-2 border-red-500 text-red-200 font-sans text-xs text-start rounded-e-md">
             {error}
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5 text-left">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5 text-start">
           <input type="text" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="password" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
@@ -96,7 +106,7 @@ function ClientLoginForm() {
               htmlFor="client-email"
               className="block font-sans text-xs font-medium text-white/70"
             >
-              Client Email
+              {tp.clientEmail}
             </label>
             <input
               id="client-email"
@@ -112,7 +122,7 @@ function ClientLoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder={tp.emailPlaceholder}
               className="w-full bg-[#090C0E] text-white placeholder:text-white/30 border border-white/10 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3.5 text-xs rounded-xl transition-all"
             />
           </div>
@@ -122,7 +132,7 @@ function ClientLoginForm() {
               htmlFor="gallery-password"
               className="block font-sans text-xs font-medium text-white/70"
             >
-              Gallery Password
+              {tp.galleryPassword}
             </label>
             <input
               id="gallery-password"
@@ -138,7 +148,7 @@ function ClientLoginForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your gallery password"
+              placeholder={tp.passwordPlaceholder}
               className="w-full bg-[#090C0E] text-white placeholder:text-white/30 border border-white/10 focus:border-[#01A8B5] focus:ring-1 focus:ring-[#01A8B5] focus:outline-none py-3 px-3.5 text-xs rounded-xl transition-all"
             />
           </div>
@@ -151,7 +161,7 @@ function ClientLoginForm() {
               disabled={isLoading}
               className="w-full justify-center rounded-full"
             >
-              {isLoading ? 'Unlocking Gallery...' : 'Access Your Gallery'}
+              {isLoading ? tp.signingIn : tp.signIn}
             </Button>
           </div>
         </form>
@@ -163,7 +173,7 @@ function ClientLoginForm() {
           href="/"
           className="font-sans text-xs text-white/50 hover:text-[#01A8B5] transition-colors"
         >
-          ← Return to DNA Weddings Home
+          ← {tp.backToWebsite}
         </Link>
       </div>
     </div>

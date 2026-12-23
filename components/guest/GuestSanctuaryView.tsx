@@ -7,6 +7,9 @@ import { PortalLightbox, PortalMediaItem } from '../portal/PortalLightbox';
 import { extractClientGalleryCategories, formatCategoryLabel } from '@/lib/categories';
 import { formatEditorialDate } from '@/lib/date';
 import { Logo } from '@/components/Logo';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 import { Download, Clock } from 'lucide-react';
 
 interface GuestSanctuaryViewProps {
@@ -22,6 +25,9 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
   initialMedia,
   token,
 }) => {
+  const { language } = useLanguage();
+  const tg = appTranslations[language].guest;
+
   // Ensure guest session cookie is verified/stored in background for single-item downloads and streaming
   React.useEffect(() => {
     if (!token) return;
@@ -57,7 +63,7 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
   const guestTabs: TabItem[] = useMemo(() => {
     if (hasMultipleCelebrations) {
       return [
-        { id: 'all', label: 'All Celebrations' },
+        { id: 'all', label: tg.allCelebrations },
         ...clientCategories.map((c) => ({
           id: c.slug,
           label: c.label,
@@ -66,11 +72,11 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
     }
 
     // Single category: tab by format
-    const tabs: TabItem[] = [{ id: 'all', label: 'Photos & Videos' }];
-    if (photoCount > 0) tabs.push({ id: 'photos', label: 'Photos' });
-    if (filmCount > 0) tabs.push({ id: 'videos', label: 'Videos' });
+    const tabs: TabItem[] = [{ id: 'all', label: tg.photosAndVideos }];
+    if (photoCount > 0) tabs.push({ id: 'photos', label: tg.photos });
+    if (filmCount > 0) tabs.push({ id: 'videos', label: tg.videos });
     return tabs;
-  }, [hasMultipleCelebrations, clientCategories, photoCount, filmCount]);
+  }, [hasMultipleCelebrations, clientCategories, photoCount, filmCount, tg]);
 
   // Tab counts
   const tabCounts = useMemo(() => {
@@ -136,12 +142,12 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
 
   const activeTabLabel = useMemo(() => {
     if (hasMultipleCelebrations) {
-      if (activeCategoryTab === 'all') return 'All Celebrations';
+      if (activeCategoryTab === 'all') return tg.allCelebrations;
       const cat = clientCategories.find((c) => c.slug === activeCategoryTab);
       return cat?.label || formatCategoryLabel(activeCategoryTab);
     }
-    return guestTabs.find((t) => t.id === activeCategoryTab)?.label || 'Collection';
-  }, [hasMultipleCelebrations, activeCategoryTab, clientCategories, guestTabs]);
+    return guestTabs.find((t) => t.id === activeCategoryTab)?.label || tg.weddingGallery;
+  }, [hasMultipleCelebrations, activeCategoryTab, clientCategories, guestTabs, tg]);
 
   // Lightbox navigation
   const handleOpenLightbox = (index: number) => {
@@ -166,23 +172,26 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
       />
 
       {/* Top Frosted Glass Guest Navigation */}
-      <nav className="sticky top-0 z-30 bg-[#090C0E]/85 backdrop-blur-xl border-b border-white/[0.08] py-4 px-5 sm:px-10 flex items-center justify-between">
+      <nav className="sticky top-0 z-30 bg-[#090C0E]/85 backdrop-blur-xl border-b border-white/[0.08] py-3.5 px-4 sm:px-10 flex items-center justify-between gap-3">
         <Logo size="sm" theme="on-dark" />
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[10px] font-mono text-[#5FD5DF] uppercase tracking-[0.2em]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
-          <span>Guest Access</span>
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <LanguageSwitcher size="sm" />
+          <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#01A8B5]/10 border border-[#01A8B5]/25 text-[10px] font-mono text-[#5FD5DF] uppercase tracking-[0.2em]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#01A8B5]" />
+            <span>{tg.guestAccess}</span>
+          </div>
         </div>
       </nav>
 
       {/* Main Content Container */}
-      <main className="max-w-7xl mx-auto p-5 sm:p-10 space-y-10 text-left relative z-10">
+      <main className="max-w-7xl mx-auto p-5 sm:p-10 space-y-10 relative z-10">
         {/* Header Section */}
         <header className="space-y-5 border-b border-white/[0.08] pb-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="space-y-2.5">
               <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#01A8B5] font-mono font-semibold">
                 <span className="w-5 h-[1.5px] bg-[#01A8B5]" />
-                <span>Wedding Gallery</span>
+                <span>{tg.weddingGallery}</span>
               </span>
 
               <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-white tracking-tight">
@@ -196,11 +205,13 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
                     <span className="text-[#01A8B5]">•</span>
                   </>
                 )}
-                <span>{photoCount} Photographs</span>
+                <span>{photoCount} {tg.photographs}</span>
                 {filmCount > 0 && (
                   <>
                     <span className="text-[#01A8B5]">•</span>
-                    <span>{filmCount} Cinematic {filmCount === 1 ? 'Film' : 'Films'}</span>
+                    <span>
+                      {filmCount} {filmCount === 1 ? tg.cinematicFilm : tg.cinematicFilms}
+                    </span>
                   </>
                 )}
               </div>
@@ -217,7 +228,7 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
                 className="btn-shine flex items-center gap-2 px-5 py-2.5 bg-[#111619] border border-white/15 hover:border-[#01A8B5]/60 hover:bg-[#152024] rounded-full text-xs font-medium text-white transition-all cursor-pointer select-none shadow-sm"
               >
                 <Download className="w-3.5 h-3.5 text-[#01A8B5]" />
-                <span>Download Album (ZIP)</span>
+                <span>{tg.downloadAlbumZip}</span>
               </button>
             </div>
           </div>
@@ -227,12 +238,8 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
             <div className="p-4 bg-[#111619] border border-[#01A8B5]/30 rounded-xl flex items-start gap-3 text-xs font-sans text-white/80 animate-hero-content shadow-lg">
               <Clock className="w-4 h-4 text-[#01A8B5] shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-medium text-white">
-                  Master Archive Generation
-                </p>
-                <p className="text-white/60 leading-relaxed">
-                  Full-collection archive packaging is being prepared. You can view, stream films, and download individual full-resolution master photographs at any time by opening any photo in the gallery.
-                </p>
+                <p className="font-medium text-white">{tg.archiveTitle}</p>
+                <p className="text-white/60 leading-relaxed">{tg.archiveNotice}</p>
               </div>
             </div>
           )}
@@ -251,13 +258,13 @@ export const GuestSanctuaryView: React.FC<GuestSanctuaryViewProps> = ({
           {/* Secondary Type / Format Filter Pills (only when multiple celebrations and films exist) */}
           {hasMultipleCelebrations && filmCount > 0 && (
             <div className="flex items-center gap-2 pt-1 flex-wrap">
-              <span className="text-[11px] font-mono text-white/45 uppercase tracking-wider mr-1">
-                Format:
+              <span className="text-[11px] font-mono text-white/45 uppercase tracking-wider me-1">
+                {tg.format}
               </span>
               {[
-                { id: 'all', label: `All (${activeCelebrationTypeCounts.all})` },
-                { id: 'photo', label: `Photos (${activeCelebrationTypeCounts.photo})` },
-                { id: 'video', label: `Videos (${activeCelebrationTypeCounts.video})` },
+                { id: 'all', label: `${tg.all} (${activeCelebrationTypeCounts.all})` },
+                { id: 'photo', label: `${tg.photos} (${activeCelebrationTypeCounts.photo})` },
+                { id: 'video', label: `${tg.videos} (${activeCelebrationTypeCounts.video})` },
               ].map((btn) => (
                 <button
                   key={btn.id}

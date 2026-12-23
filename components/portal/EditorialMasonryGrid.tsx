@@ -4,6 +4,8 @@ import React from 'react';
 import { PortalMediaItem } from './PortalLightbox';
 import { Play, Film, Image as ImageIcon, Download, Flag } from 'lucide-react';
 import { HeartToggle } from './HeartToggle';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 
 interface EditorialMasonryGridProps {
   items: PortalMediaItem[];
@@ -34,33 +36,32 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
   isGuest = false,
   onCommentPhoto,
 }) => {
+  const { language } = useLanguage();
+  const tp = appTranslations[language].portal;
+
   if (items.length === 0) {
-    const isVideoSection = chapterLabel.toLowerCase().includes('video') || chapterLabel.toLowerCase().includes('film');
+    const isVideoSection =
+      chapterLabel.toLowerCase().includes('video') ||
+      chapterLabel.toLowerCase().includes('vidéo') ||
+      chapterLabel.toLowerCase().includes('film') ||
+      chapterLabel.includes('فيديو');
     return (
       <div
         className={`py-20 text-center space-y-2 rounded-[14px] ${
           isGuest
-            ? 'border border-ink/10 bg-cream-deep/30'
+            ? 'border border-white/10 bg-[#111619]/60'
             : 'border border-[#F4F7F8]/10 bg-[#111619]/60'
         }`}
       >
-        <p
-          className={`font-serif text-lg ${
-            isGuest ? 'text-ink/80' : 'text-[#F4F7F8]/80'
-          }`}
-        >
-          {isVideoSection ? 'No videos in this collection yet.' : 'No photographs in this collection yet.'}
+        <p className="font-serif text-lg text-[#F4F7F8]/80">
+          {isVideoSection ? tp.noVideosYet : tp.noPhotosYet}
         </p>
-        <p
-          className={`text-xs font-sans max-w-sm mx-auto leading-relaxed ${
-            isGuest ? 'text-ink/50' : 'text-[#F4F7F8]/45'
-          }`}
-        >
+        <p className="text-xs font-sans max-w-sm mx-auto leading-relaxed text-[#F4F7F8]/45">
           {isGuest
             ? isVideoSection
-              ? 'Videos for this collection will appear here once ready.'
-              : 'Photographs for this collection will appear here once ready.'
-            : 'Your wedding memories will appear here once ready.'}
+              ? tp.guestVideosReady
+              : tp.guestPhotosReady
+            : tp.clientMemoriesReady}
         </p>
       </div>
     );
@@ -71,6 +72,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
       {items.map((item, index) => {
         const isSelected = !isGuest && selectedIds.has(item._id);
         const currentNote = notes[item._id] ?? item.printNote ?? '';
+        const directDownloadHref = item.downloadUrl || `/api/portal/media/${item._id}/download`;
 
         return (
           <div
@@ -80,22 +82,21 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
           >
             {/* Image Container with natural proportions and quiet hover lift */}
             <div
-              className={`relative rounded-[14px] overflow-hidden ${
-                isGuest ? 'bg-cream-deep/40' : 'bg-[#111619]'
-              } card-lift transition-all duration-300 group-hover:brightness-105 ${
+              className={`relative rounded-[14px] overflow-hidden bg-[#111619] card-lift transition-all duration-300 group-hover:brightness-105 ${
                 item.type === 'video' ? 'aspect-[16/9]' : ''
               } ${
                 isSelected ? 'ring-2 ring-[#01A8B5] ring-offset-2 ring-offset-[#090C0E]' : ''
               }`}
             >
-              {/* Top-left action buttons (download, comment/flag issue) */}
-              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              {/* Top-left action buttons (direct single-item download, comment/flag issue) */}
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                 <a
-                  href={`/api/portal/media/${item._id}/download`}
+                  href={directDownloadHref}
                   download={item.originalFilename}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
-                  title={item.type === 'video' ? 'Download Video (MP4)' : 'Download Photo (JPG)'}
+                  className="w-8 h-8 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
+                  title={item.type === 'video' ? tp.downloadVideo : tp.downloadPhoto}
+                  aria-label={item.type === 'video' ? tp.downloadVideo : tp.downloadPhoto}
                 >
                   <Download className="w-3.5 h-3.5" />
                 </a>
@@ -106,8 +107,8 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                       e.stopPropagation();
                       onCommentPhoto(item);
                     }}
-                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
-                    title="Flag an issue / comment on this photo"
+                    className="w-8 h-8 rounded-full bg-black/65 hover:bg-black/90 backdrop-blur-xs text-white hover:text-[#01A8B5] flex items-center justify-center transition-colors shadow-md cursor-pointer"
+                    title={tp.flagIssue}
                   >
                     <Flag className="w-3.5 h-3.5" />
                   </button>
@@ -156,9 +157,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                   {/* Bottom Film Badge */}
                   <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 text-[#F4F7F8]/90 text-[11px] font-sans">
                     <Film className="w-3.5 h-3.5 text-[#01A8B5]" />
-                    <span className="font-medium">
-                      Wedding Video
-                    </span>
+                    <span className="font-medium">{tp.weddingVideo}</span>
                   </div>
                 </div>
               ) : item.url ? (
@@ -175,22 +174,10 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                 />
               ) : (
                 /* Fallback Placeholder */
-                <div
-                  className={`w-full aspect-[4/5] flex flex-col items-center justify-center space-y-2 p-4 text-center ${
-                    isGuest ? 'text-ink/30' : 'text-[#F4F7F8]/30'
-                  }`}
-                >
-                  <ImageIcon
-                    className={`w-6 h-6 ${
-                      isGuest ? 'text-ink/25' : 'text-[#F4F7F8]/25'
-                    }`}
-                  />
-                  <span
-                    className={`text-[11px] font-sans ${
-                      isGuest ? 'text-ink/40' : 'text-[#F4F7F8]/40'
-                    }`}
-                  >
-                    Photograph
+                <div className="w-full aspect-[4/5] flex flex-col items-center justify-center space-y-2 p-4 text-center text-[#F4F7F8]/30">
+                  <ImageIcon className="w-6 h-6 text-[#F4F7F8]/25" />
+                  <span className="text-[11px] font-sans text-[#F4F7F8]/40">
+                    {tp.photograph}
                   </span>
                 </div>
               )}
@@ -199,12 +186,12 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
             {/* Optional Print Note Underline Field: Appears ONLY on selected photos */}
             {!isGuest && item.type === 'photo' && isSelected && !locked && onUpdateNote && (
               <div
-                className="pt-1 px-1 text-left animate-in fade-in duration-200"
+                className="pt-1 px-1 text-start animate-in fade-in duration-200"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 shrink-0 font-medium">
-                    Note:
+                    {tp.noteLabel}
                   </span>
                   <input
                     type="text"
@@ -216,7 +203,7 @@ export const EditorialMasonryGrid: React.FC<EditorialMasonryGridProps> = ({
                         (e.target as HTMLInputElement).blur();
                       }
                     }}
-                    placeholder="e.g. Make B&W, Crop tighter..."
+                    placeholder={tp.notePlaceholder}
                     className="flex-1 bg-transparent border-b border-cream/20 focus:border-amber-400 text-xs py-1 px-0.5 text-cream placeholder:text-cream/35 outline-none transition-colors font-sans"
                   />
                 </div>

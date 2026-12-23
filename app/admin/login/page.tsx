@@ -4,12 +4,16 @@ import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Logo } from '@/components/Logo';
-import { Button } from '@/components/Button';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { useLanguage } from '@/context/LanguageContext';
+import { appTranslations } from '@/lib/app-translations';
 
 function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/admin';
+  const { language } = useLanguage();
+  const ta = appTranslations[language].admin;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -57,6 +61,11 @@ function AdminLoginForm() {
 
   return (
     <div className="w-full max-w-[420px] relative z-10">
+      {/* Top Language Switcher */}
+      <div className="flex justify-center mb-4">
+        <LanguageSwitcher size="sm" />
+      </div>
+
       {/* Card Container */}
       <div className="bg-[#111619] border border-white/10 p-8 sm:p-10 rounded-xs shadow-2xl backdrop-blur-xl">
         {/* Logo & Header */}
@@ -65,26 +74,26 @@ function AdminLoginForm() {
           <div className="inline-flex items-center gap-2 mt-6 px-2.5 py-1 rounded-full bg-teal/10 border border-teal/20">
             <span className="w-1.5 h-1.5 rounded-full bg-teal shadow-[0_0_6px_rgba(1, 168, 181,0.8)]" />
             <span className="text-[11px] font-mono uppercase tracking-wider text-teal font-medium">
-              Studio Portal
+              {ta.studioPortal}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl text-[#F4F7F8] font-normal mt-3 tracking-tight">
-            Studio Admin
+            {ta.studioAdmin}
           </h1>
           <p className="text-xs text-[#94A3AD] font-sans mt-2">
-            Sign in to manage client collections, media archives, and print orders.
+            {ta.loginSubtitle}
           </p>
         </div>
 
         {/* Error Message */}
         {error && (
-          <div className="mb-6 p-3.5 bg-red-950/40 border-l-2 border-red-500 text-red-300 text-xs font-sans text-left rounded-r-xs">
+          <div className="mb-6 p-3.5 bg-red-950/40 border-s-2 border-red-500 text-red-300 text-xs font-sans text-start rounded-e-xs">
             {error}
           </div>
         )}
 
         {/* Form */}
-        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5 text-left">
+        <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5 text-start">
           {/* Hidden inputs to prevent aggressive browser autofill popups */}
           <input type="text" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <input type="password" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -94,7 +103,7 @@ function AdminLoginForm() {
               htmlFor="admin-email"
               className="block text-xs font-sans font-medium text-[#94A3AD]"
             >
-              Studio Email
+              {ta.studioEmail}
             </label>
             <input
               id="admin-email"
@@ -110,7 +119,7 @@ function AdminLoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder={ta.emailPlaceholder}
               className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
             />
           </div>
@@ -121,7 +130,7 @@ function AdminLoginForm() {
                 htmlFor="admin-password"
                 className="block text-xs font-sans font-medium text-[#94A3AD]"
               >
-                Password
+                {ta.password}
               </label>
             </div>
             <input
@@ -138,7 +147,7 @@ function AdminLoginForm() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
+              placeholder={ta.passwordPlaceholder}
               className="w-full bg-[#182024] text-white placeholder:text-white/30 border border-white/10 focus:border-teal focus:ring-1 focus:ring-teal focus:outline-none py-2.5 px-3 text-xs rounded-xs transition-all"
             />
           </div>
@@ -149,7 +158,7 @@ function AdminLoginForm() {
               disabled={isLoading}
               className="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-sans text-xs font-semibold tracking-wide transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
             >
-              {isLoading ? 'Signing In...' : 'Sign In to Studio'}
+              {isLoading ? ta.signingIn : ta.signIn}
             </button>
           </div>
         </form>
@@ -161,7 +170,7 @@ function AdminLoginForm() {
           href="/"
           className="text-xs text-[#94A3AD] hover:text-white transition-colors underline underline-offset-4"
         >
-          ← Return to DNA Weddings Home
+          ← {ta.backToWebsite}
         </Link>
       </div>
     </div>
