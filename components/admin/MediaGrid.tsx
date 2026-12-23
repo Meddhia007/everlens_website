@@ -18,6 +18,7 @@ import {
   X,
   Calendar,
   Loader2,
+  FolderInput,
 } from 'lucide-react';
 
 export interface MediaItemData {
@@ -48,6 +49,7 @@ interface MediaGridProps {
   galleryId?: string;
   items: MediaItemData[];
   onItemUpdated?: (updatedItem: MediaItemData) => void;
+  onItemsUpdated?: (updatedIds: string[], patch: Partial<MediaItemData>) => void;
   onItemDeleted?: (deletedId: string) => void;
   onItemsDeleted?: (deletedIds: string[]) => void;
 }
@@ -74,6 +76,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
   galleryId,
   items,
   onItemUpdated,
+  onItemsUpdated,
   onItemDeleted,
   onItemsDeleted,
 }) => {
@@ -85,11 +88,14 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
   const [filterPortfolioOnly, setFilterPortfolioOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('date_desc');
 
-  // Multi-select & Bulk Delete State
+  // Multi-select & Bulk Actions State
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const lastClickedIndexRef = useRef<number | null>(null);
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [isBulkUpdatingCategory, setIsBulkUpdatingCategory] = useState(false);
+  const [bulkTargetCategory, setBulkTargetCategory] = useState<string>('mariage');
   const [bulkError, setBulkError] = useState<string | null>(null);
+  const [bulkSuccess, setBulkSuccess] = useState<string | null>(null);
 
   // Per-item action state
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -319,6 +325,63 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
       setBulkError(err?.message || 'Bulk delete failed.');
     } finally {
       setIsBulkDeleting(false);
+    }
+  };
+
+  // Bulk move selected items to another celebration category (e.g. Wteya -> Mariage)
+  const handleBulkCategoryChange = async () => {
+    const idsToUpdate = Array.from(selectedIds);
+    if (idsToUpdate.length === 0 || isBulkUpdatingCategory || isBulkDeleting || !bulkTargetCategory) {
+      return;
+    }
+
+    const targetGalleryId = galleryId || items[0]?.galleryId;
+    if (!targetGalleryId) return;
+
+    setIsBulkUpdatingCategory(true);
+    setBulkError(null);
+    setBulkSuccess(null);
+
+    try {
+      const res = await fetch(`/api/admin/galleries/${targetGalleryId}/media`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mediaIds: idsToUpdate,
+          category: bulkTargetCategory,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to move selected items.');
+      }
+
+      const updatedIds: string[] = Array.isArray(data.updatedIds)
+        ? data.updatedIds
+        : idsToUpdate;
+
+      if (onItemsUpdated) {
+        onItemsUpdated(updatedIds, { category: bulkTargetCategory });
+      } else if (onItemUpdated) {
+        const idSet = new Set(updatedIds);
+        items.forEach((it) => {
+          if (idSet.has(it._id)) {
+            onItemUpdated({ ...it, category: bulkTargetCategory });
+          }
+        });
+      }
+
+      setSelectedIds(new Set());
+      const label = formatCategoryLabel(bulkTargetCategory);
+      setBulkSuccess(
+        `Moved ${updatedIds.length} ${updatedIds.length === 1 ? 'item' : 'items'} to ${label}.`
+      );
+      setTimeout(() => setBulkSuccess(null), 4000);
+    } catch (err: any) {
+      setBulkError(err?.message || 'Failed to update celebration category.');
+    } finally {
+      setIsBulkUpdatingCategory(false);
     }
   };
 
@@ -582,25 +645,58 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
             <span className="text-white font-medium">
               {selectedCount === 1 ? '1 item selected' : `${selectedCount} items selected`}
             </span>
-            <span className="text-[11px] text-[#94A3AD] hidden sm:inline">
+            <span className="text-[11px] text-[#94A3AD] hidden lg:inline">
               (Tip: hold Shift + Click to select a range)
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Bulk Move Celebration Category */}
+            <div className="inline-flex items-center gap-1.5 bg-[#0C1013] border border-teal/35 rounded-xs pl-2.5 pr-1 py-1">
+              <FolderInput className="w-3.5 h-3.5 text-teal shrink-0 pointer-events-none" />
+              <select
+                value={bulkTargetCategory}
+                onChange={(e) => setBulkTargetCategory(e.target.value)}
+                disabled={isBulkUpdatingCategory || isBulkDeleting}
+                aria-label="Target celebration for selected items"
+                className="bg-transparent border-0 text-xs text-white focus:outline-none cursor-pointer pr-1 disabled:opacity-50"
+              >
+                {categoryOptions.map((c) => (
+                  <option key={c.slug} value={c.slug} className="bg-[#111619] text-white">
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={handleBulkCategoryChange}
+                disabled={isBulkUpdatingCategory || isBulkDeleting}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xs bg-teal hover:bg-[#018F9A] text-[#090C0E] font-semibold text-[11px] transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {isBulkUpdatingCategory ? (
+                  <>
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Moving...</span>
+                  </>
+                ) : (
+                  <span>Move ({selectedCount})</span>
+                )}
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => setSelectedIds(new Set())}
-              disabled={isBulkDeleting}
+              disabled={isBulkDeleting || isBulkUpdatingCategory}
               className="px-3 py-1.5 rounded-xs bg-[#182024] hover:bg-white/10 border border-white/10 text-xs text-[#94A3AD] hover:text-white transition-colors cursor-pointer disabled:opacity-50"
             >
-              Clear Selection
+              Clear
             </button>
 
             <button
               type="button"
               onClick={handleBulkDelete}
-              disabled={isBulkDeleting}
+              disabled={isBulkDeleting || isBulkUpdatingCategory}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xs bg-red-600 hover:bg-red-500 text-white font-medium text-xs transition-colors shadow-sm cursor-pointer disabled:opacity-50"
             >
               {isBulkDeleting ? (
@@ -611,7 +707,7 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
               ) : (
                 <>
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span>Delete Selected ({selectedCount})</span>
+                  <span>Delete ({selectedCount})</span>
                 </>
               )}
             </button>
@@ -619,7 +715,13 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
         </div>
       )}
 
-      {/* Bulk Delete Error Banner */}
+      {/* Bulk Action Feedback Banners */}
+      {bulkSuccess && (
+        <div className="p-3 bg-teal/10 border border-teal/35 text-teal text-xs rounded-xs flex items-center gap-2">
+          <Check className="w-4 h-4 shrink-0" />
+          <span>{bulkSuccess}</span>
+        </div>
+      )}
       {bulkError && (
         <div className="p-3 bg-red-950/40 border border-red-500/30 text-red-300 text-xs rounded-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />

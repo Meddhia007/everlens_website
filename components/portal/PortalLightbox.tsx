@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   ChevronLeft,
@@ -208,15 +209,15 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
     }
   };
 
-  if (!isOpen || !currentItem) return null;
+  if (!isOpen || !currentItem || typeof document === 'undefined') return null;
 
   const hasPrev = currentIndex > 0;
   const hasNext = currentIndex < items.length - 1;
   const isSelected = currentItem ? selectedIds.has(currentItem._id) : false;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-[#0D1513]/98 backdrop-blur-md flex flex-col justify-between select-none animate-hero-content"
+      className="fixed inset-0 !m-0 z-[9999] bg-[#090C0E] flex flex-col justify-between select-none"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -398,7 +399,8 @@ export const PortalLightbox: React.FC<PortalLightboxProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 

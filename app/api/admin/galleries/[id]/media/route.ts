@@ -212,6 +212,81 @@ export async function POST(
   }
 }
 
+// PATCH: Bulk update celebration category for selected media items in this gallery
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const admin = await authenticateAdmin(request);
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized studio access' }, { status: 401 });
+    }
+
+    const galleryId = id;
+    if (!mongoose.Types.ObjectId.isValid(galleryId)) {
+      return NextResponse.json({ error: 'Invalid gallery ID' }, { status: 400 });
+    }
+
+    const body = await request.json().catch(() => ({}));
+    const rawIds: unknown[] = Array.isArray(body.mediaIds) ? body.mediaIds : [];
+    const validIds = rawIds.filter(
+      (mid): mid is string => typeof mid === 'string' && mongoose.Types.ObjectId.isValid(mid)
+    );
+    const category =
+      typeof body.category === 'string' ? body.category.trim().toLowerCase() : '';
+
+    if (validIds.length === 0) {
+      return NextResponse.json(
+        { error: 'Please select at least one media item to update.' },
+        { status: 400 }
+      );
+    }
+
+    if (!category || category.length > 80) {
+      return NextResponse.json(
+        { error: 'A valid target celebration category is required.' },
+        { status: 400 }
+      );
+    }
+
+    await connectToDatabase();
+
+    // Update only items belonging strictly to this gallery
+    const matchingItems = await MediaItem.find({
+      _id: { $in: validIds },
+      galleryId,
+    })
+      .select('_id')
+      .lean();
+
+    if (matchingItems.length === 0) {
+      return NextResponse.json({ error: 'No matching media items found.' }, { status: 404 });
+    }
+
+    const confirmedIds = matchingItems.map((item) => item._id.toString());
+
+    await MediaItem.updateMany(
+      { _id: { $in: confirmedIds }, galleryId },
+      { $set: { category } }
+    );
+
+    return NextResponse.json({
+      success: true,
+      updatedCount: confirmedIds.length,
+      updatedIds: confirmedIds,
+      category,
+    });
+  } catch (error: any) {
+    console.error('Failed to bulk update media category:', error);
+    return NextResponse.json(
+      { error: error?.message || 'Failed to update selected items' },
+      { status: 500 }
+    );
+  }
+}
+
 // DELETE: Bulk delete multiple media items belonging to this gallery
 export async function DELETE(
   request: NextRequest,

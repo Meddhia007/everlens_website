@@ -476,6 +476,13 @@ export default function GalleryDetailPage() {
     );
   };
 
+  const handleMediaBulkUpdated = (updatedIds: string[], patch: Partial<MediaItemData>) => {
+    const idSet = new Set(updatedIds);
+    setMediaItems((prev) =>
+      prev.map((item) => (idSet.has(item._id) ? { ...item, ...patch } : item))
+    );
+  };
+
   const handleMediaDeleted = (deletedId: string) => {
     setMediaItems((prev) => prev.filter((item) => item._id !== deletedId));
     setGallery((prev) =>
@@ -1811,6 +1818,7 @@ export default function GalleryDetailPage() {
               galleryId={galleryId}
               items={mediaItems}
               onItemUpdated={handleMediaUpdated}
+              onItemsUpdated={handleMediaBulkUpdated}
               onItemDeleted={handleMediaDeleted}
               onItemsDeleted={handleMediaBulkDeleted}
             />
