@@ -447,29 +447,31 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
             </span>
 
             {/* Type Filter */}
-            <select
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value as any)}
-              aria-label="Filter by type"
-              className="bg-[#182024] border border-white/10 rounded-xs px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-teal cursor-pointer"
-            >
-              <option value="all">All Types</option>
-              <option value="photo">Photos only</option>
-              <option value="video">Videos only</option>
-            </select>
+            <div className="inline-flex items-center bg-[#182024] border border-white/10 focus-within:border-teal rounded-xs px-2.5 py-1.5 transition-colors">
+              <select
+                value={filterType}
+                onChange={(e) => setFilterType(e.target.value as any)}
+                aria-label="Filter by type"
+                className="bg-transparent border-0 text-xs text-white focus:outline-none cursor-pointer pr-1"
+              >
+                <option value="all" className="bg-[#111619] text-white">All Types</option>
+                <option value="photo" className="bg-[#111619] text-white">Photos only</option>
+                <option value="video" className="bg-[#111619] text-white">Videos only</option>
+              </select>
+            </div>
 
             {/* Date Filter */}
-            <div className="relative inline-flex items-center">
-              <Calendar className="w-3 h-3 text-teal absolute left-2.5 pointer-events-none" />
+            <div className="inline-flex items-center gap-1.5 bg-[#182024] border border-white/10 focus-within:border-teal rounded-xs pl-2.5 pr-2 py-1.5 transition-colors">
+              <Calendar className="w-3.5 h-3.5 text-teal shrink-0 pointer-events-none" />
               <select
                 value={filterDate}
                 onChange={(e) => setFilterDate(e.target.value)}
                 aria-label="Filter by upload date"
-                className="bg-[#182024] border border-white/10 rounded-xs pl-7 pr-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-teal cursor-pointer"
+                className="bg-transparent border-0 text-xs text-white focus:outline-none cursor-pointer pr-1"
               >
-                <option value="all">All Dates</option>
+                <option value="all" className="bg-[#111619] text-white">All Dates</option>
                 {dateOptions.map((d) => (
-                  <option key={d.key} value={d.key}>
+                  <option key={d.key} value={d.key} className="bg-[#111619] text-white">
                     {d.label}
                   </option>
                 ))}
@@ -477,35 +479,37 @@ export const MediaGrid: React.FC<MediaGridProps> = ({
             </div>
 
             {/* Category / Celebration Filter */}
-            <select
-              value={filterCategory}
-              onChange={(e) => setFilterCategory(e.target.value)}
-              aria-label="Filter by celebration"
-              className="bg-[#182024] border border-white/10 rounded-xs px-2.5 py-1.5 text-xs text-teal font-medium focus:outline-none focus:border-teal cursor-pointer"
-            >
-              <option value="all">All Celebrations</option>
-              {categoryOptions.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+            <div className="inline-flex items-center bg-[#182024] border border-white/10 focus-within:border-teal rounded-xs px-2.5 py-1.5 transition-colors">
+              <select
+                value={filterCategory}
+                onChange={(e) => setFilterCategory(e.target.value)}
+                aria-label="Filter by celebration"
+                className="bg-transparent border-0 text-xs text-teal font-medium focus:outline-none cursor-pointer pr-1"
+              >
+                <option value="all" className="bg-[#111619] text-white">All Celebrations</option>
+                {categoryOptions.map((c) => (
+                  <option key={c.slug} value={c.slug} className="bg-[#111619] text-white">
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
 
             {/* Sort By (Name / Date / Type) */}
-            <div className="relative inline-flex items-center">
-              <ArrowUpDown className="w-3 h-3 text-teal absolute left-2.5 pointer-events-none" />
+            <div className="inline-flex items-center gap-1.5 bg-[#182024] border border-white/10 focus-within:border-teal rounded-xs pl-2.5 pr-2 py-1.5 transition-colors">
+              <ArrowUpDown className="w-3.5 h-3.5 text-teal shrink-0 pointer-events-none" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 aria-label="Sort media"
-                className="bg-[#182024] border border-white/10 rounded-xs pl-7 pr-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-teal cursor-pointer"
+                className="bg-transparent border-0 text-xs text-white focus:outline-none cursor-pointer pr-1"
               >
-                <option value="date_desc">Date: Newest First</option>
-                <option value="date_asc">Date: Oldest First</option>
-                <option value="name_asc">Name: A → Z</option>
-                <option value="name_desc">Name: Z → A</option>
-                <option value="type_photo">Type: Photos First</option>
-                <option value="type_video">Type: Videos First</option>
+                <option value="date_desc" className="bg-[#111619] text-white">Date: Newest First</option>
+                <option value="date_asc" className="bg-[#111619] text-white">Date: Oldest First</option>
+                <option value="name_asc" className="bg-[#111619] text-white">Name: A → Z</option>
+                <option value="name_desc" className="bg-[#111619] text-white">Name: Z → A</option>
+                <option value="type_photo" className="bg-[#111619] text-white">Type: Photos First</option>
+                <option value="type_video" className="bg-[#111619] text-white">Type: Videos First</option>
               </select>
             </div>
           </div>
