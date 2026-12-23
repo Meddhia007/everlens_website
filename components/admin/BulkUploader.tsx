@@ -11,6 +11,7 @@ import {
   RotateCcw,
   X,
   FilePlus,
+  Clock,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { formatCategoryLabel, STANDARD_CATEGORY_NAMES } from '@/lib/categories';
@@ -53,6 +54,11 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
   const [targetCategory, setTargetCategory] = useState<string>('mariage');
   const [availableCategories, setAvailableCategories] = useState<Array<{ slug: string; name: string }>>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Strict 1-by-1 sequential upload queue state
+  const pendingQueueRef = useRef<UploadQueueItem[]>([]);
+  const isProcessingRef = useRef<boolean>(false);
+  const cancelledIdsRef = useRef<Set<string>>(new Set());
 
   // Load custom categories from server if configured
   React.useEffect(() => {
@@ -153,9 +159,11 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
     });
   };
 
-  // Perform direct-to-R2 upload using XMLHttpRequest
+  // Perform direct-to-R2 upload using XMLHttpRequest (resolves only when this single file finishes)
   const startFileUpload = useCallback(
-    async (item: UploadQueueItem) => {
+    async (item: UploadQueueItem): Promise<void> => {
+      if (cancelledIdsRef.current.has(item.id)) return;
+
       // 1. Request presigned PUT URL from server
       setQueue((prev) =>
         prev.map((q) => (q.id === item.id ? { ...q, status: 'requesting_url', progress: 5 } : q))
@@ -217,126 +225,149 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         return;
       }
 
+      if (cancelledIdsRef.current.has(item.id)) return;
+
       // 2. Direct upload to Cloudflare R2 (Next.js server touches 0 bytes)
-      const xhr = new XMLHttpRequest();
+      await new Promise<void>((resolve) => {
+        const xhr = new XMLHttpRequest();
 
-      setQueue((prev) =>
-        prev.map((q) =>
-          q.id === item.id ? { ...q, status: 'uploading', progress: 10, xhr } : q
-        )
-      );
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id ? { ...q, status: 'uploading', progress: 10, xhr } : q
+          )
+        );
 
-      xhr.upload.onprogress = (event) => {
-        if (event.lengthComputable) {
-          // Scale progress 10% to 90% during binary transfer
-          const percent = 10 + Math.round((event.loaded / event.total) * 80);
-          setQueue((prev) =>
-            prev.map((q) => (q.id === item.id ? { ...q, progress: percent } : q))
-          );
-        }
-      };
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            // Scale progress 10% to 90% during binary transfer
+            const percent = 10 + Math.round((event.loaded / event.total) * 80);
+            setQueue((prev) =>
+              prev.map((q) => (q.id === item.id ? { ...q, progress: percent } : q))
+            );
+          }
+        };
 
-      xhr.onload = async () => {
-        if (xhr.status >= 200 && xhr.status < 300) {
-          // 3. Extract and upload video poster if video
-          let thumbnailR2Key: string | undefined = undefined;
-          if (mediaType === 'video') {
-            try {
-              const thumbBlob = await extractVideoThumbnail(item.file);
-              if (thumbBlob) {
-                const thumbPresignRes = await fetch(`/api/admin/galleries/${galleryId}/media/presigned`, {
+        xhr.onload = async () => {
+          try {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              // 3. Extract and upload video poster if video
+              let thumbnailR2Key: string | undefined = undefined;
+              if (mediaType === 'video') {
+                try {
+                  const thumbBlob = await extractVideoThumbnail(item.file);
+                  if (thumbBlob) {
+                    const thumbPresignRes = await fetch(`/api/admin/galleries/${galleryId}/media/presigned`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        filename: `${item.name.replace(/\.[^/.]+$/, '')}.thumb.jpg`,
+                        contentType: 'image/jpeg',
+                        fileSize: thumbBlob.size,
+                        isThumbnail: true,
+                      }),
+                    });
+                    if (thumbPresignRes.ok) {
+                      const thumbData = await thumbPresignRes.json();
+                      if (thumbData.uploadUrl) {
+                        await fetch(thumbData.uploadUrl, {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'image/jpeg' },
+                          body: thumbBlob,
+                        });
+                        thumbnailR2Key = thumbData.r2Key;
+                      }
+                    }
+                  }
+                } catch (thumbErr) {
+                  console.warn('Video thumbnail generation skipped:', thumbErr);
+                }
+              }
+
+              // 4. Register MediaItem in MongoDB
+              setQueue((prev) =>
+                prev.map((q) => (q.id === item.id ? { ...q, status: 'saving', progress: 95 } : q))
+              );
+
+              try {
+                const saveRes = await fetch(`/api/admin/galleries/${galleryId}/media`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
-                    filename: `${item.name.replace(/\.[^/.]+$/, '')}.thumb.jpg`,
-                    contentType: 'image/jpeg',
-                    fileSize: thumbBlob.size,
-                    isThumbnail: true,
+                    originalFilename: item.name,
+                    r2Key,
+                    thumbnailR2Key,
+                    type: mediaType,
+                    category: item.category || targetCategory || (mediaType === 'video' ? 'films' : 'mariage'),
+                    isPublicPortfolio: false,
                   }),
                 });
-                if (thumbPresignRes.ok) {
-                  const thumbData = await thumbPresignRes.json();
-                  if (thumbData.uploadUrl) {
-                    await fetch(thumbData.uploadUrl, {
-                      method: 'PUT',
-                      headers: { 'Content-Type': 'image/jpeg' },
-                      body: thumbBlob,
-                    });
-                    thumbnailR2Key = thumbData.r2Key;
+
+                const saveData = await saveRes.json();
+
+                if (!saveRes.ok) {
+                  if (saveRes.status === 409 || saveData.duplicate) {
+                    setQueue((prev) =>
+                      prev.map((q) =>
+                        q.id === item.id
+                          ? {
+                              ...q,
+                              status: 'duplicate',
+                              progress: 0,
+                              errorMessage:
+                                saveData.error || 'Already uploaded in this client gallery — skipped.',
+                            }
+                          : q
+                      )
+                    );
+                    return;
                   }
+                  throw new Error(saveData.error || 'Failed to register media item in database.');
                 }
-              }
-            } catch (thumbErr) {
-              console.warn('Video thumbnail generation skipped:', thumbErr);
-            }
-          }
 
-          // 4. Register MediaItem in MongoDB
-          setQueue((prev) =>
-            prev.map((q) => (q.id === item.id ? { ...q, status: 'saving', progress: 95 } : q))
-          );
+                setQueue((prev) =>
+                  prev.map((q) =>
+                    q.id === item.id
+                      ? { ...q, status: 'completed', progress: 100, errorMessage: undefined }
+                      : q
+                  )
+                );
 
-          try {
-            const saveRes = await fetch(`/api/admin/galleries/${galleryId}/media`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                originalFilename: item.name,
-                r2Key,
-                thumbnailR2Key,
-                type: mediaType,
-                category: item.category || targetCategory || (mediaType === 'video' ? 'films' : 'mariage'),
-                isPublicPortfolio: false,
-              }),
-            });
-
-            const saveData = await saveRes.json();
-
-            if (!saveRes.ok) {
-              if (saveRes.status === 409 || saveData.duplicate) {
+                if (onUploadComplete && saveData.mediaItem) {
+                  onUploadComplete(saveData.mediaItem);
+                }
+              } catch (dbErr: any) {
                 setQueue((prev) =>
                   prev.map((q) =>
                     q.id === item.id
                       ? {
                           ...q,
-                          status: 'duplicate',
-                          progress: 0,
-                          errorMessage:
-                            saveData.error || 'Already uploaded in this client gallery — skipped.',
+                          status: 'error',
+                          errorMessage: dbErr?.message || 'Database registration failed',
                         }
                       : q
                   )
                 );
-                return;
               }
-              throw new Error(saveData.error || 'Failed to register media item in database.');
+            } else {
+              setQueue((prev) =>
+                prev.map((q) =>
+                  q.id === item.id
+                    ? {
+                        ...q,
+                        status: 'error',
+                        progress: 0,
+                        errorMessage: `R2 upload rejected (HTTP ${xhr.status}). Check R2 CORS / credentials.`,
+                      }
+                    : q
+                )
+              );
             }
-
-            setQueue((prev) =>
-              prev.map((q) =>
-                q.id === item.id
-                  ? { ...q, status: 'completed', progress: 100, errorMessage: undefined }
-                  : q
-              )
-            );
-
-            if (onUploadComplete && saveData.mediaItem) {
-              onUploadComplete(saveData.mediaItem);
-            }
-          } catch (dbErr: any) {
-            setQueue((prev) =>
-              prev.map((q) =>
-                q.id === item.id
-                  ? {
-                      ...q,
-                      status: 'error',
-                      errorMessage: dbErr?.message || 'Database registration failed',
-                    }
-                  : q
-              )
-            );
+          } finally {
+            resolve();
           }
-        } else {
+        };
+
+        xhr.onerror = () => {
           setQueue((prev) =>
             prev.map((q) =>
               q.id === item.id
@@ -344,49 +375,58 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     ...q,
                     status: 'error',
                     progress: 0,
-                    errorMessage: `R2 upload rejected (HTTP ${xhr.status}). Check R2 CORS / credentials.`,
+                    errorMessage: 'Network error communicating with R2 endpoint. Check bucket CORS.',
                   }
                 : q
             )
           );
-        }
-      };
+          resolve();
+        };
 
-      xhr.onerror = () => {
-        setQueue((prev) =>
-          prev.map((q) =>
-            q.id === item.id
-              ? {
-                  ...q,
-                  status: 'error',
-                  progress: 0,
-                  errorMessage: 'Network error communicating with R2 endpoint. Check bucket CORS.',
-                }
-              : q
-          )
-        );
-      };
+        xhr.onabort = () => {
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === item.id
+                ? { ...q, status: 'error', progress: 0, errorMessage: 'Upload cancelled' }
+                : q
+            )
+          );
+          resolve();
+        };
 
-      xhr.onabort = () => {
-        setQueue((prev) =>
-          prev.map((q) =>
-            q.id === item.id
-              ? { ...q, status: 'error', progress: 0, errorMessage: 'Upload cancelled' }
-              : q
-          )
-        );
-      };
-
-      xhr.open('PUT', uploadUrl);
-      const effectiveContentType =
-        item.file.type || (item.type === 'video' ? 'video/mp4' : 'image/jpeg');
-      xhr.setRequestHeader('Content-Type', effectiveContentType);
-      xhr.send(item.file);
+        xhr.open('PUT', uploadUrl);
+        const effectiveContentType =
+          item.file.type || (item.type === 'video' ? 'video/mp4' : 'image/jpeg');
+        xhr.setRequestHeader('Content-Type', effectiveContentType);
+        xhr.send(item.file);
+      });
     },
     [galleryId, targetCategory, onUploadComplete]
   );
 
-  // Add files to queue and start uploading (skipping duplicates already in this exact gallery)
+  // Sequential 1-by-1 queue runner: guarantees only ONE file uploads at any moment
+  const processNextInQueue = useCallback(async () => {
+    if (isProcessingRef.current) return;
+    isProcessingRef.current = true;
+
+    try {
+      while (pendingQueueRef.current.length > 0) {
+        const nextItem = pendingQueueRef.current.shift();
+        if (!nextItem || cancelledIdsRef.current.has(nextItem.id)) {
+          continue;
+        }
+        await startFileUpload(nextItem);
+      }
+    } finally {
+      isProcessingRef.current = false;
+      // In case new files arrived right as the loop exited
+      if (pendingQueueRef.current.length > 0) {
+        processNextInQueue();
+      }
+    }
+  }, [startFileUpload]);
+
+  // Add files to queue and upload strictly one by one (skipping duplicates already in this exact gallery)
   const handleAddFiles = (files: FileList | File[]) => {
     const knownNames = new Set<string>(
       existingFilenames.map((name) => name.trim().toLowerCase())
@@ -396,7 +436,8 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         q.status === 'queued' ||
         q.status === 'requesting_url' ||
         q.status === 'uploading' ||
-        q.status === 'saving'
+        q.status === 'saving' ||
+        q.status === 'completed'
       ) {
         knownNames.add(q.name.trim().toLowerCase());
       }
@@ -431,12 +472,12 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
       }
     });
 
-    setQueue((prev) => [...newItems, ...prev]);
+    setQueue((prev) => [...prev, ...newItems]);
 
-    // Start non-duplicate uploads concurrently
-    toUpload.forEach((item) => {
-      startFileUpload(item);
-    });
+    if (toUpload.length > 0) {
+      pendingQueueRef.current.push(...toUpload);
+      processNextInQueue();
+    }
   };
 
   // Drag & Drop handlers
@@ -462,15 +503,29 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
     }
   };
 
-  // Individual retry (doesn't block other uploads)
+  // Individual retry: puts file back into the 1-by-1 sequential queue
   const handleRetry = (id: string) => {
     const item = queue.find((q) => q.id === id);
     if (!item) return;
-    startFileUpload(item);
+
+    cancelledIdsRef.current.delete(id);
+    const resetItem: UploadQueueItem = {
+      ...item,
+      status: 'queued',
+      progress: 0,
+      errorMessage: undefined,
+      xhr: undefined,
+    };
+
+    setQueue((prev) => prev.map((q) => (q.id === id ? resetItem : q)));
+    pendingQueueRef.current.push(resetItem);
+    processNextInQueue();
   };
 
   // Cancel / remove from queue
   const handleRemove = (id: string) => {
+    cancelledIdsRef.current.add(id);
+    pendingQueueRef.current = pendingQueueRef.current.filter((q) => q.id !== id);
     setQueue((prev) => {
       const target = prev.find((q) => q.id === id);
       if (target?.xhr && target.status === 'uploading') {
@@ -488,7 +543,10 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
     setQueue((prev) => prev.filter((q) => q.status !== 'duplicate'));
   };
 
-  const activeCount = queue.filter((q) => q.status === 'uploading' || q.status === 'requesting_url').length;
+  const activeCount = queue.filter(
+    (q) => q.status === 'uploading' || q.status === 'requesting_url' || q.status === 'saving'
+  ).length;
+  const queuedCount = queue.filter((q) => q.status === 'queued').length;
   const completedCount = queue.filter((q) => q.status === 'completed').length;
   const duplicateCount = queue.filter((q) => q.status === 'duplicate').length;
   const errorCount = queue.filter((q) => q.status === 'error').length;
@@ -577,7 +635,17 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
               </span>
               {activeCount > 0 && (
                 <span className="text-[11px] text-teal font-mono">
-                  {activeCount} uploading...
+                  Uploading 1 by 1{queuedCount > 0 ? ` · ${queuedCount} waiting` : '...'}
+                </span>
+              )}
+              {activeCount === 0 && queuedCount > 0 && (
+                <span className="text-[11px] text-[#94A3AD] font-mono">
+                  {queuedCount} waiting in queue
+                </span>
+              )}
+              {completedCount > 0 && (
+                <span className="text-[11px] text-teal/80 font-mono">
+                  {completedCount} uploaded
                 </span>
               )}
               {duplicateCount > 0 && (
@@ -616,12 +684,21 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
 
           {/* Queue Items */}
           <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
-            {queue.map((item) => (
+            {queue.map((item) => {
+              const isActive =
+                item.status === 'requesting_url' ||
+                item.status === 'uploading' ||
+                item.status === 'saving';
+              return (
               <div
                 key={item.id}
-                className={`p-2.5 border rounded-xs space-y-1.5 text-xs font-sans ${
+                className={`p-2.5 border rounded-xs space-y-1.5 text-xs font-sans transition-colors ${
                   item.status === 'duplicate'
                     ? 'bg-amber-500/5 border-amber-500/30'
+                    : isActive
+                    ? 'bg-[#182024] border-teal/45 shadow-[0_0_12px_rgba(1,168,181,0.12)]'
+                    : item.status === 'queued'
+                    ? 'bg-[#141B1F] border-white/[0.06] opacity-80'
                     : 'bg-[#182024] border-white/10'
                 }`}
               >
@@ -646,6 +723,13 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
 
                   {/* Status & Actions */}
                   <div className="flex items-center gap-2 shrink-0">
+                    {item.status === 'queued' && (
+                      <span className="text-[10px] text-[#94A3AD] font-mono inline-flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-[#94A3AD]/70" />
+                        <span>Waiting</span>
+                      </span>
+                    )}
+
                     {item.status === 'uploading' && (
                       <span className="text-[11px] font-mono text-teal">
                         {item.progress}%
@@ -708,7 +792,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                 </div>
 
                 {/* Progress Bar */}
-                {item.status !== 'completed' && item.status !== 'duplicate' && (
+                {item.status !== 'completed' && item.status !== 'duplicate' && item.status !== 'queued' && (
                   <div className="w-full bg-white/10 h-1 rounded-full overflow-hidden">
                     <div
                       className={`h-1 transition-all duration-150 rounded-full ${
@@ -731,7 +815,8 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                   </p>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
