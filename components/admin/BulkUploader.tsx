@@ -25,6 +25,7 @@ export interface UploadQueueItem {
   category: string;
   progress: number;
   status: 'queued' | 'requesting_url' | 'uploading' | 'saving' | 'completed' | 'duplicate' | 'error';
+  statusDetail?: string;
   errorMessage?: string;
   xhr?: XMLHttpRequest;
 }
@@ -159,12 +160,466 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
     });
   };
 
-  // Perform direct-to-R2 upload using XMLHttpRequest (resolves only when this single file finishes)
+  // Shared finalization: extract video poster frame (optional) & register MediaItem in MongoDB
+  const finalizeMediaRecord = useCallback(
+    async (item: UploadQueueItem, r2Key: string, mediaType: 'photo' | 'video') => {
+      let thumbnailR2Key: string | undefined = undefined;
+      if (mediaType === 'video') {
+        try {
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === item.id
+                ? { ...q, status: 'saving', progress: 93, statusDetail: 'Generating preview...' }
+                : q
+            )
+          );
+          const thumbBlob = await extractVideoThumbnail(item.file);
+          if (thumbBlob) {
+            const thumbPresignRes = await fetch(
+              `/api/admin/galleries/${galleryId}/media/presigned`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  filename: `${item.name.replace(/\.[^/.]+$/, '')}.thumb.jpg`,
+                  contentType: 'image/jpeg',
+                  fileSize: thumbBlob.size,
+                  isThumbnail: true,
+                }),
+              }
+            );
+            if (thumbPresignRes.ok) {
+              const thumbData = await thumbPresignRes.json();
+              if (thumbData.uploadUrl) {
+                await fetch(thumbData.uploadUrl, {
+                  method: 'PUT',
+                  headers: { 'Content-Type': 'image/jpeg' },
+                  body: thumbBlob,
+                });
+                thumbnailR2Key = thumbData.r2Key;
+              }
+            }
+          }
+        } catch (thumbErr) {
+          console.warn('Video thumbnail generation skipped:', thumbErr);
+        }
+      }
+
+      setQueue((prev) =>
+        prev.map((q) =>
+          q.id === item.id ? { ...q, status: 'saving', progress: 96, statusDetail: undefined } : q
+        )
+      );
+
+      try {
+        const saveRes = await fetch(`/api/admin/galleries/${galleryId}/media`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            originalFilename: item.name,
+            r2Key,
+            thumbnailR2Key,
+            type: mediaType,
+            category:
+              item.category || targetCategory || (mediaType === 'video' ? 'films' : 'mariage'),
+            isPublicPortfolio: false,
+          }),
+        });
+
+        const saveData = await saveRes.json();
+
+        if (!saveRes.ok) {
+          if (saveRes.status === 409 || saveData.duplicate) {
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      status: 'duplicate',
+                      progress: 0,
+                      statusDetail: undefined,
+                      errorMessage:
+                        saveData.error || 'Already uploaded in this client gallery — skipped.',
+                    }
+                  : q
+              )
+            );
+            return;
+          }
+          throw new Error(saveData.error || 'Failed to register media item in database.');
+        }
+
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id
+              ? {
+                  ...q,
+                  status: 'completed',
+                  progress: 100,
+                  statusDetail: undefined,
+                  errorMessage: undefined,
+                  xhr: undefined,
+                }
+              : q
+          )
+        );
+
+        if (onUploadComplete && saveData.mediaItem) {
+          onUploadComplete(saveData.mediaItem);
+        }
+      } catch (dbErr: any) {
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id
+              ? {
+                  ...q,
+                  status: 'error',
+                  statusDetail: undefined,
+                  errorMessage: dbErr?.message || 'Database registration failed',
+                  xhr: undefined,
+                }
+              : q
+          )
+        );
+      }
+    },
+    [galleryId, targetCategory, onUploadComplete]
+  );
+
+  // Multipart chunked direct-to-R2 upload for large files (> 50MB, supports multi-GB 4K wedding films)
+  const uploadMultipartFile = useCallback(
+    async (item: UploadQueueItem): Promise<void> => {
+      const CHUNK_SIZE = 25 * 1024 * 1024; // 25 MB per chunk (fast, resilient, well within R2 10,000 parts)
+      const SIGN_BATCH_SIZE = 15;
+      const MAX_PART_RETRIES = 4;
+
+      setQueue((prev) =>
+        prev.map((q) =>
+          q.id === item.id
+            ? { ...q, status: 'requesting_url', progress: 2, statusDetail: 'Starting chunked upload...' }
+            : q
+        )
+      );
+
+      let uploadId = '';
+      let r2Key = '';
+      let mediaType: 'photo' | 'video' = item.type;
+
+      try {
+        const createRes = await fetch(`/api/admin/galleries/${galleryId}/media/multipart`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create',
+            filename: item.name,
+            contentType: item.file.type || (item.type === 'video' ? 'video/mp4' : 'image/jpeg'),
+            fileSize: item.size,
+          }),
+        });
+
+        const createData = await createRes.json();
+
+        if (!createRes.ok) {
+          if (createRes.status === 409 || createData.duplicate) {
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      status: 'duplicate',
+                      progress: 0,
+                      statusDetail: undefined,
+                      errorMessage:
+                        createData.error || 'Already uploaded in this client gallery — skipped.',
+                    }
+                  : q
+              )
+            );
+            return;
+          }
+          throw new Error(createData.error || 'Failed to initiate multipart upload.');
+        }
+
+        if (createData.isMock) {
+          // Local mock environment fallback: finish via standard single presigned upload
+          throw new Error('FALLBACK_SINGLE_PUT');
+        }
+
+        uploadId = createData.uploadId;
+        r2Key = createData.r2Key;
+        mediaType = createData.type || item.type;
+      } catch (err: any) {
+        if (err?.message === 'FALLBACK_SINGLE_PUT') {
+          throw err;
+        }
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id
+              ? {
+                  ...q,
+                  status: 'error',
+                  progress: 0,
+                  statusDetail: undefined,
+                  errorMessage: err?.message || 'Failed to start multipart upload',
+                }
+              : q
+          )
+        );
+        return;
+      }
+
+      const abortRemote = () => {
+        if (!uploadId || !r2Key) return;
+        fetch(`/api/admin/galleries/${galleryId}/media/multipart`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'abort', r2Key, uploadId }),
+        }).catch(() => {});
+      };
+
+      const totalParts = Math.ceil(item.size / CHUNK_SIZE);
+      const uploadedParts: Array<{ PartNumber: number; ETag: string }> = [];
+      let completedBytes = 0;
+
+      const uploadSinglePart = (
+        partUrl: string,
+        chunk: Blob,
+        partNumber: number
+      ): Promise<string> =>
+        new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === item.id
+                ? {
+                    ...q,
+                    status: 'uploading',
+                    statusDetail: `Part ${partNumber}/${totalParts}`,
+                    xhr,
+                  }
+                : q
+            )
+          );
+
+          xhr.upload.onprogress = (event) => {
+            if (event.lengthComputable) {
+              const totalLoaded = completedBytes + event.loaded;
+              const pct = Math.min(92, 5 + Math.round((totalLoaded / item.size) * 87));
+              setQueue((prev) =>
+                prev.map((q) =>
+                  q.id === item.id
+                    ? { ...q, progress: pct, statusDetail: `Part ${partNumber}/${totalParts}` }
+                    : q
+                )
+              );
+            }
+          };
+
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              const etag = xhr.getResponseHeader('ETag') || xhr.getResponseHeader('etag');
+              if (!etag) {
+                reject(
+                  new Error(
+                    'Cloudflare R2 did not expose the ETag header. Please add "ETag" to ExposeHeaders in your R2 bucket CORS policy.'
+                  )
+                );
+                return;
+              }
+              resolve(etag.trim());
+            } else {
+              reject(new Error(`Part ${partNumber} rejected (HTTP ${xhr.status}).`));
+            }
+          };
+
+          xhr.onerror = () => {
+            reject(new Error(`Network error uploading part ${partNumber}/${totalParts}.`));
+          };
+
+          xhr.onabort = () => {
+            reject(new Error('UPLOAD_CANCELLED'));
+          };
+
+          xhr.open('PUT', partUrl);
+          xhr.send(chunk);
+        });
+
+      try {
+        // Process parts sequentially in fresh presigned batches (prevents URL expiry on multi-hour uploads)
+        for (let batchStart = 1; batchStart <= totalParts; batchStart += SIGN_BATCH_SIZE) {
+          if (cancelledIdsRef.current.has(item.id)) {
+            abortRemote();
+            return;
+          }
+
+          const batchEnd = Math.min(totalParts, batchStart + SIGN_BATCH_SIZE - 1);
+          const partNumbers: number[] = [];
+          for (let p = batchStart; p <= batchEnd; p++) partNumbers.push(p);
+
+          const signRes = await fetch(`/api/admin/galleries/${galleryId}/media/multipart`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'sign-parts',
+              r2Key,
+              uploadId,
+              partNumbers,
+            }),
+          });
+          const signData = await signRes.json();
+          if (!signRes.ok || !Array.isArray(signData.parts)) {
+            throw new Error(signData.error || 'Failed to sign multipart chunk URLs.');
+          }
+
+          for (const signedPart of signData.parts as Array<{ partNumber: number; uploadUrl: string }>) {
+            if (cancelledIdsRef.current.has(item.id)) {
+              abortRemote();
+              return;
+            }
+
+            const startByte = (signedPart.partNumber - 1) * CHUNK_SIZE;
+            const endByte = Math.min(item.size, startByte + CHUNK_SIZE);
+            const chunk = item.file.slice(startByte, endByte);
+
+            let partEtag = '';
+            let lastErr: any = null;
+
+            for (let attempt = 1; attempt <= MAX_PART_RETRIES; attempt++) {
+              if (cancelledIdsRef.current.has(item.id)) {
+                abortRemote();
+                return;
+              }
+              try {
+                partEtag = await uploadSinglePart(
+                  signedPart.uploadUrl,
+                  chunk,
+                  signedPart.partNumber
+                );
+                lastErr = null;
+                break;
+              } catch (err: any) {
+                lastErr = err;
+                if (
+                  err?.message === 'UPLOAD_CANCELLED' ||
+                  String(err?.message || '').includes('ETag')
+                ) {
+                  throw err;
+                }
+                if (attempt < MAX_PART_RETRIES) {
+                  const delayMs = attempt * 1500;
+                  setQueue((prev) =>
+                    prev.map((q) =>
+                      q.id === item.id
+                        ? {
+                            ...q,
+                            statusDetail: `Retrying part ${signedPart.partNumber}/${totalParts} (${attempt}/${MAX_PART_RETRIES - 1})...`,
+                          }
+                        : q
+                    )
+                  );
+                  await new Promise((r) => setTimeout(r, delayMs));
+                }
+              }
+            }
+
+            if (lastErr) {
+              throw lastErr;
+            }
+
+            completedBytes += chunk.size;
+            uploadedParts.push({ PartNumber: signedPart.partNumber, ETag: partEtag });
+          }
+        }
+
+        if (cancelledIdsRef.current.has(item.id)) {
+          abortRemote();
+          return;
+        }
+
+        // Complete multipart upload on Cloudflare R2
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id
+              ? { ...q, status: 'saving', progress: 92, statusDetail: 'Assembling video on R2...' }
+              : q
+          )
+        );
+
+        const completeRes = await fetch(`/api/admin/galleries/${galleryId}/media/multipart`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'complete',
+            r2Key,
+            uploadId,
+            parts: uploadedParts,
+          }),
+        });
+        const completeData = await completeRes.json();
+        if (!completeRes.ok) {
+          throw new Error(completeData.error || 'Failed to finalize multipart upload on R2.');
+        }
+
+        await finalizeMediaRecord(item, r2Key, mediaType);
+      } catch (err: any) {
+        abortRemote();
+        if (err?.message === 'UPLOAD_CANCELLED' || cancelledIdsRef.current.has(item.id)) {
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === item.id
+                ? {
+                    ...q,
+                    status: 'error',
+                    progress: 0,
+                    statusDetail: undefined,
+                    errorMessage: 'Upload cancelled',
+                    xhr: undefined,
+                  }
+                : q
+            )
+          );
+          return;
+        }
+
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === item.id
+              ? {
+                  ...q,
+                  status: 'error',
+                  progress: 0,
+                  statusDetail: undefined,
+                  errorMessage: err?.message || 'Multipart upload failed. Please retry.',
+                  xhr: undefined,
+                }
+              : q
+          )
+        );
+      }
+    },
+    [galleryId, finalizeMediaRecord]
+  );
+
+  // Perform direct-to-R2 upload (automatically uses 25MB multipart chunks for files > 50MB)
   const startFileUpload = useCallback(
     async (item: UploadQueueItem): Promise<void> => {
       if (cancelledIdsRef.current.has(item.id)) return;
 
-      // 1. Request presigned PUT URL from server
+      const MULTIPART_THRESHOLD = 50 * 1024 * 1024; // 50 MB
+      if (item.size > MULTIPART_THRESHOLD) {
+        try {
+          await uploadMultipartFile(item);
+          return;
+        } catch (err: any) {
+          if (err?.message !== 'FALLBACK_SINGLE_PUT') {
+            return;
+          }
+          // Continue to single PUT in local mock R2 mode
+        }
+      }
+
+      // 1. Request presigned PUT URL from server (for photos & clips <= 50MB)
       setQueue((prev) =>
         prev.map((q) => (q.id === item.id ? { ...q, status: 'requesting_url', progress: 5 } : q))
       );
@@ -227,7 +682,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
 
       if (cancelledIdsRef.current.has(item.id)) return;
 
-      // 2. Direct upload to Cloudflare R2 (Next.js server touches 0 bytes)
+      // 2. Direct single-PUT upload to Cloudflare R2 (Next.js server touches 0 bytes)
       await new Promise<void>((resolve) => {
         const xhr = new XMLHttpRequest();
 
@@ -250,104 +705,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         xhr.onload = async () => {
           try {
             if (xhr.status >= 200 && xhr.status < 300) {
-              // 3. Extract and upload video poster if video
-              let thumbnailR2Key: string | undefined = undefined;
-              if (mediaType === 'video') {
-                try {
-                  const thumbBlob = await extractVideoThumbnail(item.file);
-                  if (thumbBlob) {
-                    const thumbPresignRes = await fetch(`/api/admin/galleries/${galleryId}/media/presigned`, {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({
-                        filename: `${item.name.replace(/\.[^/.]+$/, '')}.thumb.jpg`,
-                        contentType: 'image/jpeg',
-                        fileSize: thumbBlob.size,
-                        isThumbnail: true,
-                      }),
-                    });
-                    if (thumbPresignRes.ok) {
-                      const thumbData = await thumbPresignRes.json();
-                      if (thumbData.uploadUrl) {
-                        await fetch(thumbData.uploadUrl, {
-                          method: 'PUT',
-                          headers: { 'Content-Type': 'image/jpeg' },
-                          body: thumbBlob,
-                        });
-                        thumbnailR2Key = thumbData.r2Key;
-                      }
-                    }
-                  }
-                } catch (thumbErr) {
-                  console.warn('Video thumbnail generation skipped:', thumbErr);
-                }
-              }
-
-              // 4. Register MediaItem in MongoDB
-              setQueue((prev) =>
-                prev.map((q) => (q.id === item.id ? { ...q, status: 'saving', progress: 95 } : q))
-              );
-
-              try {
-                const saveRes = await fetch(`/api/admin/galleries/${galleryId}/media`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    originalFilename: item.name,
-                    r2Key,
-                    thumbnailR2Key,
-                    type: mediaType,
-                    category: item.category || targetCategory || (mediaType === 'video' ? 'films' : 'mariage'),
-                    isPublicPortfolio: false,
-                  }),
-                });
-
-                const saveData = await saveRes.json();
-
-                if (!saveRes.ok) {
-                  if (saveRes.status === 409 || saveData.duplicate) {
-                    setQueue((prev) =>
-                      prev.map((q) =>
-                        q.id === item.id
-                          ? {
-                              ...q,
-                              status: 'duplicate',
-                              progress: 0,
-                              errorMessage:
-                                saveData.error || 'Already uploaded in this client gallery — skipped.',
-                            }
-                          : q
-                      )
-                    );
-                    return;
-                  }
-                  throw new Error(saveData.error || 'Failed to register media item in database.');
-                }
-
-                setQueue((prev) =>
-                  prev.map((q) =>
-                    q.id === item.id
-                      ? { ...q, status: 'completed', progress: 100, errorMessage: undefined }
-                      : q
-                  )
-                );
-
-                if (onUploadComplete && saveData.mediaItem) {
-                  onUploadComplete(saveData.mediaItem);
-                }
-              } catch (dbErr: any) {
-                setQueue((prev) =>
-                  prev.map((q) =>
-                    q.id === item.id
-                      ? {
-                          ...q,
-                          status: 'error',
-                          errorMessage: dbErr?.message || 'Database registration failed',
-                        }
-                      : q
-                  )
-                );
-              }
+              await finalizeMediaRecord(item, r2Key, mediaType);
             } else {
               setQueue((prev) =>
                 prev.map((q) =>
@@ -357,6 +715,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                         status: 'error',
                         progress: 0,
                         errorMessage: `R2 upload rejected (HTTP ${xhr.status}). Check R2 CORS / credentials.`,
+                        xhr: undefined,
                       }
                     : q
                 )
@@ -376,6 +735,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     status: 'error',
                     progress: 0,
                     errorMessage: 'Network error communicating with R2 endpoint. Check bucket CORS.',
+                    xhr: undefined,
                   }
                 : q
             )
@@ -387,7 +747,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           setQueue((prev) =>
             prev.map((q) =>
               q.id === item.id
-                ? { ...q, status: 'error', progress: 0, errorMessage: 'Upload cancelled' }
+                ? { ...q, status: 'error', progress: 0, errorMessage: 'Upload cancelled', xhr: undefined }
                 : q
             )
           );
@@ -401,7 +761,7 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
         xhr.send(item.file);
       });
     },
-    [galleryId, targetCategory, onUploadComplete]
+    [galleryId, uploadMultipartFile, finalizeMediaRecord]
   );
 
   // Sequential 1-by-1 queue runner: guarantees only ONE file uploads at any moment
@@ -731,20 +1091,25 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                     )}
 
                     {item.status === 'uploading' && (
-                      <span className="text-[11px] font-mono text-teal">
-                        {item.progress}%
+                      <span className="text-[11px] font-mono text-teal flex items-center gap-1.5">
+                        {item.statusDetail && (
+                          <span className="text-[10px] text-[#94A3AD] hidden sm:inline">
+                            {item.statusDetail} ·
+                          </span>
+                        )}
+                        <span>{item.progress}%</span>
                       </span>
                     )}
 
                     {item.status === 'requesting_url' && (
                       <span className="text-[10px] text-[#94A3AD] font-mono">
-                        Authorizing...
+                        {item.statusDetail || 'Authorizing...'}
                       </span>
                     )}
 
                     {item.status === 'saving' && (
                       <span className="text-[10px] text-teal font-mono">
-                        Registering...
+                        {item.statusDetail || 'Registering...'}
                       </span>
                     )}
 

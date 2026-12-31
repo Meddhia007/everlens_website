@@ -1,4 +1,14 @@
-import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, PutBucketCorsCommand } from '@aws-sdk/client-s3';
+import {
+  S3Client,
+  PutObjectCommand,
+  GetObjectCommand,
+  DeleteObjectCommand,
+  PutBucketCorsCommand,
+  CreateMultipartUploadCommand,
+  UploadPartCommand,
+  CompleteMultipartUploadCommand,
+  AbortMultipartUploadCommand,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import fs from 'fs';
 import path from 'path';
@@ -541,3 +551,107 @@ export async function deleteObjectFromR2(key: string): Promise<void> {
 
   await r2Client.send(command);
 }
+
+/**
+ * Initiates an S3-compatible multipart upload on Cloudflare R2 (supports files up to 5TB).
+ */
+export async function createMultipartUpload(
+  key: string,
+  contentType: string
+): Promise<{ uploadId: string; key: string }> {
+  const cleanKey = key.replace(/^\/+/, '');
+  await ensureR2CorsConfigured();
+
+  const bucket = getR2BucketName();
+  const command = new CreateMultipartUploadCommand({
+    Bucket: bucket,
+    Key: cleanKey,
+    ContentType: contentType,
+  });
+
+  const res = await r2Client.send(command);
+  if (!res.UploadId) {
+    throw new Error('Cloudflare R2 did not return an UploadId for multipart upload.');
+  }
+
+  return { uploadId: res.UploadId, key: cleanKey };
+}
+
+/**
+ * Generates presigned UploadPart PUT URLs for a batch of part numbers.
+ */
+export async function getMultipartPartUrls(
+  key: string,
+  uploadId: string,
+  partNumbers: number[],
+  expiresInSeconds: number = 3600
+): Promise<Array<{ partNumber: number; uploadUrl: string }>> {
+  const cleanKey = key.replace(/^\/+/, '');
+  const bucket = getR2BucketName();
+
+  return Promise.all(
+    partNumbers.map(async (partNumber) => {
+      const command = new UploadPartCommand({
+        Bucket: bucket,
+        Key: cleanKey,
+        UploadId: uploadId,
+        PartNumber: partNumber,
+      });
+      const uploadUrl = await getSignedUrl(r2Client, command, {
+        expiresIn: expiresInSeconds,
+      });
+      return { partNumber, uploadUrl };
+    })
+  );
+}
+
+/**
+ * Completes a multipart upload on Cloudflare R2 by stitching all uploaded parts.
+ */
+export async function completeMultipartUpload(
+  key: string,
+  uploadId: string,
+  parts: Array<{ PartNumber: number; ETag: string }>
+): Promise<void> {
+  const cleanKey = key.replace(/^\/+/, '');
+  const bucket = getR2BucketName();
+
+  const sortedParts = [...parts]
+    .sort((a, b) => a.PartNumber - b.PartNumber)
+    .map((p) => ({
+      PartNumber: p.PartNumber,
+      ETag: p.ETag,
+    }));
+
+  const command = new CompleteMultipartUploadCommand({
+    Bucket: bucket,
+    Key: cleanKey,
+    UploadId: uploadId,
+    MultipartUpload: {
+      Parts: sortedParts,
+    },
+  });
+
+  await r2Client.send(command);
+}
+
+/**
+ * Aborts an in-progress multipart upload on Cloudflare R2 to avoid orphan storage.
+ */
+export async function abortMultipartUpload(key: string, uploadId: string): Promise<void> {
+  if (isMockR2) return;
+  try {
+    const cleanKey = key.replace(/^\/+/, '');
+    const bucket = getR2BucketName();
+    await r2Client.send(
+      new AbortMultipartUploadCommand({
+        Bucket: bucket,
+        Key: cleanKey,
+        UploadId: uploadId,
+      })
+    );
+  } catch (err) {
+    console.warn('[R2] Abort multipart cleanup notice:', err);
+  }
+}
+
