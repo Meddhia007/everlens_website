@@ -26,6 +26,9 @@ export interface UploadQueueItem {
   progress: number;
   status: 'queued' | 'requesting_url' | 'uploading' | 'saving' | 'completed' | 'duplicate' | 'error';
   statusDetail?: string;
+  uploadedBytes?: number;
+  speedBps?: number;
+  etaSeconds?: number;
   errorMessage?: string;
   xhr?: XMLHttpRequest;
 }
@@ -43,6 +46,30 @@ function formatBytes(bytes: number, decimals = 1) {
   const sizes = ['B', 'KB', 'MB', 'GB'];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+}
+
+function formatDuration(totalSeconds?: number): string | null {
+  if (totalSeconds === undefined || !Number.isFinite(totalSeconds) || totalSeconds < 0) {
+    return null;
+  }
+  const s = Math.ceil(totalSeconds);
+  if (s <= 1) return '< 1s left';
+  if (s < 60) return `~${s}s left`;
+  const hours = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hours > 0) {
+    return mins > 0 ? `~${hours}h ${mins}m left` : `~${hours}h left`;
+  }
+  return secs > 0 && mins < 10 ? `~${mins}m ${secs}s left` : `~${mins}m left`;
+}
+
+function formatSpeed(bps?: number): string | null {
+  if (!bps || !Number.isFinite(bps) || bps <= 0) return null;
+  if (bps >= 1024 * 1024) {
+    return `${(bps / (1024 * 1024)).toFixed(1)} MB/s`;
+  }
+  return `${Math.round(bps / 1024)} KB/s`;
 }
 
 export const BulkUploader: React.FC<BulkUploaderProps> = ({
@@ -381,6 +408,11 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
       const uploadedParts: Array<{ PartNumber: number; ETag: string }> = [];
       let completedBytes = 0;
 
+      // Smoothed throughput & ETA tracker across all chunks
+      let lastSampleTime = Date.now();
+      let lastSampleBytes = 0;
+      let smoothedBps = 0;
+
       const uploadSinglePart = (
         partUrl: string,
         chunk: Blob,
@@ -404,12 +436,38 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
 
           xhr.upload.onprogress = (event) => {
             if (event.lengthComputable) {
-              const totalLoaded = completedBytes + event.loaded;
+              const totalLoaded = Math.min(item.size, completedBytes + event.loaded);
               const pct = Math.min(92, 5 + Math.round((totalLoaded / item.size) * 87));
+
+              const now = Date.now();
+              const elapsedSec = (now - lastSampleTime) / 1000;
+              let nextSpeed = smoothedBps;
+              let nextEta: number | undefined = undefined;
+
+              if (elapsedSec >= 0.4 && totalLoaded > lastSampleBytes) {
+                const instantBps = (totalLoaded - lastSampleBytes) / elapsedSec;
+                smoothedBps =
+                  smoothedBps > 0 ? smoothedBps * 0.72 + instantBps * 0.28 : instantBps;
+                lastSampleTime = now;
+                lastSampleBytes = totalLoaded;
+                nextSpeed = smoothedBps;
+              }
+
+              if (nextSpeed > 0) {
+                nextEta = Math.max(0, (item.size - totalLoaded) / nextSpeed);
+              }
+
               setQueue((prev) =>
                 prev.map((q) =>
                   q.id === item.id
-                    ? { ...q, progress: pct, statusDetail: `Part ${partNumber}/${totalParts}` }
+                    ? {
+                        ...q,
+                        progress: pct,
+                        statusDetail: `Part ${partNumber}/${totalParts}`,
+                        uploadedBytes: totalLoaded,
+                        speedBps: nextSpeed > 0 ? nextSpeed : q.speedBps,
+                        etaSeconds: nextEta !== undefined ? nextEta : q.etaSeconds,
+                      }
                     : q
                 )
               );
@@ -685,10 +743,15 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
       // 2. Direct single-PUT upload to Cloudflare R2 (Next.js server touches 0 bytes)
       await new Promise<void>((resolve) => {
         const xhr = new XMLHttpRequest();
+        let lastSampleTime = Date.now();
+        let lastSampleBytes = 0;
+        let smoothedBps = 0;
 
         setQueue((prev) =>
           prev.map((q) =>
-            q.id === item.id ? { ...q, status: 'uploading', progress: 10, xhr } : q
+            q.id === item.id
+              ? { ...q, status: 'uploading', progress: 10, uploadedBytes: 0, xhr }
+              : q
           )
         );
 
@@ -696,8 +759,33 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
           if (event.lengthComputable) {
             // Scale progress 10% to 90% during binary transfer
             const percent = 10 + Math.round((event.loaded / event.total) * 80);
+
+            const now = Date.now();
+            const elapsedSec = (now - lastSampleTime) / 1000;
+            if (elapsedSec >= 0.35 && event.loaded > lastSampleBytes) {
+              const instantBps = (event.loaded - lastSampleBytes) / elapsedSec;
+              smoothedBps =
+                smoothedBps > 0 ? smoothedBps * 0.72 + instantBps * 0.28 : instantBps;
+              lastSampleTime = now;
+              lastSampleBytes = event.loaded;
+            }
+            const nextEta =
+              smoothedBps > 0
+                ? Math.max(0, (event.total - event.loaded) / smoothedBps)
+                : undefined;
+
             setQueue((prev) =>
-              prev.map((q) => (q.id === item.id ? { ...q, progress: percent } : q))
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      progress: percent,
+                      uploadedBytes: event.loaded,
+                      speedBps: smoothedBps > 0 ? smoothedBps : q.speedBps,
+                      etaSeconds: nextEta !== undefined ? nextEta : q.etaSeconds,
+                    }
+                  : q
+              )
             );
           }
         };
@@ -906,10 +994,24 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
   const activeCount = queue.filter(
     (q) => q.status === 'uploading' || q.status === 'requesting_url' || q.status === 'saving'
   ).length;
-  const queuedCount = queue.filter((q) => q.status === 'queued').length;
+  const activeUploadingItem = queue.find((q) => q.status === 'uploading');
+  const queuedItems = queue.filter((q) => q.status === 'queued');
+  const queuedCount = queuedItems.length;
   const completedCount = queue.filter((q) => q.status === 'completed').length;
   const duplicateCount = queue.filter((q) => q.status === 'duplicate').length;
   const errorCount = queue.filter((q) => q.status === 'error').length;
+
+  // Overall remaining ETA across current uploading file + all waiting files
+  const totalQueueEtaText = (() => {
+    if (!activeUploadingItem?.speedBps || activeUploadingItem.speedBps <= 0) return null;
+    const currentRemainingBytes = Math.max(
+      0,
+      activeUploadingItem.size - (activeUploadingItem.uploadedBytes || 0)
+    );
+    const waitingBytes = queuedItems.reduce((sum, q) => sum + q.size, 0);
+    const totalRemainingSec = (currentRemainingBytes + waitingBytes) / activeUploadingItem.speedBps;
+    return formatDuration(totalRemainingSec);
+  })();
 
   return (
     <div className="space-y-4 text-left">
@@ -996,6 +1098,12 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
               {activeCount > 0 && (
                 <span className="text-[11px] text-teal font-mono">
                   Uploading 1 by 1{queuedCount > 0 ? ` · ${queuedCount} waiting` : '...'}
+                </span>
+              )}
+              {totalQueueEtaText && (
+                <span className="text-[11px] text-[#94A3AD] font-mono inline-flex items-center gap-1">
+                  <Clock className="w-3 h-3 text-teal" />
+                  <span>{queuedCount > 0 ? `Total ${totalQueueEtaText}` : totalQueueEtaText}</span>
                 </span>
               )}
               {activeCount === 0 && queuedCount > 0 && (
@@ -1090,16 +1198,32 @@ export const BulkUploader: React.FC<BulkUploaderProps> = ({
                       </span>
                     )}
 
-                    {item.status === 'uploading' && (
-                      <span className="text-[11px] font-mono text-teal flex items-center gap-1.5">
-                        {item.statusDetail && (
-                          <span className="text-[10px] text-[#94A3AD] hidden sm:inline">
-                            {item.statusDetail} ·
-                          </span>
-                        )}
-                        <span>{item.progress}%</span>
-                      </span>
-                    )}
+                    {item.status === 'uploading' && (() => {
+                      const etaText = formatDuration(item.etaSeconds);
+                      const speedText = formatSpeed(item.speedBps);
+                      return (
+                        <span className="text-[11px] font-mono text-teal flex items-center gap-1.5">
+                          {item.statusDetail && (
+                            <span className="text-[10px] text-[#94A3AD] hidden md:inline">
+                              {item.statusDetail} ·
+                            </span>
+                          )}
+                          {speedText && (
+                            <span className="text-[10px] text-[#94A3AD] hidden sm:inline">
+                              {speedText} ·
+                            </span>
+                          )}
+                          {etaText && (
+                            <span className="text-[10px] text-white/85 inline-flex items-center gap-1">
+                              <Clock className="w-3 h-3 text-teal shrink-0" />
+                              <span>{etaText}</span>
+                              <span className="text-[#94A3AD]">·</span>
+                            </span>
+                          )}
+                          <span>{item.progress}%</span>
+                        </span>
+                      );
+                    })()}
 
                     {item.status === 'requesting_url' && (
                       <span className="text-[10px] text-[#94A3AD] font-mono">
